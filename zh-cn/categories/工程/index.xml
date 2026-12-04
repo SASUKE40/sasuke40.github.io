@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>工程 on 仕麟的博客</title><link>https://edward40.com/zh-cn/categories/%E5%B7%A5%E7%A8%8B/</link><description>Recent content in 工程 on 仕麟的博客</description><generator>Hugo -- gohugo.io</generator><language>zh-cn</language><lastBuildDate>Tue, 21 Jul 2026 00:00:00 -0700</lastBuildDate><atom:link href="https://edward40.com/zh-cn/categories/%E5%B7%A5%E7%A8%8B/index.xml" rel="self" type="application/rss+xml"/><item><title>深入 Pi Agent</title><link>https://edward40.com/zh-cn/p/pi-agent-internal/</link><pubDate>Tue, 21 Jul 2026 00:00:00 -0700</pubDate><guid>https://edward40.com/zh-cn/p/pi-agent-internal/</guid><description>&lt;p&gt;Pi 是一个极简的编程 Agent，但“极简”并不意味着简单。它默认只提供少量工具，背后却包含了一套很值得研究的架构，可以帮助我们理解一个生产级终端 Agent 是如何工作的。&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>工程 on 仕麟的博客</title><link>https://edward40.com/zh-cn/categories/%E5%B7%A5%E7%A8%8B/</link><description>Recent content in 工程 on 仕麟的博客</description><generator>Hugo -- gohugo.io</generator><language>zh-CN</language><lastBuildDate>Tue, 21 Jul 2026 00:00:00 -0700</lastBuildDate><atom:link href="https://edward40.com/zh-cn/categories/%E5%B7%A5%E7%A8%8B/index.xml" rel="self" type="application/rss+xml"/><item><title>深入 Pi Agent</title><link>https://edward40.com/zh-cn/p/pi-agent-internal/</link><pubDate>Tue, 21 Jul 2026 00:00:00 -0700</pubDate><guid>https://edward40.com/zh-cn/p/pi-agent-internal/</guid><description>&lt;p&gt;Pi 是一个极简的编程 Agent，但“极简”并不意味着简单。它默认只提供少量工具，背后却包含了一套很值得研究的架构，可以帮助我们理解一个生产级终端 Agent 是如何工作的。&lt;/p&gt;
 &lt;p&gt;本文将从内到外拆解 Pi：核心循环、发送给模型的上下文、会话持久化、工具执行、扩展、提示词组装、终端界面、上下文压缩以及 Skills。目的不仅是理解 Pi，也是提炼出能够复用到其他 Agent 中的设计模式。&lt;/p&gt;
 &lt;h2 id="pi-的两个主要层次"&gt;Pi 的两个主要层次
 &lt;/h2&gt;&lt;p&gt;理解 Pi 最简单的方法，是先把它划分为两个概念层。&lt;/p&gt;
@@ -141,7 +141,7 @@
 &lt;p&gt;&lt;img src="https://edward40.com/p/pi-agent-internal/pi-tree-command.png"
 width="1914"
 height="398"
-srcset="https://edward40.com/p/pi-agent-internal/pi-tree-command_hu_8d162a459f8ce548.png 480w, https://edward40.com/p/pi-agent-internal/pi-tree-command_hu_f344178f6f5183a.png 1024w"
+srcset="https://edward40.com/p/pi-agent-internal/pi-tree-command_hu_60e64aa7a5bc4251.webp 480w, https://edward40.com/p/pi-agent-internal/pi-tree-command_hu_4843c907c6b7a9a1.webp 1024w"
 loading="lazy"
 alt="输入 Pi 的 tree 命令以浏览和切换会话分支"
 class="gallery-image"
@@ -181,7 +181,7 @@ data-flex-basis="1154px"
 &lt;p&gt;&lt;img src="https://edward40.com/p/pi-agent-internal/pi-jsonl-session.png"
 width="2316"
 height="1774"
-srcset="https://edward40.com/p/pi-agent-internal/pi-jsonl-session_hu_1e31da6d7fabc329.png 480w, https://edward40.com/p/pi-agent-internal/pi-jsonl-session_hu_362a9a44e1ed15d5.png 1024w"
+srcset="https://edward40.com/p/pi-agent-internal/pi-jsonl-session_hu_100871e2dae91f7f.webp 480w, https://edward40.com/p/pi-agent-internal/pi-jsonl-session_hu_9b3b3970b67eba43.webp 1024w"
 loading="lazy"
 alt="Pi 的 JSONL 会话文件以及它在按工作目录划分的 sessions 目录中的位置"
 class="gallery-image"
