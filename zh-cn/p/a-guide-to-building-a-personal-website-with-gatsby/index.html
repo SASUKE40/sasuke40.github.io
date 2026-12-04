@@ -8,151 +8,286 @@
 <span>朋友</span></a></li><li class=menu-bottom-section><ol class=menu><li id=i18n-switch><svg class="icon icon-tabler icon-tabler-language" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 5h7"/><path d="M9 3v2c0 4.418-2.239 8-5 8"/><path d="M5 9c-.003 2.144 2.952 3.908 6.7 4"/><path d="M12 20l4-9 4 9"/><path d="M19.1 18h-6.2"/></svg>
 <select name=language title=language onchange="window.location.href=this.selectedOptions[0].value"><option value=https://edward40.com/>English</option><option value=https://edward40.com/zh-cn/ selected>中文</option></select></li><li id=dark-mode-toggle><svg class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><circle cx="8" cy="12" r="2"/><rect x="2" y="6" width="20" height="12" rx="6"/></svg>
 <svg class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><circle cx="16" cy="12" r="2"/><rect x="2" y="6" width="20" height="12" rx="6"/></svg>
-<span>暗色模式</span></li></ol></li></ol></aside><aside class="sidebar right-sidebar sticky"><section class="widget archives"><div class=widget-icon><svg class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><line x1="5" y1="9" x2="19" y2="9"/><line x1="5" y1="15" x2="19" y2="15"/><line x1="11" y1="4" x2="7" y2="20"/><line x1="17" y1="4" x2="13" y2="20"/></svg></div><h2 class="widget-title section-title">目录</h2><div class=widget--toc><nav id=TableOfContents><ul><li><a href=#配置>配置</a></li><li><a href=#开发-dark-mode>开发 Dark Mode</a></li></ul></nav></div></section></aside><main class="main full-width"><article class="has-image main-article"><header class=article-header><div class=article-image><a href=/zh-cn/p/a-guide-to-building-a-personal-website-with-gatsby/><img src=/p/a-guide-to-building-a-personal-website-with-gatsby/gatsby_hu_b95e22b86cd29e9d.jpg srcset="/p/a-guide-to-building-a-personal-website-with-gatsby/gatsby_hu_b95e22b86cd29e9d.jpg 800w, /p/a-guide-to-building-a-personal-website-with-gatsby/gatsby_hu_1fd73ef3729229c1.jpg 1600w" width=800 height=400 loading=lazy alt="Featured image of post 使用 Gatsby 搭建个人网站指南"></a></div><div class=article-details><header class=article-category><a href=/zh-cn/categories/frontend/ style=background-color:#e1efbe;color:#303d0f>Frontend</a></header><div class=article-title-wrapper><h2 class=article-title><a href=/zh-cn/p/a-guide-to-building-a-personal-website-with-gatsby/>使用 Gatsby 搭建个人网站指南</a></h2></div><footer class=article-time><div><svg class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><path d="M11.795 21H5a2 2 0 01-2-2V7a2 2 0 012-2h12a2 2 0 012 2v4"/><circle cx="18" cy="18" r="4"/><path d="M15 3v4"/><path d="M7 3v4"/><path d="M3 11h16"/><path d="M18 16.496V18l1 1"/></svg>
+<span>暗色模式</span></li></ol></li></ol></aside><aside class="sidebar right-sidebar sticky"><section class="widget archives"><div class=widget-icon><svg class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><line x1="5" y1="9" x2="19" y2="9"/><line x1="5" y1="15" x2="19" y2="15"/><line x1="11" y1="4" x2="7" y2="20"/><line x1="17" y1="4" x2="13" y2="20"/></svg></div><h2 class="widget-title section-title">目录</h2><div class=widget--toc><nav id=TableOfContents><ol><li><a href=#配置>配置</a></li><li><a href=#开发-dark-mode>开发 Dark Mode</a></li></ol></nav></div></section></aside><main class="main full-width"><article class="has-image main-article"><header class=article-header><div class=article-image><a href=/zh-cn/p/a-guide-to-building-a-personal-website-with-gatsby/><img src=/p/a-guide-to-building-a-personal-website-with-gatsby/gatsby_hu_b95e22b86cd29e9d.jpg srcset="/p/a-guide-to-building-a-personal-website-with-gatsby/gatsby_hu_b95e22b86cd29e9d.jpg 800w, /p/a-guide-to-building-a-personal-website-with-gatsby/gatsby_hu_1fd73ef3729229c1.jpg 1600w" width=800 height=400 loading=lazy alt="Featured image of post 使用 Gatsby 搭建个人网站指南"></a></div><div class=article-details><header class=article-category><a href=/zh-cn/categories/frontend/ style=background-color:#e1efbe;color:#303d0f>Frontend</a></header><div class=article-title-wrapper><h2 class=article-title><a href=/zh-cn/p/a-guide-to-building-a-personal-website-with-gatsby/>使用 Gatsby 搭建个人网站指南</a></h2></div><footer class=article-time><div><svg class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><path d="M11.795 21H5a2 2 0 01-2-2V7a2 2 0 012-2h12a2 2 0 012 2v4"/><circle cx="18" cy="18" r="4"/><path d="M15 3v4"/><path d="M7 3v4"/><path d="M3 11h16"/><path d="M18 16.496V18l1 1"/></svg>
 <time class=article-time--published datetime=2020-01-07T00:00:00Z>Jan 07, 2020</time></div><div><svg class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
 <time class=article-time--reading>阅读时长: 3 分钟</time></div></footer><footer class=article-translations><svg class="icon icon-tabler icon-tabler-language" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 5h7"/><path d="M9 3v2c0 4.418-2.239 8-5 8"/><path d="M5 9c-.003 2.144 2.952 3.908 6.7 4"/><path d="M12 20l4-9 4 9"/><path d="M19.1 18h-6.2"/></svg><div><a href=https://edward40.com/p/a-guide-to-building-a-personal-website-with-gatsby/ class=link>English</a></div></footer></div></header><section class=article-content><h1 id=前言>前言</h1><p>相信大部分程序员都有自己个人网站，或者是托管在各大平台上的技术博客。</p><p>大概在大一的时候我也萌生搭建个人博客的想法，最早还是比较流行自己买一个 VPS、域名，然后搭建 <strong>WordPress</strong>。不过由于没续费，东西也没妥善备份也不知道去哪里了。
-接着网络兴起<strong>轻博客</strong>，我想着自己塔多不方便，就用了<strong>点点网</strong>写自己的博客，在上面沉淀不少文章，然而点点网在 2016 年也关闭了。</p><p>自建和博客平台都不靠谱，我便转向了 <strong>GitHub Pages</strong>，正好那一阵流行用 <code>hexo</code> 生成静态博客站点，于是就搭建了一个放了些文章。其实放到现在来看主题还是挺好看的，不过由于我没有备份的良好习惯，有几篇文章的 md 文件被我弄丢了。</p><p>因此，这次我把整个站点备份了一下（学乖了），并在上面盖新的个人网站。因为比较熟悉 React 的缘故，这次用的是 <code>Gatsby</code> 进行搭建。</p><h1 id=准备工作>准备工作</h1><ol><li>安装 Gatsby CLI</li></ol><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-shell data-lang=shell><span style=display:flex><span>npm install -g gatsby-cli
-</span></span></code></pre></div><ol start=2><li>创建项目</li></ol><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-shell data-lang=shell><span style=display:flex><span>gatsby new
-</span></span></code></pre></div><p>目录结构如下：</p><pre tabindex=0><code>.
-├── LICENSE
-├── README.md
-├── content
-├── gatsby-browser.js
-├── gatsby-config.js
-├── gatsby-node.js
-├── node_modules
-├── package-lock.json
-├── package.json
-├── src
-└── static
-</code></pre><ol start=3><li>本地开发</li></ol><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-shell data-lang=shell><span style=display:flex><span>gatsby develop
-</span></span></code></pre></div><ol start=4><li>常用的插件</li></ol><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-json data-lang=json><span style=display:flex><span><span style=color:#e6db74>&#34;gatsby-plugin-feed&#34;</span><span style=color:#960050;background-color:#1e0010>:</span> <span style=color:#e6db74>&#34;^2.3.25&#34;</span><span style=color:#960050;background-color:#1e0010>,</span>
-</span></span><span style=display:flex><span><span style=color:#e6db74>&#34;gatsby-plugin-google-analytics&#34;</span><span style=color:#960050;background-color:#1e0010>:</span> <span style=color:#e6db74>&#34;^2.1.31&#34;</span><span style=color:#960050;background-color:#1e0010>,</span>
-</span></span><span style=display:flex><span><span style=color:#e6db74>&#34;gatsby-plugin-manifest&#34;</span><span style=color:#960050;background-color:#1e0010>:</span> <span style=color:#e6db74>&#34;^2.2.34&#34;</span><span style=color:#960050;background-color:#1e0010>,</span>
-</span></span><span style=display:flex><span><span style=color:#e6db74>&#34;gatsby-plugin-offline&#34;</span><span style=color:#960050;background-color:#1e0010>:</span> <span style=color:#e6db74>&#34;^3.0.30&#34;</span><span style=color:#960050;background-color:#1e0010>,</span>
-</span></span><span style=display:flex><span><span style=color:#e6db74>&#34;gatsby-plugin-react-helmet&#34;</span><span style=color:#960050;background-color:#1e0010>:</span> <span style=color:#e6db74>&#34;^3.1.18&#34;</span><span style=color:#960050;background-color:#1e0010>,</span>
-</span></span><span style=display:flex><span><span style=color:#e6db74>&#34;gatsby-plugin-sharp&#34;</span><span style=color:#960050;background-color:#1e0010>:</span> <span style=color:#e6db74>&#34;^2.3.10&#34;</span><span style=color:#960050;background-color:#1e0010>,</span>
-</span></span><span style=display:flex><span><span style=color:#e6db74>&#34;gatsby-plugin-typography&#34;</span><span style=color:#960050;background-color:#1e0010>:</span> <span style=color:#e6db74>&#34;^2.3.20&#34;</span><span style=color:#960050;background-color:#1e0010>,</span>
-</span></span><span style=display:flex><span><span style=color:#e6db74>&#34;gatsby-remark-copy-linked-files&#34;</span><span style=color:#960050;background-color:#1e0010>:</span> <span style=color:#e6db74>&#34;^2.1.33&#34;</span><span style=color:#960050;background-color:#1e0010>,</span>
-</span></span><span style=display:flex><span><span style=color:#e6db74>&#34;gatsby-remark-images&#34;</span><span style=color:#960050;background-color:#1e0010>:</span> <span style=color:#e6db74>&#34;^3.1.39&#34;</span><span style=color:#960050;background-color:#1e0010>,</span>
-</span></span><span style=display:flex><span><span style=color:#e6db74>&#34;gatsby-remark-prismjs&#34;</span><span style=color:#960050;background-color:#1e0010>:</span> <span style=color:#e6db74>&#34;^3.3.28&#34;</span><span style=color:#960050;background-color:#1e0010>,</span>
-</span></span><span style=display:flex><span><span style=color:#e6db74>&#34;gatsby-remark-responsive-iframe&#34;</span><span style=color:#960050;background-color:#1e0010>:</span> <span style=color:#e6db74>&#34;^2.2.30&#34;</span><span style=color:#960050;background-color:#1e0010>,</span>
-</span></span><span style=display:flex><span><span style=color:#e6db74>&#34;gatsby-remark-smartypants&#34;</span><span style=color:#960050;background-color:#1e0010>:</span> <span style=color:#e6db74>&#34;^2.1.19&#34;</span><span style=color:#960050;background-color:#1e0010>,</span>
-</span></span><span style=display:flex><span><span style=color:#e6db74>&#34;gatsby-source-filesystem&#34;</span><span style=color:#960050;background-color:#1e0010>:</span> <span style=color:#e6db74>&#34;^2.1.43&#34;</span><span style=color:#960050;background-color:#1e0010>,</span>
-</span></span><span style=display:flex><span><span style=color:#e6db74>&#34;gatsby-transformer-remark&#34;</span><span style=color:#960050;background-color:#1e0010>:</span> <span style=color:#e6db74>&#34;^2.6.45&#34;</span><span style=color:#960050;background-color:#1e0010>,</span>
-</span></span><span style=display:flex><span><span style=color:#e6db74>&#34;gatsby-transformer-sharp&#34;</span><span style=color:#960050;background-color:#1e0010>:</span> <span style=color:#e6db74>&#34;^2.3.9&#34;</span><span style=color:#960050;background-color:#1e0010>,</span>
-</span></span></code></pre></div><h1 id=配置及开发>配置及开发</h1><h2 id=配置>配置</h2><p>首先最重要的就是 <code>gatsby-config.js</code> 文件了，我们需要在里面启用上述安装的插件，配置可以到 <a class=link href=https://github.com/SASUKE40/sasuke40.github.io target=_blank rel=noopener>sasuke40.githu.io</a> 查看。</p><p>还有得去 <a class=link href=https://analytics.google.com/ target=_blank rel=noopener>google analytics</a> 配置一下记录站点的访问信息。
+接着网络兴起<strong>轻博客</strong>，我想着自己塔多不方便，就用了<strong>点点网</strong>写自己的博客，在上面沉淀不少文章，然而点点网在 2016 年也关闭了。</p><p>自建和博客平台都不靠谱，我便转向了 <strong>GitHub Pages</strong>，正好那一阵流行用 <code>hexo</code> 生成静态博客站点，于是就搭建了一个放了些文章。其实放到现在来看主题还是挺好看的，不过由于我没有备份的良好习惯，有几篇文章的 md 文件被我弄丢了。</p><p>因此，这次我把整个站点备份了一下（学乖了），并在上面盖新的个人网站。因为比较熟悉 React 的缘故，这次用的是 <code>Gatsby</code> 进行搭建。</p><h1 id=准备工作>准备工作</h1><ol><li>安装 Gatsby CLI</li></ol><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-shell data-lang=shell><span class=line><span class=cl>npm install -g gatsby-cli
+</span></span></code></pre></td></tr></table></div></div><ol start=2><li>创建项目</li></ol><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-shell data-lang=shell><span class=line><span class=cl>gatsby new
+</span></span></code></pre></td></tr></table></div></div><p>目录结构如下：</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-fallback data-lang=fallback><span class=line><span class=cl>.
+</span></span><span class=line><span class=cl>├── LICENSE
+</span></span><span class=line><span class=cl>├── README.md
+</span></span><span class=line><span class=cl>├── content
+</span></span><span class=line><span class=cl>├── gatsby-browser.js
+</span></span><span class=line><span class=cl>├── gatsby-config.js
+</span></span><span class=line><span class=cl>├── gatsby-node.js
+</span></span><span class=line><span class=cl>├── node_modules
+</span></span><span class=line><span class=cl>├── package-lock.json
+</span></span><span class=line><span class=cl>├── package.json
+</span></span><span class=line><span class=cl>├── src
+</span></span><span class=line><span class=cl>└── static
+</span></span></code></pre></td></tr></table></div></div><ol start=3><li>本地开发</li></ol><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-shell data-lang=shell><span class=line><span class=cl>gatsby develop
+</span></span></code></pre></td></tr></table></div></div><ol start=4><li>常用的插件</li></ol><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-json data-lang=json><span class=line><span class=cl><span class=s2>&#34;gatsby-plugin-feed&#34;</span><span class=err>:</span> <span class=s2>&#34;^2.3.25&#34;</span><span class=err>,</span>
+</span></span><span class=line><span class=cl><span class=s2>&#34;gatsby-plugin-google-analytics&#34;</span><span class=err>:</span> <span class=s2>&#34;^2.1.31&#34;</span><span class=err>,</span>
+</span></span><span class=line><span class=cl><span class=s2>&#34;gatsby-plugin-manifest&#34;</span><span class=err>:</span> <span class=s2>&#34;^2.2.34&#34;</span><span class=err>,</span>
+</span></span><span class=line><span class=cl><span class=s2>&#34;gatsby-plugin-offline&#34;</span><span class=err>:</span> <span class=s2>&#34;^3.0.30&#34;</span><span class=err>,</span>
+</span></span><span class=line><span class=cl><span class=s2>&#34;gatsby-plugin-react-helmet&#34;</span><span class=err>:</span> <span class=s2>&#34;^3.1.18&#34;</span><span class=err>,</span>
+</span></span><span class=line><span class=cl><span class=s2>&#34;gatsby-plugin-sharp&#34;</span><span class=err>:</span> <span class=s2>&#34;^2.3.10&#34;</span><span class=err>,</span>
+</span></span><span class=line><span class=cl><span class=s2>&#34;gatsby-plugin-typography&#34;</span><span class=err>:</span> <span class=s2>&#34;^2.3.20&#34;</span><span class=err>,</span>
+</span></span><span class=line><span class=cl><span class=s2>&#34;gatsby-remark-copy-linked-files&#34;</span><span class=err>:</span> <span class=s2>&#34;^2.1.33&#34;</span><span class=err>,</span>
+</span></span><span class=line><span class=cl><span class=s2>&#34;gatsby-remark-images&#34;</span><span class=err>:</span> <span class=s2>&#34;^3.1.39&#34;</span><span class=err>,</span>
+</span></span><span class=line><span class=cl><span class=s2>&#34;gatsby-remark-prismjs&#34;</span><span class=err>:</span> <span class=s2>&#34;^3.3.28&#34;</span><span class=err>,</span>
+</span></span><span class=line><span class=cl><span class=s2>&#34;gatsby-remark-responsive-iframe&#34;</span><span class=err>:</span> <span class=s2>&#34;^2.2.30&#34;</span><span class=err>,</span>
+</span></span><span class=line><span class=cl><span class=s2>&#34;gatsby-remark-smartypants&#34;</span><span class=err>:</span> <span class=s2>&#34;^2.1.19&#34;</span><span class=err>,</span>
+</span></span><span class=line><span class=cl><span class=s2>&#34;gatsby-source-filesystem&#34;</span><span class=err>:</span> <span class=s2>&#34;^2.1.43&#34;</span><span class=err>,</span>
+</span></span><span class=line><span class=cl><span class=s2>&#34;gatsby-transformer-remark&#34;</span><span class=err>:</span> <span class=s2>&#34;^2.6.45&#34;</span><span class=err>,</span>
+</span></span><span class=line><span class=cl><span class=s2>&#34;gatsby-transformer-sharp&#34;</span><span class=err>:</span> <span class=s2>&#34;^2.3.9&#34;</span><span class=err>,</span>
+</span></span></code></pre></td></tr></table></div></div><h1 id=配置及开发>配置及开发</h1><h2 id=配置>配置</h2><p>首先最重要的就是 <code>gatsby-config.js</code> 文件了，我们需要在里面启用上述安装的插件，配置可以到 <a class=link href=https://github.com/SASUKE40/sasuke40.github.io target=_blank rel=noopener>sasuke40.githu.io</a> 查看。</p><p>还有得去 <a class=link href=https://analytics.google.com/ target=_blank rel=noopener>google analytics</a> 配置一下记录站点的访问信息。
 <img src=/p/a-guide-to-building-a-personal-website-with-gatsby/google_analytics.png width=1704 height=1464 srcset="/p/a-guide-to-building-a-personal-website-with-gatsby/google_analytics_hu_a6a2fc51072807c9.png 480w, /p/a-guide-to-building-a-personal-website-with-gatsby/google_analytics_hu_1c1fa2de0fc38f7a.png 1024w" loading=lazy alt=image class=gallery-image data-flex-grow=116 data-flex-basis=279px>
 配置结束会给你个跟踪 ID，在配置文件 <code>gatsby-plugin-google-analytics</code> 下修改就行。</p><h2 id=开发-dark-mode>开发 Dark Mode</h2><p>其实上面配置完成基本上站点就能用了，不过 Gatsby 最好玩的是他的灵活。自带的没有夜间模式，下面我快速介绍一下怎么开发。</p><p><img src=/p/a-guide-to-building-a-personal-website-with-gatsby/add_dark_mode.png width=1346 height=1692 srcset="/p/a-guide-to-building-a-personal-website-with-gatsby/add_dark_mode_hu_514b7bb272ef96d4.png 480w, /p/a-guide-to-building-a-personal-website-with-gatsby/add_dark_mode_hu_e08e028b8e790dd0.png 1024w" loading=lazy alt=image class=gallery-image data-flex-grow=79 data-flex-basis=190px></p><ol><li>注入全局函数
-在 src 目录下新建 <code>html.js</code>，开发一个用于控制主题的全局函数</li></ol><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-jsx data-lang=jsx><span style=display:flex><span>&lt;<span style=color:#f92672>script</span>
-</span></span><span style=display:flex><span>  <span style=color:#a6e22e>dangerouslySetInnerHTML</span><span style=color:#f92672>=</span>{{
-</span></span><span style=display:flex><span>    <span style=color:#a6e22e>__html</span><span style=color:#f92672>:</span> <span style=color:#e6db74>`
-</span></span></span><span style=display:flex><span><span style=color:#e6db74>    (function() {
-</span></span></span><span style=display:flex><span><span style=color:#e6db74>      window.__onThemeChange = function() {};
-</span></span></span><span style=display:flex><span><span style=color:#e6db74>      function setTheme(newTheme) {
-</span></span></span><span style=display:flex><span><span style=color:#e6db74>        window.__theme = newTheme;
-</span></span></span><span style=display:flex><span><span style=color:#e6db74>        preferredTheme = newTheme;
-</span></span></span><span style=display:flex><span><span style=color:#e6db74>        document.body.className = newTheme;
-</span></span></span><span style=display:flex><span><span style=color:#e6db74>        window.__onThemeChange(newTheme);
-</span></span></span><span style=display:flex><span><span style=color:#e6db74>      }
-</span></span></span><span style=display:flex><span><span style=color:#e6db74>
-</span></span></span><span style=display:flex><span><span style=color:#e6db74>      var preferredTheme;
-</span></span></span><span style=display:flex><span><span style=color:#e6db74>      try {
-</span></span></span><span style=display:flex><span><span style=color:#e6db74>        preferredTheme = localStorage.getItem(&#39;theme&#39;);
-</span></span></span><span style=display:flex><span><span style=color:#e6db74>      } catch (err) { }
-</span></span></span><span style=display:flex><span><span style=color:#e6db74>
-</span></span></span><span style=display:flex><span><span style=color:#e6db74>      window.__setPreferredTheme = function(newTheme) {
-</span></span></span><span style=display:flex><span><span style=color:#e6db74>        setTheme(newTheme);
-</span></span></span><span style=display:flex><span><span style=color:#e6db74>        try {
-</span></span></span><span style=display:flex><span><span style=color:#e6db74>          localStorage.setItem(&#39;theme&#39;, newTheme);
-</span></span></span><span style=display:flex><span><span style=color:#e6db74>        } catch (err) {}
-</span></span></span><span style=display:flex><span><span style=color:#e6db74>      }
-</span></span></span><span style=display:flex><span><span style=color:#e6db74>
-</span></span></span><span style=display:flex><span><span style=color:#e6db74>      var darkQuery = window.matchMedia(&#39;(prefers-color-scheme: dark)&#39;);
-</span></span></span><span style=display:flex><span><span style=color:#e6db74>      darkQuery.addListener(function(e) {
-</span></span></span><span style=display:flex><span><span style=color:#e6db74>        window.__setPreferredTheme(e.matches ? &#39;dark&#39; : &#39;light&#39;)
-</span></span></span><span style=display:flex><span><span style=color:#e6db74>      });
-</span></span></span><span style=display:flex><span><span style=color:#e6db74>
-</span></span></span><span style=display:flex><span><span style=color:#e6db74>      setTheme(preferredTheme || (darkQuery.matches ? &#39;dark&#39; : &#39;light&#39;));
-</span></span></span><span style=display:flex><span><span style=color:#e6db74>    })();
-</span></span></span><span style=display:flex><span><span style=color:#e6db74>  `</span>
-</span></span><span style=display:flex><span>  }}
-</span></span><span style=display:flex><span>/&gt;
-</span></span></code></pre></div><ol start=2><li>开发 Toggle 组件</li></ol><p>准备好两张 Icon 图片，然后把 <a class=link href=https://github.com/aaronshaf/react-toggle/ target=_blank rel=noopener>react-toggle</a> 魔改一下就行。</p><ol start=3><li>修改 layout</li></ol><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-jsx data-lang=jsx><span style=display:flex><span>{
-</span></span><span style=display:flex><span>  <span style=color:#a6e22e>theme</span> <span style=color:#f92672>!=</span> <span style=color:#66d9ef>null</span> <span style=color:#f92672>?</span> (
-</span></span><span style=display:flex><span>    &lt;<span style=color:#f92672>Toggle</span>
-</span></span><span style=display:flex><span>      <span style=color:#a6e22e>icons</span><span style=color:#f92672>=</span>{{
-</span></span><span style=display:flex><span>        <span style=color:#a6e22e>checked</span><span style=color:#f92672>:</span> (
-</span></span><span style=display:flex><span>          &lt;<span style=color:#f92672>img</span>
-</span></span><span style=display:flex><span>            <span style=color:#a6e22e>src</span><span style=color:#f92672>=</span>{<span style=color:#a6e22e>moon</span>}
-</span></span><span style=display:flex><span>            <span style=color:#a6e22e>width</span><span style=color:#f92672>=</span><span style=color:#e6db74>&#34;16&#34;</span>
-</span></span><span style=display:flex><span>            <span style=color:#a6e22e>height</span><span style=color:#f92672>=</span><span style=color:#e6db74>&#34;16&#34;</span>
-</span></span><span style=display:flex><span>            <span style=color:#a6e22e>role</span><span style=color:#f92672>=</span><span style=color:#e6db74>&#34;presentation&#34;</span>
-</span></span><span style=display:flex><span>            <span style=color:#a6e22e>style</span><span style=color:#f92672>=</span>{{ <span style=color:#a6e22e>pointerEvents</span><span style=color:#f92672>:</span> <span style=color:#e6db74>&#39;none&#39;</span> }}
-</span></span><span style=display:flex><span>          /&gt;
-</span></span><span style=display:flex><span>        ),
-</span></span><span style=display:flex><span>        <span style=color:#a6e22e>unchecked</span><span style=color:#f92672>:</span> (
-</span></span><span style=display:flex><span>          &lt;<span style=color:#f92672>img</span>
-</span></span><span style=display:flex><span>            <span style=color:#a6e22e>src</span><span style=color:#f92672>=</span>{sun}
-</span></span><span style=display:flex><span>            <span style=color:#a6e22e>width</span><span style=color:#f92672>=</span><span style=color:#e6db74>&#34;16&#34;</span>
-</span></span><span style=display:flex><span>            <span style=color:#a6e22e>height</span><span style=color:#f92672>=</span><span style=color:#e6db74>&#34;16&#34;</span>
-</span></span><span style=display:flex><span>            <span style=color:#a6e22e>role</span><span style=color:#f92672>=</span><span style=color:#e6db74>&#34;presentation&#34;</span>
-</span></span><span style=display:flex><span>            <span style=color:#a6e22e>style</span><span style=color:#f92672>=</span>{{ <span style=color:#a6e22e>pointerEvents</span><span style=color:#f92672>:</span> <span style=color:#e6db74>&#39;none&#39;</span> }}
-</span></span><span style=display:flex><span>          /&gt;
-</span></span><span style=display:flex><span>        )
-</span></span><span style=display:flex><span>      }}
-</span></span><span style=display:flex><span>      <span style=color:#a6e22e>checked</span><span style=color:#f92672>=</span>{<span style=color:#a6e22e>theme</span> <span style=color:#f92672>===</span> <span style=color:#e6db74>&#39;dark&#39;</span>}
-</span></span><span style=display:flex><span>      <span style=color:#a6e22e>onChange</span><span style=color:#f92672>=</span>{<span style=color:#a6e22e>e</span> =&gt;
-</span></span><span style=display:flex><span>        window.<span style=color:#a6e22e>__setPreferredTheme</span>(<span style=color:#a6e22e>e</span>.<span style=color:#a6e22e>target</span>.<span style=color:#a6e22e>checked</span> <span style=color:#f92672>?</span> <span style=color:#e6db74>&#39;dark&#39;</span> <span style=color:#f92672>:</span> <span style=color:#e6db74>&#39;light&#39;</span>)
-</span></span><span style=display:flex><span>      }
-</span></span><span style=display:flex><span>    /&gt;
-</span></span><span style=display:flex><span>  ) <span style=color:#f92672>:</span> (
-</span></span><span style=display:flex><span>    &lt;<span style=color:#f92672>div</span> <span style=color:#a6e22e>style</span><span style=color:#f92672>=</span>{{ <span style=color:#a6e22e>height</span><span style=color:#f92672>:</span> <span style=color:#e6db74>&#39;24px&#39;</span> }} /&gt;
-</span></span><span style=display:flex><span>  )
-</span></span><span style=display:flex><span>}
-</span></span></code></pre></div><ol start=4><li>编写全局样式
-编写 <code>global.css</code> 并在 <code>typography.js</code> 导入它，主要工作是给 body 配置 css 变量</li></ol><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-css data-lang=css><span style=display:flex><span><span style=color:#f92672>body</span> {
-</span></span><span style=display:flex><span>  --pink: rgb(<span style=color:#ae81ff>255</span>, <span style=color:#ae81ff>167</span>, <span style=color:#ae81ff>196</span>);
-</span></span><span style=display:flex><span>  <span style=color:#66d9ef>background-color</span>: <span style=color:#a6e22e>var</span>(<span style=color:#f92672>--</span>bg);
-</span></span><span style=display:flex><span>}
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span><span style=color:#f92672>body</span>.<span style=color:#a6e22e>light</span> {
-</span></span><span style=display:flex><span>  --bg: <span style=color:#ae81ff>#ffffff</span>;
-</span></span><span style=display:flex><span>  --bg-secondary: rgb(<span style=color:#ae81ff>249</span>, <span style=color:#ae81ff>250</span>, <span style=color:#ae81ff>251</span>);
-</span></span><span style=display:flex><span>  --header: <span style=color:#a6e22e>var</span>(<span style=color:#f92672>--</span><span style=color:#66d9ef>pink</span>);
-</span></span><span style=display:flex><span>  --textNormal: <span style=color:#ae81ff>#222</span>;
-</span></span><span style=display:flex><span>  --textTitle: <span style=color:#ae81ff>#222</span>;
-</span></span><span style=display:flex><span>  --textLink: <span style=color:#ae81ff>#d23669</span>;
-</span></span><span style=display:flex><span>  --hr: hsla(<span style=color:#ae81ff>0</span>, <span style=color:#ae81ff>0</span><span style=color:#66d9ef>%</span>, <span style=color:#ae81ff>0</span><span style=color:#66d9ef>%</span>, <span style=color:#ae81ff>0.2</span>);
-</span></span><span style=display:flex><span>  --inlineCode-bg: rgba(<span style=color:#ae81ff>255</span>, <span style=color:#ae81ff>229</span>, <span style=color:#ae81ff>100</span>, <span style=color:#ae81ff>0.2</span>);
-</span></span><span style=display:flex><span>  --inlineCode-text: <span style=color:#ae81ff>#1a1a1a</span>;
-</span></span><span style=display:flex><span>  --form-shadow: <span style=color:#ae81ff>0</span> <span style=color:#ae81ff>2</span><span style=color:#66d9ef>px</span> <span style=color:#ae81ff>15</span><span style=color:#66d9ef>px</span> <span style=color:#ae81ff>0</span> rgba(<span style=color:#ae81ff>210</span>, <span style=color:#ae81ff>214</span>, <span style=color:#ae81ff>220</span>, <span style=color:#ae81ff>0.5</span>);
-</span></span><span style=display:flex><span>}
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span><span style=color:#f92672>body</span>.<span style=color:#a6e22e>dark</span> {
-</span></span><span style=display:flex><span>  <span style=color:#66d9ef>-webkit-</span>font-smoothing: antialiased;
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span>  --bg: <span style=color:#ae81ff>#282c35</span>;
-</span></span><span style=display:flex><span>  --bg-secondary: rgb(<span style=color:#ae81ff>54</span>, <span style=color:#ae81ff>60</span>, <span style=color:#ae81ff>72</span>);
-</span></span><span style=display:flex><span>  --header: <span style=color:#ae81ff>#ffffff</span>;
-</span></span><span style=display:flex><span>  --textNormal: rgba(<span style=color:#ae81ff>255</span>, <span style=color:#ae81ff>255</span>, <span style=color:#ae81ff>255</span>, <span style=color:#ae81ff>0.88</span>);
-</span></span><span style=display:flex><span>  --textTitle: <span style=color:#ae81ff>#ffffff</span>;
-</span></span><span style=display:flex><span>  --textLink: <span style=color:#a6e22e>var</span>(<span style=color:#f92672>--</span><span style=color:#66d9ef>pink</span>);
-</span></span><span style=display:flex><span>  --hr: hsla(<span style=color:#ae81ff>0</span>, <span style=color:#ae81ff>0</span><span style=color:#66d9ef>%</span>, <span style=color:#ae81ff>100</span><span style=color:#66d9ef>%</span>, <span style=color:#ae81ff>0.2</span>);
-</span></span><span style=display:flex><span>  --inlineCode-bg: rgba(<span style=color:#ae81ff>115</span>, <span style=color:#ae81ff>124</span>, <span style=color:#ae81ff>153</span>, <span style=color:#ae81ff>0.2</span>);
-</span></span><span style=display:flex><span>  --inlineCode-text: <span style=color:#ae81ff>#ffee93</span>;
-</span></span><span style=display:flex><span>  --form-shadow: <span style=color:#ae81ff>0</span> <span style=color:#ae81ff>2</span><span style=color:#66d9ef>px</span> <span style=color:#ae81ff>15</span><span style=color:#66d9ef>px</span> <span style=color:#ae81ff>0</span> rgba(<span style=color:#ae81ff>26</span>, <span style=color:#ae81ff>26</span>, <span style=color:#ae81ff>27</span>, <span style=color:#ae81ff>0.637</span>);
-</span></span><span style=display:flex><span>}
-</span></span></code></pre></div><p>最终效果就是这样
-<img src=/p/a-guide-to-building-a-personal-website-with-gatsby/result.png width=1418 height=1576 srcset="/p/a-guide-to-building-a-personal-website-with-gatsby/result_hu_855489fa0c5b79c2.png 480w, /p/a-guide-to-building-a-personal-website-with-gatsby/result_hu_30c9183349e94d0c.png 1024w" loading=lazy alt=image class=gallery-image data-flex-grow=89 data-flex-basis=215px></p><h1 id=部署>部署</h1><ol><li>安装 gh-pages</li></ol><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-shell data-lang=shell><span style=display:flex><span>npm install gh-pages --save-dev
-</span></span></code></pre></div><ol start=2><li>配置部署脚本</li></ol><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-json data-lang=json><span style=display:flex><span>{
-</span></span><span style=display:flex><span>  <span style=color:#f92672>&#34;scripts&#34;</span>: {
-</span></span><span style=display:flex><span>    <span style=color:#f92672>&#34;deploy&#34;</span>: <span style=color:#e6db74>&#34;gatsby build &amp;&amp; gh-pages -d public -b master&#34;</span>
-</span></span><span style=display:flex><span>  }
-</span></span><span style=display:flex><span>}
-</span></span></code></pre></div><ol start=3><li>推送源码到 dev 分支</li></ol><p>Github Pages 有个特殊的规则，就是 &lt;username>.github.io 会默认使用 <code>master</code> 分支中的生产代码。这也就是为什么 <code>gh-pages -d public -b master</code> 中是指定 <code>master</code>，而不是 <code>gh-pages</code>。</p><p>因此，源码就需要放到非 <code>master</code> 分支上。我把博客的源码推到 <code>dev</code> 分支，并将其设置为默认。
-<img src=/p/a-guide-to-building-a-personal-website-with-gatsby/github_pages_setting.png width=1534 height=512 srcset="/p/a-guide-to-building-a-personal-website-with-gatsby/github_pages_setting_hu_38f145756a605710.png 480w, /p/a-guide-to-building-a-personal-website-with-gatsby/github_pages_setting_hu_8079660cb0bbcba.png 1024w" loading=lazy alt=image class=gallery-image data-flex-grow=299 data-flex-basis=719px></p><ol start=4><li>推送构建后的生产代码</li></ol><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-shell data-lang=shell><span style=display:flex><span>npm run deploy
-</span></span></code></pre></div><p>推送后应该稍微等一下，就可以访问个人网站了。</p><h1 id=总结>总结</h1><p>Gastby 优势</p><ul><li>相当的灵活，给个人网站巨大的修改空间</li><li>支持 graphql，数据调用方便</li><li>生态强大，1500+ 数量的插件基本满足大部分需求</li></ul><p>Gastby 劣势</p><ul><li>因其灵活，对个人博客的友好度就没那么高，md 文件及文件夹需要自己建立。不像 hexo 可以 <code>hexo new [layout] &lt;title></code> 这么方便</li></ul><p>总体来说，我对 Gatsby 还挺满意的。要是大家挖掘到好玩的插件、好看的主题也欢迎留言。
+在 src 目录下新建 <code>html.js</code>，开发一个用于控制主题的全局函数</li></ol><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span><span class=lnt>16
+</span><span class=lnt>17
+</span><span class=lnt>18
+</span><span class=lnt>19
+</span><span class=lnt>20
+</span><span class=lnt>21
+</span><span class=lnt>22
+</span><span class=lnt>23
+</span><span class=lnt>24
+</span><span class=lnt>25
+</span><span class=lnt>26
+</span><span class=lnt>27
+</span><span class=lnt>28
+</span><span class=lnt>29
+</span><span class=lnt>30
+</span><span class=lnt>31
+</span><span class=lnt>32
+</span><span class=lnt>33
+</span><span class=lnt>34
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-jsx data-lang=jsx><span class=line><span class=cl><span class=p>&lt;</span><span class=nt>script</span>
+</span></span><span class=line><span class=cl>  <span class=na>dangerouslySetInnerHTML</span><span class=o>=</span><span class=p>{{</span>
+</span></span><span class=line><span class=cl>    <span class=nx>__html</span><span class=o>:</span> <span class=sb>`
+</span></span></span><span class=line><span class=cl><span class=sb>    (function() {
+</span></span></span><span class=line><span class=cl><span class=sb>      window.__onThemeChange = function() {};
+</span></span></span><span class=line><span class=cl><span class=sb>      function setTheme(newTheme) {
+</span></span></span><span class=line><span class=cl><span class=sb>        window.__theme = newTheme;
+</span></span></span><span class=line><span class=cl><span class=sb>        preferredTheme = newTheme;
+</span></span></span><span class=line><span class=cl><span class=sb>        document.body.className = newTheme;
+</span></span></span><span class=line><span class=cl><span class=sb>        window.__onThemeChange(newTheme);
+</span></span></span><span class=line><span class=cl><span class=sb>      }
+</span></span></span><span class=line><span class=cl><span class=sb>
+</span></span></span><span class=line><span class=cl><span class=sb>      var preferredTheme;
+</span></span></span><span class=line><span class=cl><span class=sb>      try {
+</span></span></span><span class=line><span class=cl><span class=sb>        preferredTheme = localStorage.getItem(&#39;theme&#39;);
+</span></span></span><span class=line><span class=cl><span class=sb>      } catch (err) { }
+</span></span></span><span class=line><span class=cl><span class=sb>
+</span></span></span><span class=line><span class=cl><span class=sb>      window.__setPreferredTheme = function(newTheme) {
+</span></span></span><span class=line><span class=cl><span class=sb>        setTheme(newTheme);
+</span></span></span><span class=line><span class=cl><span class=sb>        try {
+</span></span></span><span class=line><span class=cl><span class=sb>          localStorage.setItem(&#39;theme&#39;, newTheme);
+</span></span></span><span class=line><span class=cl><span class=sb>        } catch (err) {}
+</span></span></span><span class=line><span class=cl><span class=sb>      }
+</span></span></span><span class=line><span class=cl><span class=sb>
+</span></span></span><span class=line><span class=cl><span class=sb>      var darkQuery = window.matchMedia(&#39;(prefers-color-scheme: dark)&#39;);
+</span></span></span><span class=line><span class=cl><span class=sb>      darkQuery.addListener(function(e) {
+</span></span></span><span class=line><span class=cl><span class=sb>        window.__setPreferredTheme(e.matches ? &#39;dark&#39; : &#39;light&#39;)
+</span></span></span><span class=line><span class=cl><span class=sb>      });
+</span></span></span><span class=line><span class=cl><span class=sb>
+</span></span></span><span class=line><span class=cl><span class=sb>      setTheme(preferredTheme || (darkQuery.matches ? &#39;dark&#39; : &#39;light&#39;));
+</span></span></span><span class=line><span class=cl><span class=sb>    })();
+</span></span></span><span class=line><span class=cl><span class=sb>  `</span>
+</span></span><span class=line><span class=cl>  <span class=p>}}</span>
+</span></span><span class=line><span class=cl><span class=p>/&gt;</span>
+</span></span></code></pre></td></tr></table></div></div><ol start=2><li>开发 Toggle 组件</li></ol><p>准备好两张 Icon 图片，然后把 <a class=link href=https://github.com/aaronshaf/react-toggle/ target=_blank rel=noopener>react-toggle</a> 魔改一下就行。</p><ol start=3><li>修改 layout</li></ol><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span><span class=lnt>16
+</span><span class=lnt>17
+</span><span class=lnt>18
+</span><span class=lnt>19
+</span><span class=lnt>20
+</span><span class=lnt>21
+</span><span class=lnt>22
+</span><span class=lnt>23
+</span><span class=lnt>24
+</span><span class=lnt>25
+</span><span class=lnt>26
+</span><span class=lnt>27
+</span><span class=lnt>28
+</span><span class=lnt>29
+</span><span class=lnt>30
+</span><span class=lnt>31
+</span><span class=lnt>32
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-jsx data-lang=jsx><span class=line><span class=cl><span class=p>{</span>
+</span></span><span class=line><span class=cl>  <span class=nx>theme</span> <span class=o>!=</span> <span class=kc>null</span> <span class=o>?</span> <span class=p>(</span>
+</span></span><span class=line><span class=cl>    <span class=p>&lt;</span><span class=nt>Toggle</span>
+</span></span><span class=line><span class=cl>      <span class=na>icons</span><span class=o>=</span><span class=p>{{</span>
+</span></span><span class=line><span class=cl>        <span class=nx>checked</span><span class=o>:</span> <span class=p>(</span>
+</span></span><span class=line><span class=cl>          <span class=p>&lt;</span><span class=nt>img</span>
+</span></span><span class=line><span class=cl>            <span class=na>src</span><span class=o>=</span><span class=p>{</span><span class=nx>moon</span><span class=p>}</span>
+</span></span><span class=line><span class=cl>            <span class=na>width</span><span class=o>=</span><span class=s>&#34;16&#34;</span>
+</span></span><span class=line><span class=cl>            <span class=na>height</span><span class=o>=</span><span class=s>&#34;16&#34;</span>
+</span></span><span class=line><span class=cl>            <span class=na>role</span><span class=o>=</span><span class=s>&#34;presentation&#34;</span>
+</span></span><span class=line><span class=cl>            <span class=na>style</span><span class=o>=</span><span class=p>{{</span> <span class=nx>pointerEvents</span><span class=o>:</span> <span class=s1>&#39;none&#39;</span> <span class=p>}}</span>
+</span></span><span class=line><span class=cl>          <span class=p>/&gt;</span>
+</span></span><span class=line><span class=cl>        <span class=p>),</span>
+</span></span><span class=line><span class=cl>        <span class=nx>unchecked</span><span class=o>:</span> <span class=p>(</span>
+</span></span><span class=line><span class=cl>          <span class=p>&lt;</span><span class=nt>img</span>
+</span></span><span class=line><span class=cl>            <span class=na>src</span><span class=o>=</span><span class=p>{</span><span class=nb>sun</span><span class=p>}</span>
+</span></span><span class=line><span class=cl>            <span class=na>width</span><span class=o>=</span><span class=s>&#34;16&#34;</span>
+</span></span><span class=line><span class=cl>            <span class=na>height</span><span class=o>=</span><span class=s>&#34;16&#34;</span>
+</span></span><span class=line><span class=cl>            <span class=na>role</span><span class=o>=</span><span class=s>&#34;presentation&#34;</span>
+</span></span><span class=line><span class=cl>            <span class=na>style</span><span class=o>=</span><span class=p>{{</span> <span class=nx>pointerEvents</span><span class=o>:</span> <span class=s1>&#39;none&#39;</span> <span class=p>}}</span>
+</span></span><span class=line><span class=cl>          <span class=p>/&gt;</span>
+</span></span><span class=line><span class=cl>        <span class=p>)</span>
+</span></span><span class=line><span class=cl>      <span class=p>}}</span>
+</span></span><span class=line><span class=cl>      <span class=na>checked</span><span class=o>=</span><span class=p>{</span><span class=nx>theme</span> <span class=o>===</span> <span class=s1>&#39;dark&#39;</span><span class=p>}</span>
+</span></span><span class=line><span class=cl>      <span class=na>onChange</span><span class=o>=</span><span class=p>{</span><span class=nx>e</span> <span class=p>=&gt;</span>
+</span></span><span class=line><span class=cl>        <span class=nb>window</span><span class=p>.</span><span class=nx>__setPreferredTheme</span><span class=p>(</span><span class=nx>e</span><span class=p>.</span><span class=nx>target</span><span class=p>.</span><span class=nx>checked</span> <span class=o>?</span> <span class=s1>&#39;dark&#39;</span> <span class=o>:</span> <span class=s1>&#39;light&#39;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>      <span class=p>}</span>
+</span></span><span class=line><span class=cl>    <span class=p>/&gt;</span>
+</span></span><span class=line><span class=cl>  <span class=p>)</span> <span class=o>:</span> <span class=p>(</span>
+</span></span><span class=line><span class=cl>    <span class=p>&lt;</span><span class=nt>div</span> <span class=na>style</span><span class=o>=</span><span class=p>{{</span> <span class=nx>height</span><span class=o>:</span> <span class=s1>&#39;24px&#39;</span> <span class=p>}}</span> <span class=p>/&gt;</span>
+</span></span><span class=line><span class=cl>  <span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span></code></pre></td></tr></table></div></div><ol start=4><li>编写全局样式
+编写 <code>global.css</code> 并在 <code>typography.js</code> 导入它，主要工作是给 body 配置 css 变量</li></ol><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span><span class=lnt>16
+</span><span class=lnt>17
+</span><span class=lnt>18
+</span><span class=lnt>19
+</span><span class=lnt>20
+</span><span class=lnt>21
+</span><span class=lnt>22
+</span><span class=lnt>23
+</span><span class=lnt>24
+</span><span class=lnt>25
+</span><span class=lnt>26
+</span><span class=lnt>27
+</span><span class=lnt>28
+</span><span class=lnt>29
+</span><span class=lnt>30
+</span><span class=lnt>31
+</span><span class=lnt>32
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-css data-lang=css><span class=line><span class=cl><span class=nt>body</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>  <span class=nv>--pink</span><span class=p>:</span> <span class=nb>rgb</span><span class=p>(</span><span class=mi>255</span><span class=p>,</span> <span class=mi>167</span><span class=p>,</span> <span class=mi>196</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>  <span class=k>background-color</span><span class=p>:</span> <span class=nf>var</span><span class=p>(</span><span class=o>--</span><span class=n>bg</span><span class=p>);</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=nt>body</span><span class=p>.</span><span class=nc>light</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>  <span class=nv>--bg</span><span class=p>:</span> <span class=mh>#ffffff</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>  <span class=nv>--bg-secondary</span><span class=p>:</span> <span class=nb>rgb</span><span class=p>(</span><span class=mi>249</span><span class=p>,</span> <span class=mi>250</span><span class=p>,</span> <span class=mi>251</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>  <span class=nv>--header</span><span class=p>:</span> <span class=nf>var</span><span class=p>(</span><span class=o>--</span><span class=kc>pink</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>  <span class=nv>--textNormal</span><span class=p>:</span> <span class=mh>#222</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>  <span class=nv>--textTitle</span><span class=p>:</span> <span class=mh>#222</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>  <span class=nv>--textLink</span><span class=p>:</span> <span class=mh>#d23669</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>  <span class=nv>--hr</span><span class=p>:</span> <span class=nb>hsla</span><span class=p>(</span><span class=mi>0</span><span class=p>,</span> <span class=mi>0</span><span class=kt>%</span><span class=p>,</span> <span class=mi>0</span><span class=kt>%</span><span class=p>,</span> <span class=mf>0.2</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>  <span class=nv>--inlineCode-bg</span><span class=p>:</span> <span class=nb>rgba</span><span class=p>(</span><span class=mi>255</span><span class=p>,</span> <span class=mi>229</span><span class=p>,</span> <span class=mi>100</span><span class=p>,</span> <span class=mf>0.2</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>  <span class=nv>--inlineCode-text</span><span class=p>:</span> <span class=mh>#1a1a1a</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>  <span class=nv>--form-shadow</span><span class=p>:</span> <span class=mi>0</span> <span class=mi>2</span><span class=kt>px</span> <span class=mi>15</span><span class=kt>px</span> <span class=mi>0</span> <span class=nb>rgba</span><span class=p>(</span><span class=mi>210</span><span class=p>,</span> <span class=mi>214</span><span class=p>,</span> <span class=mi>220</span><span class=p>,</span> <span class=mf>0.5</span><span class=p>);</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=nt>body</span><span class=p>.</span><span class=nc>dark</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>  <span class=kp>-webkit-</span><span class=n>font-smoothing</span><span class=p>:</span> <span class=n>antialiased</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>  <span class=nv>--bg</span><span class=p>:</span> <span class=mh>#282c35</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>  <span class=nv>--bg-secondary</span><span class=p>:</span> <span class=nb>rgb</span><span class=p>(</span><span class=mi>54</span><span class=p>,</span> <span class=mi>60</span><span class=p>,</span> <span class=mi>72</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>  <span class=nv>--header</span><span class=p>:</span> <span class=mh>#ffffff</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>  <span class=nv>--textNormal</span><span class=p>:</span> <span class=nb>rgba</span><span class=p>(</span><span class=mi>255</span><span class=p>,</span> <span class=mi>255</span><span class=p>,</span> <span class=mi>255</span><span class=p>,</span> <span class=mf>0.88</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>  <span class=nv>--textTitle</span><span class=p>:</span> <span class=mh>#ffffff</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>  <span class=nv>--textLink</span><span class=p>:</span> <span class=nf>var</span><span class=p>(</span><span class=o>--</span><span class=kc>pink</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>  <span class=nv>--hr</span><span class=p>:</span> <span class=nb>hsla</span><span class=p>(</span><span class=mi>0</span><span class=p>,</span> <span class=mi>0</span><span class=kt>%</span><span class=p>,</span> <span class=mi>100</span><span class=kt>%</span><span class=p>,</span> <span class=mf>0.2</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>  <span class=nv>--inlineCode-bg</span><span class=p>:</span> <span class=nb>rgba</span><span class=p>(</span><span class=mi>115</span><span class=p>,</span> <span class=mi>124</span><span class=p>,</span> <span class=mi>153</span><span class=p>,</span> <span class=mf>0.2</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>  <span class=nv>--inlineCode-text</span><span class=p>:</span> <span class=mh>#ffee93</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>  <span class=nv>--form-shadow</span><span class=p>:</span> <span class=mi>0</span> <span class=mi>2</span><span class=kt>px</span> <span class=mi>15</span><span class=kt>px</span> <span class=mi>0</span> <span class=nb>rgba</span><span class=p>(</span><span class=mi>26</span><span class=p>,</span> <span class=mi>26</span><span class=p>,</span> <span class=mi>27</span><span class=p>,</span> <span class=mf>0.637</span><span class=p>);</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span></code></pre></td></tr></table></div></div><p>最终效果就是这样
+<img src=/p/a-guide-to-building-a-personal-website-with-gatsby/result.png width=1418 height=1576 srcset="/p/a-guide-to-building-a-personal-website-with-gatsby/result_hu_855489fa0c5b79c2.png 480w, /p/a-guide-to-building-a-personal-website-with-gatsby/result_hu_30c9183349e94d0c.png 1024w" loading=lazy alt=image class=gallery-image data-flex-grow=89 data-flex-basis=215px></p><h1 id=部署>部署</h1><ol><li>安装 gh-pages</li></ol><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-shell data-lang=shell><span class=line><span class=cl>npm install gh-pages --save-dev
+</span></span></code></pre></td></tr></table></div></div><ol start=2><li>配置部署脚本</li></ol><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span><span class=lnt>3
+</span><span class=lnt>4
+</span><span class=lnt>5
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-json data-lang=json><span class=line><span class=cl><span class=p>{</span>
+</span></span><span class=line><span class=cl>  <span class=nt>&#34;scripts&#34;</span><span class=p>:</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=nt>&#34;deploy&#34;</span><span class=p>:</span> <span class=s2>&#34;gatsby build &amp;&amp; gh-pages -d public -b master&#34;</span>
+</span></span><span class=line><span class=cl>  <span class=p>}</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span></code></pre></td></tr></table></div></div><ol start=3><li>推送源码到 dev 分支</li></ol><p>Github Pages 有个特殊的规则，就是 &lt;username>.github.io 会默认使用 <code>master</code> 分支中的生产代码。这也就是为什么 <code>gh-pages -d public -b master</code> 中是指定 <code>master</code>，而不是 <code>gh-pages</code>。</p><p>因此，源码就需要放到非 <code>master</code> 分支上。我把博客的源码推到 <code>dev</code> 分支，并将其设置为默认。
+<img src=/p/a-guide-to-building-a-personal-website-with-gatsby/github_pages_setting.png width=1534 height=512 srcset="/p/a-guide-to-building-a-personal-website-with-gatsby/github_pages_setting_hu_38f145756a605710.png 480w, /p/a-guide-to-building-a-personal-website-with-gatsby/github_pages_setting_hu_8079660cb0bbcba.png 1024w" loading=lazy alt=image class=gallery-image data-flex-grow=299 data-flex-basis=719px></p><ol start=4><li>推送构建后的生产代码</li></ol><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-shell data-lang=shell><span class=line><span class=cl>npm run deploy
+</span></span></code></pre></td></tr></table></div></div><p>推送后应该稍微等一下，就可以访问个人网站了。</p><h1 id=总结>总结</h1><p>Gastby 优势</p><ul><li>相当的灵活，给个人网站巨大的修改空间</li><li>支持 graphql，数据调用方便</li><li>生态强大，1500+ 数量的插件基本满足大部分需求</li></ul><p>Gastby 劣势</p><ul><li>因其灵活，对个人博客的友好度就没那么高，md 文件及文件夹需要自己建立。不像 hexo 可以 <code>hexo new [layout] &lt;title></code> 这么方便</li></ul><p>总体来说，我对 Gatsby 还挺满意的。要是大家挖掘到好玩的插件、好看的主题也欢迎留言。
 最后，也欢迎大家互换友链 ➡️<a class=link href=https://sasuke40.github.io/ target=_blank rel=noopener>Edward Elric</a></p></section><footer class=article-footer><section class=article-share><a href="https://x.com/intent/tweet?text=%E4%BD%BF%E7%94%A8+Gatsby+%E6%90%AD%E5%BB%BA%E4%B8%AA%E4%BA%BA%E7%BD%91%E7%AB%99%E6%8C%87%E5%8D%97&amp;url=https%3A%2F%2Fedward40.com%2Fzh-cn%2Fp%2Fa-guide-to-building-a-personal-website-with-gatsby%2F" target=_blank rel="noopener noreferrer" aria-label="分享到 X"><span class=article-share-icon aria-hidden=true><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231zm-1.161 17.77h1.833L7.084 3.905H5.117L17.083 20.02z"/></svg>
 </span><span>分享到 X</span></a></section><section class=article-tags><a href=/zh-cn/tags/blog/>Blog</a>
 <a href=/zh-cn/tags/gatsby/>Gatsby</a>

@@ -8,206 +8,394 @@
 <span>朋友</span></a></li><li class=menu-bottom-section><ol class=menu><li id=i18n-switch><svg class="icon icon-tabler icon-tabler-language" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 5h7"/><path d="M9 3v2c0 4.418-2.239 8-5 8"/><path d="M5 9c-.003 2.144 2.952 3.908 6.7 4"/><path d="M12 20l4-9 4 9"/><path d="M19.1 18h-6.2"/></svg>
 <select name=language title=language onchange="window.location.href=this.selectedOptions[0].value"><option value=https://edward40.com/>English</option><option value=https://edward40.com/zh-cn/ selected>中文</option></select></li><li id=dark-mode-toggle><svg class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><circle cx="8" cy="12" r="2"/><rect x="2" y="6" width="20" height="12" rx="6"/></svg>
 <svg class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><circle cx="16" cy="12" r="2"/><rect x="2" y="6" width="20" height="12" rx="6"/></svg>
-<span>暗色模式</span></li></ol></li></ol></aside><aside class="sidebar right-sidebar sticky"><section class="widget archives"><div class=widget-icon><svg class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><line x1="5" y1="9" x2="19" y2="9"/><line x1="5" y1="15" x2="19" y2="15"/><line x1="11" y1="4" x2="7" y2="20"/><line x1="17" y1="4" x2="13" y2="20"/></svg></div><h2 class="widget-title section-title">目录</h2><div class=widget--toc><nav id=TableOfContents><ul><li><a href=#反模式无条件地将-prop-复制给-state>反模式：无条件地将 prop 复制给 state</a></li><li><a href=#反模式当-props-改变时清除-state>反模式：当 props 改变时清除 state</a></li></ul><ul><li><a href=#推荐完全受控组件>推荐：完全受控组件</a></li><li><a href=#推荐带有-key-的完全不受控组件>推荐：带有 key 的完全不受控组件</a></li><li><a href=#替代方案-1使用-id-prop-重置不受控组件>替代方案 1：使用 ID prop 重置不受控组件</a></li><li><a href=#替代方式-2在一个实例方法中重置不受控组件>替代方式 2：在一个实例方法中重置不受控组件</a></li></ul></nav></div></section></aside><main class="main full-width"><article class="has-image main-article"><header class=article-header><div class=article-image><a href=/zh-cn/p/you-may-dont-need-drevied-state/><img src=/p/you-may-dont-need-drevied-state/react-derived-state_hu_b016bdded8d155b4.jpg srcset="/p/you-may-dont-need-drevied-state/react-derived-state_hu_b016bdded8d155b4.jpg 800w, /p/you-may-dont-need-drevied-state/react-derived-state_hu_ca0677190594945b.jpg 1600w" width=800 height=333 loading=lazy alt="Featured image of post 你可能不需要 Derived State"></a></div><div class=article-details><header class=article-category><a href=/zh-cn/categories/frontend/ style=background-color:#e1efbe;color:#303d0f>Frontend</a></header><div class=article-title-wrapper><h2 class=article-title><a href=/zh-cn/p/you-may-dont-need-drevied-state/>你可能不需要 Derived State</a></h2></div><footer class=article-time><div><svg class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><path d="M11.795 21H5a2 2 0 01-2-2V7a2 2 0 012-2h12a2 2 0 012 2v4"/><circle cx="18" cy="18" r="4"/><path d="M15 3v4"/><path d="M7 3v4"/><path d="M3 11h16"/><path d="M18 16.496V18l1 1"/></svg>
+<span>暗色模式</span></li></ol></li></ol></aside><aside class="sidebar right-sidebar sticky"><section class="widget archives"><div class=widget-icon><svg class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><line x1="5" y1="9" x2="19" y2="9"/><line x1="5" y1="15" x2="19" y2="15"/><line x1="11" y1="4" x2="7" y2="20"/><line x1="17" y1="4" x2="13" y2="20"/></svg></div><h2 class="widget-title section-title">目录</h2><div class=widget--toc><nav id=TableOfContents><ol><li><a href=#反模式无条件地将-prop-复制给-state>反模式：无条件地将 prop 复制给 state</a></li><li><a href=#反模式当-props-改变时清除-state>反模式：当 props 改变时清除 state</a></li></ol><ol><li><a href=#推荐完全受控组件>推荐：完全受控组件</a></li><li><a href=#推荐带有-key-的完全不受控组件>推荐：带有 key 的完全不受控组件</a></li><li><a href=#替代方案-1使用-id-prop-重置不受控组件>替代方案 1：使用 ID prop 重置不受控组件</a></li><li><a href=#替代方式-2在一个实例方法中重置不受控组件>替代方式 2：在一个实例方法中重置不受控组件</a></li></ol></nav></div></section></aside><main class="main full-width"><article class="has-image main-article"><header class=article-header><div class=article-image><a href=/zh-cn/p/you-may-dont-need-drevied-state/><img src=/p/you-may-dont-need-drevied-state/react-derived-state_hu_b016bdded8d155b4.jpg srcset="/p/you-may-dont-need-drevied-state/react-derived-state_hu_b016bdded8d155b4.jpg 800w, /p/you-may-dont-need-drevied-state/react-derived-state_hu_ca0677190594945b.jpg 1600w" width=800 height=333 loading=lazy alt="Featured image of post 你可能不需要 Derived State"></a></div><div class=article-details><header class=article-category><a href=/zh-cn/categories/frontend/ style=background-color:#e1efbe;color:#303d0f>Frontend</a></header><div class=article-title-wrapper><h2 class=article-title><a href=/zh-cn/p/you-may-dont-need-drevied-state/>你可能不需要 Derived State</a></h2></div><footer class=article-time><div><svg class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><path d="M11.795 21H5a2 2 0 01-2-2V7a2 2 0 012-2h12a2 2 0 012 2v4"/><circle cx="18" cy="18" r="4"/><path d="M15 3v4"/><path d="M7 3v4"/><path d="M3 11h16"/><path d="M18 16.496V18l1 1"/></svg>
 <time class=article-time--published datetime=2018-06-15T00:00:00Z>Jun 15, 2018</time></div><div><svg class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
-<time class=article-time--reading>阅读时长: 9 分钟</time></div></footer><footer class=article-translations><svg class="icon icon-tabler icon-tabler-language" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 5h7"/><path d="M9 3v2c0 4.418-2.239 8-5 8"/><path d="M5 9c-.003 2.144 2.952 3.908 6.7 4"/><path d="M12 20l4-9 4 9"/><path d="M19.1 18h-6.2"/></svg><div><a href=https://edward40.com/p/you-may-dont-need-drevied-state/ class=link>English</a></div></footer></div></header><section class=article-content><p>React 16.4 包含了一个  <a class=link href="https://link.zhihu.com/?target=https%3A//reactjs.org/blog/2018/05/23/react-v-16-4.html%23bugfix-for-getderivedstatefromprops" target=_blank rel=noopener>getDerivedStateFromProps 的 bugfix</a>，这个 bug 导致一些 React 组件潜在的 bug 稳定复现。这个版本暴露了个案例，当你的应用正在使用反模式构建，则将会在此次修复后可能无法工作，我们对这个改动感到抱歉。在本文中，我们将阐述一些通常的使用 Derived State 的反模式以及相应的解决替代方案。</p><p>在很长一段时间，在 props 改变时响应 state 的更新，无需额外的渲染，唯一的途径就是  <code>componentWillReceiveProps</code>  这个生命周期方法。在 16.3 版本下，<a class=link href="https://link.zhihu.com/?target=https%3A//reactjs.org/blog/2018/03/29/react-v-16-3.html%23component-lifecycle-changes" target=_blank rel=noopener>我们介绍了一个替代的生命周期 getDerivedStateFromProps</a>  更加安全的方式来解决相同的用例。同时，我们意识到人们有很多关于使用这两个方法的错误解读，我们发现了这些反模式导致一些微妙且令人困惑的 bug。 <code>getDerivedStateFromProps</code>  在 16.4 中做了修复，<a class=link href="https://link.zhihu.com/?target=https%3A//github.com/facebook/react/issues/12898" target=_blank rel=noopener>使得 derived state 更加可预测</a>，因此滥用的后果更加容易被留意到。
+<time class=article-time--reading>阅读时长: 10 分钟</time></div></footer><footer class=article-translations><svg class="icon icon-tabler icon-tabler-language" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 5h7"/><path d="M9 3v2c0 4.418-2.239 8-5 8"/><path d="M5 9c-.003 2.144 2.952 3.908 6.7 4"/><path d="M12 20l4-9 4 9"/><path d="M19.1 18h-6.2"/></svg><div><a href=https://edward40.com/p/you-may-dont-need-drevied-state/ class=link>English</a></div></footer></div></header><section class=article-content><p>React 16.4 包含了一个  <a class=link href="https://link.zhihu.com/?target=https%3A//reactjs.org/blog/2018/05/23/react-v-16-4.html%23bugfix-for-getderivedstatefromprops" target=_blank rel=noopener>getDerivedStateFromProps 的 bugfix</a>，这个 bug 导致一些 React 组件潜在的 bug 稳定复现。这个版本暴露了个案例，当你的应用正在使用反模式构建，则将会在此次修复后可能无法工作，我们对这个改动感到抱歉。在本文中，我们将阐述一些通常的使用 Derived State 的反模式以及相应的解决替代方案。</p><p>在很长一段时间，在 props 改变时响应 state 的更新，无需额外的渲染，唯一的途径就是  <code>componentWillReceiveProps</code>  这个生命周期方法。在 16.3 版本下，<a class=link href="https://link.zhihu.com/?target=https%3A//reactjs.org/blog/2018/03/29/react-v-16-3.html%23component-lifecycle-changes" target=_blank rel=noopener>我们介绍了一个替代的生命周期 getDerivedStateFromProps</a>  更加安全的方式来解决相同的用例。同时，我们意识到人们有很多关于使用这两个方法的错误解读，我们发现了这些反模式导致一些微妙且令人困惑的 bug。 <code>getDerivedStateFromProps</code>  在 16.4 中做了修复，<a class=link href="https://link.zhihu.com/?target=https%3A//github.com/facebook/react/issues/12898" target=_blank rel=noopener>使得 derived state 更加可预测</a>，因此滥用的后果更加容易被留意到。
 Note 
 所有关于旧的  > <code>componentWillReceiveProps</code>  和新  > <code>getDerivedStateFromProps</code>  的反模式都会在本文中阐述。
-这篇文章涵盖以下话题：</p><ul><li><p>什么时候使用 derived state</p></li><li><p>使用 derived state 时通常的 bug</p><ul><li><p>反模式：无条件地将 prop 复制给 state</p></li><li><p>反模式：当 props 改变时清除 state</p></li></ul></li><li><p>推荐的方案</p></li><li><p>什么是 memoization ？</p></li></ul><hr><h1 id=什么时候使用-derived-state>什么时候使用 Derived State</h1><p><code>getDerivedStateFromProps</code>  存在只为了一个目的。它让组件在  <strong>props 发生改变</strong>时更新它自身的内部 state。我们之前的文章提供一些例子，例如：<a class=link href="https://link.zhihu.com/?target=https%3A//reactjs.org/blog/2018/03/27/update-on-async-rendering.html%23updating-state-based-on-props" target=_blank rel=noopener>基于 offset prop 的改变记录当前滚动位置</a>或者  <a class=link href="https://link.zhihu.com/?target=https%3A//reactjs.org/blog/2018/03/27/update-on-async-rendering.html%23fetching-external-data-when-props-change" target=_blank rel=noopener>通过源 prop 加载外部数据</a>。</p><p>我们没有提供更多的例子，因为这有一个常规的准则，<strong>应该保守地使用 derived state</strong>。所有我们看到关于 derived state 的问题从根本上可以归结成两类：(1) 无条件的以 props 更新 state 或者 (2) 每当 props 和 state 不同时就更新 state。(我们将在下面谈到更多细节。)</p><ul><li><p>当你使用 derived state 来暂存一些仅基于当前 props 的计算结果时，你不需要 derived state。查看  <a class=link href="https://link.zhihu.com/?target=https%3A//reactjs.org/blog/2018/06/07/you-probably-dont-need-derived-state.html%23what-about-memoization" target=_blank rel=noopener>什么是 memoization ?</a></p></li><li><p>当你无条件更新 derived state 抑或是每当 props 与 state 不同时更新 state，你的组件可能会频繁重置它的 state。</p></li></ul><hr><h1 id=使用-derived-state-时的常见-bug>使用 Derived State 时的常见 bug</h1><p>“受控的” 和 “不受控的” 这两个术语经常涉及到 form 的 input，然而他们也能描述组件数据存在的位置。当数据作为 props 传递时，则数据可以被认为是<strong>受控的</strong>(因为父组件<em>控制</em>了这些数据)。仅存在于内部 state 的数据可以被认为是<strong>不受控</strong>的(因为父组件不能直接改变它)。</p><p>derived state 的最常见错误就是混合了“受控”和“不受控”两种情况；当一个 derived state 值也使用  <code>setState</code>  来更新时，那它数据来源就不是唯一的。上文提到的“<a class=link href="https://link.zhihu.com/?target=https%3A//reactjs.org/blog/2018/03/27/update-on-async-rendering.html%23fetching-external-data-when-props-change" target=_blank rel=noopener>外部数据加载的例子</a>”看上去好像就是这样，但其实有本质上差别。在数据加载例子中，&lsquo;source&rsquo; prop 和 &rsquo;loading&rsquo; state 都有明确的数据来源。当 &lsquo;source&rsquo; prop <strong>改变</strong>时， &rsquo;loading&rsquo; state <strong>总会</strong>被覆盖。相反地，state 当且仅当 prop 改变时才会被覆盖，否则只能被 state 所在的组件所管理。</p><p>当这些约束被改变时问题就浮现了。这会产生两个经典形式。让我们看一看他们。</p><h2 id=反模式无条件地将-prop-复制给-state>反模式：无条件地将 prop 复制给 state</h2><p>一个常见关于  <code>getDerivedStateFromProps</code>  和  <code>componentWillReceiveProps</code>  的错误理解就是他们只会在 props “变化”时调用。无论是组件重新渲染还是 props 和之前“不同”，这些生命周期方法都会被调用。基于此，这两个生命周期方法总是被用于不安全地无条件地覆盖 state。<strong>这样做将导致 state 的更新发生丢失。</strong></p><p>让我们思考一个例子来说明这个问题。这里有一个  <code>EmailInput</code>  组件“映射”了一个 email 属性在 state 中：</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-javascript data-lang=javascript><span style=display:flex><span><span style=color:#66d9ef>class</span> <span style=color:#a6e22e>EmailInput</span> <span style=color:#66d9ef>extends</span> <span style=color:#a6e22e>Component</span> {
-</span></span><span style=display:flex><span>  <span style=color:#a6e22e>state</span> <span style=color:#f92672>=</span> { <span style=color:#a6e22e>email</span><span style=color:#f92672>:</span> <span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>props</span>.<span style=color:#a6e22e>email</span> }
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span>  <span style=color:#a6e22e>render</span>() {
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>return</span> <span style=color:#f92672>&lt;</span><span style=color:#a6e22e>input</span> <span style=color:#a6e22e>onChange</span><span style=color:#f92672>=</span>{<span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>handleChange</span>} <span style=color:#a6e22e>value</span><span style=color:#f92672>=</span>{<span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>state</span>.<span style=color:#a6e22e>email</span>} <span style=color:#f92672>/&gt;</span>
-</span></span><span style=display:flex><span>  }
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span>  <span style=color:#a6e22e>handleChange</span> <span style=color:#f92672>=</span> <span style=color:#a6e22e>event</span> =&gt; {
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>setState</span>({ <span style=color:#a6e22e>email</span><span style=color:#f92672>:</span> <span style=color:#a6e22e>event</span>.<span style=color:#a6e22e>target</span>.<span style=color:#a6e22e>value</span> })
-</span></span><span style=display:flex><span>  }
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span>  <span style=color:#a6e22e>componentWillReceiveProps</span>(<span style=color:#a6e22e>nextProps</span>) {
-</span></span><span style=display:flex><span>    <span style=color:#75715e>// This will erase any local state updates!
-</span></span></span><span style=display:flex><span>    <span style=color:#75715e>// Do not do this.
-</span></span></span><span style=display:flex><span>    <span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>setState</span>({ <span style=color:#a6e22e>email</span><span style=color:#f92672>:</span> <span style=color:#a6e22e>nextProps</span>.<span style=color:#a6e22e>email</span> })
-</span></span><span style=display:flex><span>  }
-</span></span><span style=display:flex><span>}
-</span></span></code></pre></div><p>首先，这个组件看上去没什么问题。State 被 props 传递进来的值所初始化，并在我们键入  <code>&lt;input></code>  的时候被更新。但是如果我们的父组件重新渲染的时候，我们输入到  <code>input</code>  的内容就会丢失(<a class=link href="https://link.zhihu.com/?target=https%3A//codesandbox.io/s/m3w9zn1z8x" target=_blank rel=noopener>看这个例子</a>)！即使我们在重置前进行比较  <code>nextProps.email !== this.state.email</code>也会这样。</p><p>在这个简单的例子中，只有当 email 属性被改变时加入  <code>shouldComponentUpdate</code>  来解决重渲染。然而在实践中，组件总是接受多个 props；另一个 prop 改变时依然会导致重渲染和不当重置。在函数和对象属性在内部被创建，在一个实质性的变化发生时，实现  <code>shouldComponentUpdate</code>  可靠地只返回 true 值变得困难。<a class=link href="https://link.zhihu.com/?target=https%3A//codesandbox.io/s/jl0w6r9w59" target=_blank rel=noopener>这里有个 demo 展示发生的情况</a>。因此， <code>shouldComponentUpdate</code>  作为性能优化的最好方式被使用，而不用在 derived state 中保证正确性。</p><p>至此，为何<strong>无条件地将 props 复制给 state 是一个坏想法</strong>显而易见。在 review 可能的解决方案，让我们来看看一个有关的问题模式：在 email 属性改变时，如果我们只更新 state ？</p><h2 id=反模式当-props-改变时清除-state>反模式：当 props 改变时清除 state</h2><p>继续上述的例子，当  <code>props.email</code>  改变时，我们可以通过只更新来避免意外地清除 state：</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-javascript data-lang=javascript><span style=display:flex><span><span style=color:#66d9ef>class</span> <span style=color:#a6e22e>EmailInput</span> <span style=color:#66d9ef>extends</span> <span style=color:#a6e22e>Component</span> {
-</span></span><span style=display:flex><span>  <span style=color:#a6e22e>state</span> <span style=color:#f92672>=</span> {
-</span></span><span style=display:flex><span>    <span style=color:#a6e22e>email</span><span style=color:#f92672>:</span> <span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>props</span>.<span style=color:#a6e22e>email</span>
-</span></span><span style=display:flex><span>  }
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span>  <span style=color:#a6e22e>componentWillReceiveProps</span>(<span style=color:#a6e22e>nextProps</span>) {
-</span></span><span style=display:flex><span>    <span style=color:#75715e>// Any time props.email changes, update state.
-</span></span></span><span style=display:flex><span>    <span style=color:#66d9ef>if</span> (<span style=color:#a6e22e>nextProps</span>.<span style=color:#a6e22e>email</span> <span style=color:#f92672>!==</span> <span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>props</span>.<span style=color:#a6e22e>email</span>) {
-</span></span><span style=display:flex><span>      <span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>setState</span>({
-</span></span><span style=display:flex><span>        <span style=color:#a6e22e>email</span><span style=color:#f92672>:</span> <span style=color:#a6e22e>nextProps</span>.<span style=color:#a6e22e>email</span>
-</span></span><span style=display:flex><span>      })
-</span></span><span style=display:flex><span>    }
-</span></span><span style=display:flex><span>  }
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span>  <span style=color:#75715e>// ...
-</span></span></span><span style=display:flex><span>}
-</span></span></code></pre></div><p>Note
+这篇文章涵盖以下话题：</p><ul><li><p>什么时候使用 derived state</p></li><li><p>使用 derived state 时通常的 bug</p><ul><li><p>反模式：无条件地将 prop 复制给 state</p></li><li><p>反模式：当 props 改变时清除 state</p></li></ul></li><li><p>推荐的方案</p></li><li><p>什么是 memoization ？</p></li></ul><hr><h1 id=什么时候使用-derived-state>什么时候使用 Derived State</h1><p><code>getDerivedStateFromProps</code>  存在只为了一个目的。它让组件在  <strong>props 发生改变</strong>时更新它自身的内部 state。我们之前的文章提供一些例子，例如：<a class=link href="https://link.zhihu.com/?target=https%3A//reactjs.org/blog/2018/03/27/update-on-async-rendering.html%23updating-state-based-on-props" target=_blank rel=noopener>基于 offset prop 的改变记录当前滚动位置</a>或者  <a class=link href="https://link.zhihu.com/?target=https%3A//reactjs.org/blog/2018/03/27/update-on-async-rendering.html%23fetching-external-data-when-props-change" target=_blank rel=noopener>通过源 prop 加载外部数据</a>。</p><p>我们没有提供更多的例子，因为这有一个常规的准则，<strong>应该保守地使用 derived state</strong>。所有我们看到关于 derived state 的问题从根本上可以归结成两类：(1) 无条件的以 props 更新 state 或者 (2) 每当 props 和 state 不同时就更新 state。(我们将在下面谈到更多细节。)</p><ul><li><p>当你使用 derived state 来暂存一些仅基于当前 props 的计算结果时，你不需要 derived state。查看  <a class=link href="https://link.zhihu.com/?target=https%3A//reactjs.org/blog/2018/06/07/you-probably-dont-need-derived-state.html%23what-about-memoization" target=_blank rel=noopener>什么是 memoization ?</a></p></li><li><p>当你无条件更新 derived state 抑或是每当 props 与 state 不同时更新 state，你的组件可能会频繁重置它的 state。</p></li></ul><hr><h1 id=使用-derived-state-时的常见-bug>使用 Derived State 时的常见 bug</h1><p>“受控的” 和 “不受控的” 这两个术语经常涉及到 form 的 input，然而他们也能描述组件数据存在的位置。当数据作为 props 传递时，则数据可以被认为是<strong>受控的</strong>(因为父组件<em>控制</em>了这些数据)。仅存在于内部 state 的数据可以被认为是<strong>不受控</strong>的(因为父组件不能直接改变它)。</p><p>derived state 的最常见错误就是混合了“受控”和“不受控”两种情况；当一个 derived state 值也使用  <code>setState</code>  来更新时，那它数据来源就不是唯一的。上文提到的“<a class=link href="https://link.zhihu.com/?target=https%3A//reactjs.org/blog/2018/03/27/update-on-async-rendering.html%23fetching-external-data-when-props-change" target=_blank rel=noopener>外部数据加载的例子</a>”看上去好像就是这样，但其实有本质上差别。在数据加载例子中，&lsquo;source&rsquo; prop 和 &rsquo;loading&rsquo; state 都有明确的数据来源。当 &lsquo;source&rsquo; prop <strong>改变</strong>时， &rsquo;loading&rsquo; state <strong>总会</strong>被覆盖。相反地，state 当且仅当 prop 改变时才会被覆盖，否则只能被 state 所在的组件所管理。</p><p>当这些约束被改变时问题就浮现了。这会产生两个经典形式。让我们看一看他们。</p><h2 id=反模式无条件地将-prop-复制给-state>反模式：无条件地将 prop 复制给 state</h2><p>一个常见关于  <code>getDerivedStateFromProps</code>  和  <code>componentWillReceiveProps</code>  的错误理解就是他们只会在 props “变化”时调用。无论是组件重新渲染还是 props 和之前“不同”，这些生命周期方法都会被调用。基于此，这两个生命周期方法总是被用于不安全地无条件地覆盖 state。<strong>这样做将导致 state 的更新发生丢失。</strong></p><p>让我们思考一个例子来说明这个问题。这里有一个  <code>EmailInput</code>  组件“映射”了一个 email 属性在 state 中：</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span><span class=lnt>16
+</span><span class=lnt>17
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-javascript data-lang=javascript><span class=line><span class=cl><span class=kr>class</span> <span class=nx>EmailInput</span> <span class=kr>extends</span> <span class=nx>Component</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>  <span class=nx>state</span> <span class=o>=</span> <span class=p>{</span> <span class=nx>email</span><span class=o>:</span> <span class=k>this</span><span class=p>.</span><span class=nx>props</span><span class=p>.</span><span class=nx>email</span> <span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>  <span class=nx>render</span><span class=p>()</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=k>return</span> <span class=o>&lt;</span><span class=nx>input</span> <span class=nx>onChange</span><span class=o>=</span><span class=p>{</span><span class=k>this</span><span class=p>.</span><span class=nx>handleChange</span><span class=p>}</span> <span class=nx>value</span><span class=o>=</span><span class=p>{</span><span class=k>this</span><span class=p>.</span><span class=nx>state</span><span class=p>.</span><span class=nx>email</span><span class=p>}</span> <span class=o>/&gt;</span>
+</span></span><span class=line><span class=cl>  <span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>  <span class=nx>handleChange</span> <span class=o>=</span> <span class=nx>event</span> <span class=p>=&gt;</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=k>this</span><span class=p>.</span><span class=nx>setState</span><span class=p>({</span> <span class=nx>email</span><span class=o>:</span> <span class=nx>event</span><span class=p>.</span><span class=nx>target</span><span class=p>.</span><span class=nx>value</span> <span class=p>})</span>
+</span></span><span class=line><span class=cl>  <span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>  <span class=nx>componentWillReceiveProps</span><span class=p>(</span><span class=nx>nextProps</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=c1>// This will erase any local state updates!
+</span></span></span><span class=line><span class=cl>    <span class=c1>// Do not do this.
+</span></span></span><span class=line><span class=cl>    <span class=k>this</span><span class=p>.</span><span class=nx>setState</span><span class=p>({</span> <span class=nx>email</span><span class=o>:</span> <span class=nx>nextProps</span><span class=p>.</span><span class=nx>email</span> <span class=p>})</span>
+</span></span><span class=line><span class=cl>  <span class=p>}</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span></code></pre></td></tr></table></div></div><p>首先，这个组件看上去没什么问题。State 被 props 传递进来的值所初始化，并在我们键入  <code>&lt;input></code>  的时候被更新。但是如果我们的父组件重新渲染的时候，我们输入到  <code>input</code>  的内容就会丢失(<a class=link href="https://link.zhihu.com/?target=https%3A//codesandbox.io/s/m3w9zn1z8x" target=_blank rel=noopener>看这个例子</a>)！即使我们在重置前进行比较  <code>nextProps.email !== this.state.email</code>也会这样。</p><p>在这个简单的例子中，只有当 email 属性被改变时加入  <code>shouldComponentUpdate</code>  来解决重渲染。然而在实践中，组件总是接受多个 props；另一个 prop 改变时依然会导致重渲染和不当重置。在函数和对象属性在内部被创建，在一个实质性的变化发生时，实现  <code>shouldComponentUpdate</code>  可靠地只返回 true 值变得困难。<a class=link href="https://link.zhihu.com/?target=https%3A//codesandbox.io/s/jl0w6r9w59" target=_blank rel=noopener>这里有个 demo 展示发生的情况</a>。因此， <code>shouldComponentUpdate</code>  作为性能优化的最好方式被使用，而不用在 derived state 中保证正确性。</p><p>至此，为何<strong>无条件地将 props 复制给 state 是一个坏想法</strong>显而易见。在 review 可能的解决方案，让我们来看看一个有关的问题模式：在 email 属性改变时，如果我们只更新 state ？</p><h2 id=反模式当-props-改变时清除-state>反模式：当 props 改变时清除 state</h2><p>继续上述的例子，当  <code>props.email</code>  改变时，我们可以通过只更新来避免意外地清除 state：</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span><span class=lnt>16
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-javascript data-lang=javascript><span class=line><span class=cl><span class=kr>class</span> <span class=nx>EmailInput</span> <span class=kr>extends</span> <span class=nx>Component</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>  <span class=nx>state</span> <span class=o>=</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=nx>email</span><span class=o>:</span> <span class=k>this</span><span class=p>.</span><span class=nx>props</span><span class=p>.</span><span class=nx>email</span>
+</span></span><span class=line><span class=cl>  <span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>  <span class=nx>componentWillReceiveProps</span><span class=p>(</span><span class=nx>nextProps</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=c1>// Any time props.email changes, update state.
+</span></span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=p>(</span><span class=nx>nextProps</span><span class=p>.</span><span class=nx>email</span> <span class=o>!==</span> <span class=k>this</span><span class=p>.</span><span class=nx>props</span><span class=p>.</span><span class=nx>email</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>      <span class=k>this</span><span class=p>.</span><span class=nx>setState</span><span class=p>({</span>
+</span></span><span class=line><span class=cl>        <span class=nx>email</span><span class=o>:</span> <span class=nx>nextProps</span><span class=p>.</span><span class=nx>email</span>
+</span></span><span class=line><span class=cl>      <span class=p>})</span>
+</span></span><span class=line><span class=cl>    <span class=p>}</span>
+</span></span><span class=line><span class=cl>  <span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>  <span class=c1>// ...
+</span></span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span></code></pre></td></tr></table></div></div><p>Note
 不仅在以上例子中  > <code>componentWillReceiveProps</code> ,一个的反模式也被用于  > <code>getDerivedStateFromProps</code>  中。
-我们做了很大的改进。现在我们的组件在 props 实质变化时才会清楚我们输入的内容。</p><p>但依旧存在一个微妙的问题。想象一下一个密码管理应用使用上述输入组件。当在两个相同 email 的账户下切换时，输入组件重置会失败。这是因为两个账户传递给组件的 prop 值是相同的！这使得用户感到诧异，一个账户没有保存的变更会影响另一个共享同一 email 的账号上。(<a class=link href="https://link.zhihu.com/?target=https%3A//codesandbox.io/s/mz2lnkjkrx" target=_blank rel=noopener>这里看 demo</a>)</p><p>这种设计是有本质缺陷的，但它是最容易犯的。(<a class=link href="https://link.zhihu.com/?target=https%3A//twitter.com/brian_d_vaughn/status/959600888242307072" target=_blank rel=noopener>我就犯过！</a>)幸运的是，以下有两个更好的替代方案。而关键就是对每一片数据，你需要选一个控制数据并以其作为真实源的简单组件，并避免副本数据存在于其他组件。让我们来看一下这些替代方案。</p><hr><h1 id=优选方案>优选方案</h1><h2 id=推荐完全受控组件>推荐：完全受控组件</h2><p>一个避免上述涉及问题的途径就是完全地移除我们组件中的 state。如果 email 地址只存在于 prop，那我们没必要担心 state 的冲突。我们甚至可以把  <code>EmailInput</code>  缓存一个更加轻量的函数式的组件：</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-javascript data-lang=javascript><span style=display:flex><span><span style=color:#66d9ef>function</span> <span style=color:#a6e22e>EmailInput</span>(<span style=color:#a6e22e>props</span>) {
-</span></span><span style=display:flex><span>  <span style=color:#66d9ef>return</span> <span style=color:#f92672>&lt;</span><span style=color:#a6e22e>input</span> <span style=color:#a6e22e>onChange</span><span style=color:#f92672>=</span>{<span style=color:#a6e22e>props</span>.<span style=color:#a6e22e>onChange</span>} <span style=color:#a6e22e>value</span><span style=color:#f92672>=</span>{<span style=color:#a6e22e>props</span>.<span style=color:#a6e22e>email</span>} <span style=color:#f92672>/&gt;</span>
-</span></span><span style=display:flex><span>}
-</span></span></code></pre></div><p>这个途径简化了我们组件的实现，但是我们如果想存储草稿的时候，父组件还是需要手工完成这件事。(<a class=link href="https://link.zhihu.com/?target=https%3A//codesandbox.io/s/7154w1l551" target=_blank rel=noopener>点这看这种模式的例子</a>)</p><h2 id=推荐带有-key-的完全不受控组件>推荐：带有 key 的完全不受控组件</h2><p>另一个替代方案就是我们的组件完全的控制自己的 email state “草稿”。在此例子中，我们的组件依然可以接收一个来自于<em>初始值</em>，但它将会忽略后面 prop 的改动：</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-javascript data-lang=javascript><span style=display:flex><span><span style=color:#66d9ef>class</span> <span style=color:#a6e22e>EmailInput</span> <span style=color:#66d9ef>extends</span> <span style=color:#a6e22e>Component</span> {
-</span></span><span style=display:flex><span>  <span style=color:#a6e22e>state</span> <span style=color:#f92672>=</span> { <span style=color:#a6e22e>email</span><span style=color:#f92672>:</span> <span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>props</span>.<span style=color:#a6e22e>defaultEmail</span> }
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span>  <span style=color:#a6e22e>handleChange</span> <span style=color:#f92672>=</span> <span style=color:#a6e22e>event</span> =&gt; {
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>setState</span>({ <span style=color:#a6e22e>email</span><span style=color:#f92672>:</span> <span style=color:#a6e22e>event</span>.<span style=color:#a6e22e>target</span>.<span style=color:#a6e22e>value</span> })
-</span></span><span style=display:flex><span>  }
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span>  <span style=color:#a6e22e>render</span>() {
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>return</span> <span style=color:#f92672>&lt;</span><span style=color:#a6e22e>input</span> <span style=color:#a6e22e>onChange</span><span style=color:#f92672>=</span>{<span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>handleChange</span>} <span style=color:#a6e22e>value</span><span style=color:#f92672>=</span>{<span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>state</span>.<span style=color:#a6e22e>email</span>} <span style=color:#f92672>/&gt;</span>
-</span></span><span style=display:flex><span>  }
-</span></span><span style=display:flex><span>}
-</span></span></code></pre></div><p>为了能在不同的情境下重置值(如密码管理方案)，我们使用特殊的 React 属性  <code>key</code> 。当  <code>key</code>  改变时，React <a class=link href="https://link.zhihu.com/?target=https%3A//reactjs.org/docs/reconciliation.html%23keys" target=_blank rel=noopener>将创建一个新的组件实例而不是更新现有的这个</a>。Keys 经常被用于动态 list，但在这里依然管用。在我们的案例中，我们能根据 user ID 在新用户被选中时重新创建 email 输入组件：</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-javascript data-lang=javascript><span style=display:flex><span><span style=color:#f92672>&lt;</span><span style=color:#a6e22e>EmailInput</span> <span style=color:#a6e22e>defaultEmail</span><span style=color:#f92672>=</span>{<span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>props</span>.<span style=color:#a6e22e>user</span>.<span style=color:#a6e22e>email</span>} <span style=color:#a6e22e>key</span><span style=color:#f92672>=</span>{<span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>props</span>.<span style=color:#a6e22e>user</span>.<span style=color:#a6e22e>id</span>} <span style=color:#f92672>/&gt;</span>
-</span></span></code></pre></div><p>每当 ID 改变时， <code>EmailInput</code>  将会被重新创建，它的 state 将会用最新的  <code>defaultEmail</code>  值重置。(<a class=link href="https://link.zhihu.com/?target=https%3A//codesandbox.io/s/6v1znlxyxn" target=_blank rel=noopener>点这里看这种模式的例子</a>)使用这种途径，你不需要为每一个输入组件加  <code>key</code> 。也许在 from 中加一个  <code>key</code>  会来得更好。每当 key 改变时，所有在 from 里的组件都会用一个新的 initialized state 来重新创建。</p><p>更多的案例中，这是一个处理需要被重置的 state 的最佳方式。
+我们做了很大的改进。现在我们的组件在 props 实质变化时才会清楚我们输入的内容。</p><p>但依旧存在一个微妙的问题。想象一下一个密码管理应用使用上述输入组件。当在两个相同 email 的账户下切换时，输入组件重置会失败。这是因为两个账户传递给组件的 prop 值是相同的！这使得用户感到诧异，一个账户没有保存的变更会影响另一个共享同一 email 的账号上。(<a class=link href="https://link.zhihu.com/?target=https%3A//codesandbox.io/s/mz2lnkjkrx" target=_blank rel=noopener>这里看 demo</a>)</p><p>这种设计是有本质缺陷的，但它是最容易犯的。(<a class=link href="https://link.zhihu.com/?target=https%3A//twitter.com/brian_d_vaughn/status/959600888242307072" target=_blank rel=noopener>我就犯过！</a>)幸运的是，以下有两个更好的替代方案。而关键就是对每一片数据，你需要选一个控制数据并以其作为真实源的简单组件，并避免副本数据存在于其他组件。让我们来看一下这些替代方案。</p><hr><h1 id=优选方案>优选方案</h1><h2 id=推荐完全受控组件>推荐：完全受控组件</h2><p>一个避免上述涉及问题的途径就是完全地移除我们组件中的 state。如果 email 地址只存在于 prop，那我们没必要担心 state 的冲突。我们甚至可以把  <code>EmailInput</code>  缓存一个更加轻量的函数式的组件：</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span><span class=lnt>3
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-javascript data-lang=javascript><span class=line><span class=cl><span class=kd>function</span> <span class=nx>EmailInput</span><span class=p>(</span><span class=nx>props</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>  <span class=k>return</span> <span class=o>&lt;</span><span class=nx>input</span> <span class=nx>onChange</span><span class=o>=</span><span class=p>{</span><span class=nx>props</span><span class=p>.</span><span class=nx>onChange</span><span class=p>}</span> <span class=nx>value</span><span class=o>=</span><span class=p>{</span><span class=nx>props</span><span class=p>.</span><span class=nx>email</span><span class=p>}</span> <span class=o>/&gt;</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span></code></pre></td></tr></table></div></div><p>这个途径简化了我们组件的实现，但是我们如果想存储草稿的时候，父组件还是需要手工完成这件事。(<a class=link href="https://link.zhihu.com/?target=https%3A//codesandbox.io/s/7154w1l551" target=_blank rel=noopener>点这看这种模式的例子</a>)</p><h2 id=推荐带有-key-的完全不受控组件>推荐：带有 key 的完全不受控组件</h2><p>另一个替代方案就是我们的组件完全的控制自己的 email state “草稿”。在此例子中，我们的组件依然可以接收一个来自于<em>初始值</em>，但它将会忽略后面 prop 的改动：</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-javascript data-lang=javascript><span class=line><span class=cl><span class=kr>class</span> <span class=nx>EmailInput</span> <span class=kr>extends</span> <span class=nx>Component</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>  <span class=nx>state</span> <span class=o>=</span> <span class=p>{</span> <span class=nx>email</span><span class=o>:</span> <span class=k>this</span><span class=p>.</span><span class=nx>props</span><span class=p>.</span><span class=nx>defaultEmail</span> <span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>  <span class=nx>handleChange</span> <span class=o>=</span> <span class=nx>event</span> <span class=p>=&gt;</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=k>this</span><span class=p>.</span><span class=nx>setState</span><span class=p>({</span> <span class=nx>email</span><span class=o>:</span> <span class=nx>event</span><span class=p>.</span><span class=nx>target</span><span class=p>.</span><span class=nx>value</span> <span class=p>})</span>
+</span></span><span class=line><span class=cl>  <span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>  <span class=nx>render</span><span class=p>()</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=k>return</span> <span class=o>&lt;</span><span class=nx>input</span> <span class=nx>onChange</span><span class=o>=</span><span class=p>{</span><span class=k>this</span><span class=p>.</span><span class=nx>handleChange</span><span class=p>}</span> <span class=nx>value</span><span class=o>=</span><span class=p>{</span><span class=k>this</span><span class=p>.</span><span class=nx>state</span><span class=p>.</span><span class=nx>email</span><span class=p>}</span> <span class=o>/&gt;</span>
+</span></span><span class=line><span class=cl>  <span class=p>}</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span></code></pre></td></tr></table></div></div><p>为了能在不同的情境下重置值(如密码管理方案)，我们使用特殊的 React 属性  <code>key</code> 。当  <code>key</code>  改变时，React <a class=link href="https://link.zhihu.com/?target=https%3A//reactjs.org/docs/reconciliation.html%23keys" target=_blank rel=noopener>将创建一个新的组件实例而不是更新现有的这个</a>。Keys 经常被用于动态 list，但在这里依然管用。在我们的案例中，我们能根据 user ID 在新用户被选中时重新创建 email 输入组件：</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-javascript data-lang=javascript><span class=line><span class=cl><span class=o>&lt;</span><span class=nx>EmailInput</span> <span class=nx>defaultEmail</span><span class=o>=</span><span class=p>{</span><span class=k>this</span><span class=p>.</span><span class=nx>props</span><span class=p>.</span><span class=nx>user</span><span class=p>.</span><span class=nx>email</span><span class=p>}</span> <span class=nx>key</span><span class=o>=</span><span class=p>{</span><span class=k>this</span><span class=p>.</span><span class=nx>props</span><span class=p>.</span><span class=nx>user</span><span class=p>.</span><span class=nx>id</span><span class=p>}</span> <span class=o>/&gt;</span>
+</span></span></code></pre></td></tr></table></div></div><p>每当 ID 改变时， <code>EmailInput</code>  将会被重新创建，它的 state 将会用最新的  <code>defaultEmail</code>  值重置。(<a class=link href="https://link.zhihu.com/?target=https%3A//codesandbox.io/s/6v1znlxyxn" target=_blank rel=noopener>点这里看这种模式的例子</a>)使用这种途径，你不需要为每一个输入组件加  <code>key</code> 。也许在 from 中加一个  <code>key</code>  会来得更好。每当 key 改变时，所有在 from 里的组件都会用一个新的 initialized state 来重新创建。</p><p>更多的案例中，这是一个处理需要被重置的 state 的最佳方式。
 Note
-虽然这貌似会很慢，在性能差异无关紧要的时候。当组件有很重的更新逻辑时候，使用一个 key ，忽略子树 diffing 甚至会更快。</p><h2 id=替代方案-1使用-id-prop-重置不受控组件>替代方案 1：使用 ID prop 重置不受控组件</h2><p>如果  <code>key</code>  由于某些原因不能被使用(也许组件有昂贵的初始化代价)，一个可行但笨重的方案就是在  <code>getDerivedStateFromProps</code>  中监听 “userID” 的改变：</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-javascript data-lang=javascript><span style=display:flex><span><span style=color:#66d9ef>class</span> <span style=color:#a6e22e>EmailInput</span> <span style=color:#66d9ef>extends</span> <span style=color:#a6e22e>Component</span> {
-</span></span><span style=display:flex><span>  <span style=color:#a6e22e>state</span> <span style=color:#f92672>=</span> {
-</span></span><span style=display:flex><span>    <span style=color:#a6e22e>email</span><span style=color:#f92672>:</span> <span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>props</span>.<span style=color:#a6e22e>defaultEmail</span>,
-</span></span><span style=display:flex><span>    <span style=color:#a6e22e>prevPropsUserID</span><span style=color:#f92672>:</span> <span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>props</span>.<span style=color:#a6e22e>userID</span>
-</span></span><span style=display:flex><span>  }
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span>  <span style=color:#66d9ef>static</span> <span style=color:#a6e22e>getDerivedStateFromProps</span>(<span style=color:#a6e22e>props</span>, <span style=color:#a6e22e>state</span>) {
-</span></span><span style=display:flex><span>    <span style=color:#75715e>// Any time the current user changes,
-</span></span></span><span style=display:flex><span>    <span style=color:#75715e>// Reset any parts of state that are tied to that user.
-</span></span></span><span style=display:flex><span>    <span style=color:#75715e>// In this simple example, that&#39;s just the email.
-</span></span></span><span style=display:flex><span>    <span style=color:#66d9ef>if</span> (<span style=color:#a6e22e>props</span>.<span style=color:#a6e22e>userID</span> <span style=color:#f92672>!==</span> <span style=color:#a6e22e>state</span>.<span style=color:#a6e22e>prevPropsUserID</span>) {
-</span></span><span style=display:flex><span>      <span style=color:#66d9ef>return</span> {
-</span></span><span style=display:flex><span>        <span style=color:#a6e22e>prevPropsUserID</span><span style=color:#f92672>:</span> <span style=color:#a6e22e>props</span>.<span style=color:#a6e22e>userID</span>,
-</span></span><span style=display:flex><span>        <span style=color:#a6e22e>email</span><span style=color:#f92672>:</span> <span style=color:#a6e22e>props</span>.<span style=color:#a6e22e>defaultEmail</span>
-</span></span><span style=display:flex><span>      }
-</span></span><span style=display:flex><span>    }
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>return</span> <span style=color:#66d9ef>null</span>
-</span></span><span style=display:flex><span>  }
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span>  <span style=color:#75715e>// ...
-</span></span></span><span style=display:flex><span>}
-</span></span></code></pre></div><p>这也提供了灵活性——重置部分被我们选中的组件内部 state。(<a class=link href="https://link.zhihu.com/?target=https%3A//codesandbox.io/s/rjyvp7l3rq" target=_blank rel=noopener>点这里看此模式的 demo</a>)
+虽然这貌似会很慢，在性能差异无关紧要的时候。当组件有很重的更新逻辑时候，使用一个 key ，忽略子树 diffing 甚至会更快。</p><h2 id=替代方案-1使用-id-prop-重置不受控组件>替代方案 1：使用 ID prop 重置不受控组件</h2><p>如果  <code>key</code>  由于某些原因不能被使用(也许组件有昂贵的初始化代价)，一个可行但笨重的方案就是在  <code>getDerivedStateFromProps</code>  中监听 “userID” 的改变：</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span><span class=lnt>16
+</span><span class=lnt>17
+</span><span class=lnt>18
+</span><span class=lnt>19
+</span><span class=lnt>20
+</span><span class=lnt>21
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-javascript data-lang=javascript><span class=line><span class=cl><span class=kr>class</span> <span class=nx>EmailInput</span> <span class=kr>extends</span> <span class=nx>Component</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>  <span class=nx>state</span> <span class=o>=</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=nx>email</span><span class=o>:</span> <span class=k>this</span><span class=p>.</span><span class=nx>props</span><span class=p>.</span><span class=nx>defaultEmail</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>    <span class=nx>prevPropsUserID</span><span class=o>:</span> <span class=k>this</span><span class=p>.</span><span class=nx>props</span><span class=p>.</span><span class=nx>userID</span>
+</span></span><span class=line><span class=cl>  <span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>  <span class=kr>static</span> <span class=nx>getDerivedStateFromProps</span><span class=p>(</span><span class=nx>props</span><span class=p>,</span> <span class=nx>state</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=c1>// Any time the current user changes,
+</span></span></span><span class=line><span class=cl>    <span class=c1>// Reset any parts of state that are tied to that user.
+</span></span></span><span class=line><span class=cl>    <span class=c1>// In this simple example, that&#39;s just the email.
+</span></span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=p>(</span><span class=nx>props</span><span class=p>.</span><span class=nx>userID</span> <span class=o>!==</span> <span class=nx>state</span><span class=p>.</span><span class=nx>prevPropsUserID</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>      <span class=k>return</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>        <span class=nx>prevPropsUserID</span><span class=o>:</span> <span class=nx>props</span><span class=p>.</span><span class=nx>userID</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>        <span class=nx>email</span><span class=o>:</span> <span class=nx>props</span><span class=p>.</span><span class=nx>defaultEmail</span>
+</span></span><span class=line><span class=cl>      <span class=p>}</span>
+</span></span><span class=line><span class=cl>    <span class=p>}</span>
+</span></span><span class=line><span class=cl>    <span class=k>return</span> <span class=kc>null</span>
+</span></span><span class=line><span class=cl>  <span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>  <span class=c1>// ...
+</span></span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span></code></pre></td></tr></table></div></div><p>这也提供了灵活性——重置部分被我们选中的组件内部 state。(<a class=link href="https://link.zhihu.com/?target=https%3A//codesandbox.io/s/rjyvp7l3rq" target=_blank rel=noopener>点这里看此模式的 demo</a>)
 Note
-及时以上例子展示了  > <code>getDerivedStateFromProps</code> ，同样的技术手段也可以被用在  > <code>componentWillReceiveProps</code> 。</p><h2 id=替代方式-2在一个实例方法中重置不受控组件>替代方式 2：在一个实例方法中重置不受控组件</h2><p>更罕见地，你可能需要重置 state 即使没有适当的 ID 可用为  <code>key</code> 。一个解决方案就是每次你想重置时用一个随机数或者自增数字重置 key。另一个可行的方案是暴露一个实例方法命令式的重置内部 state：</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-javascript data-lang=javascript><span style=display:flex><span><span style=color:#66d9ef>class</span> <span style=color:#a6e22e>EmailInput</span> <span style=color:#66d9ef>extends</span> <span style=color:#a6e22e>Component</span> {
-</span></span><span style=display:flex><span>  <span style=color:#a6e22e>state</span> <span style=color:#f92672>=</span> {
-</span></span><span style=display:flex><span>    <span style=color:#a6e22e>email</span><span style=color:#f92672>:</span> <span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>props</span>.<span style=color:#a6e22e>defaultEmail</span>
-</span></span><span style=display:flex><span>  }
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span>  <span style=color:#a6e22e>resetEmailForNewUser</span>(<span style=color:#a6e22e>newEmail</span>) {
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>setState</span>({ <span style=color:#a6e22e>email</span><span style=color:#f92672>:</span> <span style=color:#a6e22e>newEmail</span> })
-</span></span><span style=display:flex><span>  }
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span>  <span style=color:#75715e>// ...
-</span></span></span><span style=display:flex><span>}
-</span></span></code></pre></div><p>父组件能<a class=link href="https://link.zhihu.com/?target=https%3A//reactjs.org/docs/glossary.html%23refs" target=_blank rel=noopener>用 ref 来调用这个方法</a>。(<a class=link href="https://link.zhihu.com/?target=https%3A//codesandbox.io/s/l70krvpykl" target=_blank rel=noopener>点击这看这个模式例子</a>)</p><p>Refs 在这个确定的例子中是有用的，但通常上我们建议你保守使用。甚至在这个 demo 中，这个必要的方法是不理想的，因为本来一次的渲染会变成两次。</p><hr><h1 id=扼要重述>扼要重述</h1><p>重述一下，当设计一个组件的时候，决定数据是否受控或不受控是至关重要的。</p><p>让组件变得<strong>受控</strong>，而不是试图在** state 中复制一个 prop **，在一些父组件的 state 中联合两个分散的值。举个例子，与其子组件接收一个“已提交的” <code>props.value</code>  并跟踪一个“草稿” <code>state.value</code> ，不如在父组件中管理  <code>state.draftValue</code>  和  <code>state.committedValue</code> ，并控制直接控制子组件的值。这让数据流更加明确和可预测。</p><p>对<strong>不受控</strong>组件，如果你在一个特殊的 prop (通常是 ID)改变时试图重置 state，你有一些选择：</p><ul><li><p><strong>推荐：重置所有内部 state，使用 key 属性</strong></p></li><li><p>替代方案 1：<em>仅重置确定的 state 字段</em>，监听特定属性的变化(例如： <code>props.userID</code>)。</p></li><li><p>替代方案 2：你也可以考虑使用 refs 调用一个命令式实例方法。</p></li></ul><hr><h1 id=什么是-memoization->什么是 memoization ?</h1><p>我们也看到，仅当输入变化的时候，derived state 被用于确保关键值被用于  <code>render</code>  中会重新计算。这个技巧被称之为  <a class=link href="https://link.zhihu.com/?target=https%3A//en.wikipedia.org/wiki/Memoization" target=_blank rel=noopener>memoization</a>。</p><p>使用 derived state 来完成 memoization 并不一定是坏事，但这经常不是最佳方案。管理 derived state 具有内在复杂度，这个复杂度随着属性的增加而提升。例如，如果我们想要加入第二个 derived feild 到我们的组件 state，那么我们的实现将需要分别跟踪两者的变化。</p><p>让我们来看一个例子——组件携带一个属性(一个 item list)，并渲染匹配用户输入的搜索查询的 item。我们使用 derived state 存储过滤的 list：</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-javascript data-lang=javascript><span style=display:flex><span><span style=color:#66d9ef>class</span> <span style=color:#a6e22e>Example</span> <span style=color:#66d9ef>extends</span> <span style=color:#a6e22e>Component</span> {
-</span></span><span style=display:flex><span>  <span style=color:#a6e22e>state</span> <span style=color:#f92672>=</span> {
-</span></span><span style=display:flex><span>    <span style=color:#a6e22e>filterText</span><span style=color:#f92672>:</span> <span style=color:#e6db74>&#39;&#39;</span>
-</span></span><span style=display:flex><span>  }
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span>  <span style=color:#75715e>// *******************************************************
-</span></span></span><span style=display:flex><span>  <span style=color:#75715e>// NOTE: this example is NOT the recommended approach.
-</span></span></span><span style=display:flex><span>  <span style=color:#75715e>// See the examples below for our recommendations instead.
-</span></span></span><span style=display:flex><span>  <span style=color:#75715e>// *******************************************************
-</span></span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span>  <span style=color:#66d9ef>static</span> <span style=color:#a6e22e>getDerivedStateFromProps</span>(<span style=color:#a6e22e>props</span>, <span style=color:#a6e22e>state</span>) {
-</span></span><span style=display:flex><span>    <span style=color:#75715e>// Re-run the filter whenever the list array or filter text change.
-</span></span></span><span style=display:flex><span>    <span style=color:#75715e>// Note we need to store prevPropsList and prevFilterText to detect changes.
-</span></span></span><span style=display:flex><span>    <span style=color:#66d9ef>if</span> (
-</span></span><span style=display:flex><span>      <span style=color:#a6e22e>props</span>.<span style=color:#a6e22e>list</span> <span style=color:#f92672>!==</span> <span style=color:#a6e22e>state</span>.<span style=color:#a6e22e>prevPropsList</span> <span style=color:#f92672>||</span>
-</span></span><span style=display:flex><span>      <span style=color:#a6e22e>state</span>.<span style=color:#a6e22e>prevFilterText</span> <span style=color:#f92672>!==</span> <span style=color:#a6e22e>state</span>.<span style=color:#a6e22e>filterText</span>
-</span></span><span style=display:flex><span>    ) {
-</span></span><span style=display:flex><span>      <span style=color:#66d9ef>return</span> {
-</span></span><span style=display:flex><span>        <span style=color:#a6e22e>prevPropsList</span><span style=color:#f92672>:</span> <span style=color:#a6e22e>props</span>.<span style=color:#a6e22e>list</span>,
-</span></span><span style=display:flex><span>        <span style=color:#a6e22e>prevFilterText</span><span style=color:#f92672>:</span> <span style=color:#a6e22e>state</span>.<span style=color:#a6e22e>filterText</span>,
-</span></span><span style=display:flex><span>        <span style=color:#a6e22e>filteredList</span><span style=color:#f92672>:</span> <span style=color:#a6e22e>props</span>.<span style=color:#a6e22e>list</span>.<span style=color:#a6e22e>filter</span>(<span style=color:#a6e22e>item</span> =&gt;
-</span></span><span style=display:flex><span>          <span style=color:#a6e22e>item</span>.<span style=color:#a6e22e>text</span>.<span style=color:#a6e22e>includes</span>(<span style=color:#a6e22e>state</span>.<span style=color:#a6e22e>filterText</span>)
-</span></span><span style=display:flex><span>        )
-</span></span><span style=display:flex><span>      }
-</span></span><span style=display:flex><span>    }
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>return</span> <span style=color:#66d9ef>null</span>
-</span></span><span style=display:flex><span>  }
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span>  <span style=color:#a6e22e>handleChange</span> <span style=color:#f92672>=</span> <span style=color:#a6e22e>event</span> =&gt; {
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>setState</span>({ <span style=color:#a6e22e>filterText</span><span style=color:#f92672>:</span> <span style=color:#a6e22e>event</span>.<span style=color:#a6e22e>target</span>.<span style=color:#a6e22e>value</span> })
-</span></span><span style=display:flex><span>  }
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span>  <span style=color:#a6e22e>render</span>() {
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>return</span> (
-</span></span><span style=display:flex><span>      <span style=color:#f92672>&lt;</span><span style=color:#a6e22e>Fragment</span><span style=color:#f92672>&gt;</span>
-</span></span><span style=display:flex><span>        <span style=color:#f92672>&lt;</span><span style=color:#a6e22e>input</span> <span style=color:#a6e22e>onChange</span><span style=color:#f92672>=</span>{<span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>handleChange</span>} <span style=color:#a6e22e>value</span><span style=color:#f92672>=</span>{<span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>state</span>.<span style=color:#a6e22e>filterText</span>} <span style=color:#f92672>/&gt;</span>
-</span></span><span style=display:flex><span>        <span style=color:#f92672>&lt;</span><span style=color:#a6e22e>ul</span><span style=color:#f92672>&gt;</span>
-</span></span><span style=display:flex><span>          {<span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>state</span>.<span style=color:#a6e22e>filteredList</span>.<span style=color:#a6e22e>map</span>(<span style=color:#a6e22e>item</span> =&gt; (
-</span></span><span style=display:flex><span>            <span style=color:#f92672>&lt;</span><span style=color:#a6e22e>li</span> <span style=color:#a6e22e>key</span><span style=color:#f92672>=</span>{<span style=color:#a6e22e>item</span>.<span style=color:#a6e22e>id</span>}<span style=color:#f92672>&gt;</span>{<span style=color:#a6e22e>item</span>.<span style=color:#a6e22e>text</span>}<span style=color:#f92672>&lt;</span><span style=color:#960050;background-color:#1e0010>/li&gt;</span>
-</span></span><span style=display:flex><span>          ))}
-</span></span><span style=display:flex><span>        <span style=color:#f92672>&lt;</span><span style=color:#960050;background-color:#1e0010>/ul&gt;</span>
-</span></span><span style=display:flex><span>      <span style=color:#f92672>&lt;</span><span style=color:#960050;background-color:#1e0010>/Fragment&gt;</span>
-</span></span><span style=display:flex><span>    )
-</span></span><span style=display:flex><span>  }
-</span></span><span style=display:flex><span>}
-</span></span></code></pre></div><p>这个实现避免了不必要  <code>filteredList</code>  的重新计算。但这比原来的更复杂，因为他必须分开跟踪和检测 props 和 state 的变化，才能正确更新过滤后的列表。在这个例子中，我们能使用  <code>PureComponent</code>  简化工作，移动更新操作到 render 方法中：</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-javascript data-lang=javascript><span style=display:flex><span><span style=color:#75715e>// PureComponents only rerender if at least one state or prop value changes.
-</span></span></span><span style=display:flex><span><span style=color:#75715e>// Change is determined by doing a shallow comparison of state and prop keys.
-</span></span></span><span style=display:flex><span><span style=color:#66d9ef>class</span> <span style=color:#a6e22e>Example</span> <span style=color:#66d9ef>extends</span> <span style=color:#a6e22e>PureComponent</span> {
-</span></span><span style=display:flex><span>  <span style=color:#75715e>// State only needs to hold the current filter text value:
-</span></span></span><span style=display:flex><span>  <span style=color:#a6e22e>state</span> <span style=color:#f92672>=</span> {
-</span></span><span style=display:flex><span>    <span style=color:#a6e22e>filterText</span><span style=color:#f92672>:</span> <span style=color:#e6db74>&#39;&#39;</span>
-</span></span><span style=display:flex><span>  }
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span>  <span style=color:#a6e22e>handleChange</span> <span style=color:#f92672>=</span> <span style=color:#a6e22e>event</span> =&gt; {
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>setState</span>({ <span style=color:#a6e22e>filterText</span><span style=color:#f92672>:</span> <span style=color:#a6e22e>event</span>.<span style=color:#a6e22e>target</span>.<span style=color:#a6e22e>value</span> })
-</span></span><span style=display:flex><span>  }
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span>  <span style=color:#a6e22e>render</span>() {
-</span></span><span style=display:flex><span>    <span style=color:#75715e>// The render method on this PureComponent is called only if
-</span></span></span><span style=display:flex><span>    <span style=color:#75715e>// props.list or state.filterText has changed.
-</span></span></span><span style=display:flex><span>    <span style=color:#66d9ef>const</span> <span style=color:#a6e22e>filteredList</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>props</span>.<span style=color:#a6e22e>list</span>.<span style=color:#a6e22e>filter</span>(<span style=color:#a6e22e>item</span> =&gt;
-</span></span><span style=display:flex><span>      <span style=color:#a6e22e>item</span>.<span style=color:#a6e22e>text</span>.<span style=color:#a6e22e>includes</span>(<span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>state</span>.<span style=color:#a6e22e>filterText</span>)
-</span></span><span style=display:flex><span>    )
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>return</span> (
-</span></span><span style=display:flex><span>      <span style=color:#f92672>&lt;</span><span style=color:#a6e22e>Fragment</span><span style=color:#f92672>&gt;</span>
-</span></span><span style=display:flex><span>        <span style=color:#f92672>&lt;</span><span style=color:#a6e22e>input</span> <span style=color:#a6e22e>onChange</span><span style=color:#f92672>=</span>{<span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>handleChange</span>} <span style=color:#a6e22e>value</span><span style=color:#f92672>=</span>{<span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>state</span>.<span style=color:#a6e22e>filterText</span>} <span style=color:#f92672>/&gt;</span>
-</span></span><span style=display:flex><span>        <span style=color:#f92672>&lt;</span><span style=color:#a6e22e>ul</span><span style=color:#f92672>&gt;</span>
-</span></span><span style=display:flex><span>          {<span style=color:#a6e22e>filteredList</span>.<span style=color:#a6e22e>map</span>(<span style=color:#a6e22e>item</span> =&gt; (
-</span></span><span style=display:flex><span>            <span style=color:#f92672>&lt;</span><span style=color:#a6e22e>li</span> <span style=color:#a6e22e>key</span><span style=color:#f92672>=</span>{<span style=color:#a6e22e>item</span>.<span style=color:#a6e22e>id</span>}<span style=color:#f92672>&gt;</span>{<span style=color:#a6e22e>item</span>.<span style=color:#a6e22e>text</span>}<span style=color:#f92672>&lt;</span><span style=color:#960050;background-color:#1e0010>/li&gt;</span>
-</span></span><span style=display:flex><span>          ))}
-</span></span><span style=display:flex><span>        <span style=color:#f92672>&lt;</span><span style=color:#960050;background-color:#1e0010>/ul&gt;</span>
-</span></span><span style=display:flex><span>      <span style=color:#f92672>&lt;</span><span style=color:#960050;background-color:#1e0010>/Fragment&gt;</span>
-</span></span><span style=display:flex><span>    )
-</span></span><span style=display:flex><span>  }
-</span></span><span style=display:flex><span>}
-</span></span></code></pre></div><p>这种途径比用 derived state 更加清晰且简单。偶尔地，这不够好——在大列表中过滤会变得慢，如果其他 prop 变化时  <code>PureComponent</code>  不会阻止重渲染。为了解决这些问题，我们可以加入一个 memoization helper 来避免对 list 的不必要过滤：</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-javascript data-lang=javascript><span style=display:flex><span><span style=color:#66d9ef>import</span> <span style=color:#a6e22e>memoize</span> <span style=color:#a6e22e>from</span> <span style=color:#e6db74>&#39;memoize-one&#39;</span>
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span><span style=color:#66d9ef>class</span> <span style=color:#a6e22e>Example</span> <span style=color:#66d9ef>extends</span> <span style=color:#a6e22e>Component</span> {
-</span></span><span style=display:flex><span>  <span style=color:#75715e>// State only needs to hold the current filter text value:
-</span></span></span><span style=display:flex><span>  <span style=color:#a6e22e>state</span> <span style=color:#f92672>=</span> { <span style=color:#a6e22e>filterText</span><span style=color:#f92672>:</span> <span style=color:#e6db74>&#39;&#39;</span> }
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span>  <span style=color:#75715e>// Re-run the filter whenever the list array or filter text changes:
-</span></span></span><span style=display:flex><span>  <span style=color:#a6e22e>filter</span> <span style=color:#f92672>=</span> <span style=color:#a6e22e>memoize</span>((<span style=color:#a6e22e>list</span>, <span style=color:#a6e22e>filterText</span>) =&gt;
-</span></span><span style=display:flex><span>    <span style=color:#a6e22e>list</span>.<span style=color:#a6e22e>filter</span>(<span style=color:#a6e22e>item</span> =&gt; <span style=color:#a6e22e>item</span>.<span style=color:#a6e22e>text</span>.<span style=color:#a6e22e>includes</span>(<span style=color:#a6e22e>filterText</span>))
-</span></span><span style=display:flex><span>  )
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span>  <span style=color:#a6e22e>handleChange</span> <span style=color:#f92672>=</span> <span style=color:#a6e22e>event</span> =&gt; {
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>setState</span>({ <span style=color:#a6e22e>filterText</span><span style=color:#f92672>:</span> <span style=color:#a6e22e>event</span>.<span style=color:#a6e22e>target</span>.<span style=color:#a6e22e>value</span> })
-</span></span><span style=display:flex><span>  }
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span>  <span style=color:#a6e22e>render</span>() {
-</span></span><span style=display:flex><span>    <span style=color:#75715e>// Calculate the latest filtered list. If these arguments haven&#39;t changed
-</span></span></span><span style=display:flex><span>    <span style=color:#75715e>// since the last render, `memoize-one` will reuse the last return value.
-</span></span></span><span style=display:flex><span>    <span style=color:#66d9ef>const</span> <span style=color:#a6e22e>filteredList</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>filter</span>(<span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>props</span>.<span style=color:#a6e22e>list</span>, <span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>state</span>.<span style=color:#a6e22e>filterText</span>)
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>return</span> (
-</span></span><span style=display:flex><span>      <span style=color:#f92672>&lt;</span><span style=color:#a6e22e>Fragment</span><span style=color:#f92672>&gt;</span>
-</span></span><span style=display:flex><span>        <span style=color:#f92672>&lt;</span><span style=color:#a6e22e>input</span> <span style=color:#a6e22e>onChange</span><span style=color:#f92672>=</span>{<span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>handleChange</span>} <span style=color:#a6e22e>value</span><span style=color:#f92672>=</span>{<span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>state</span>.<span style=color:#a6e22e>filterText</span>} <span style=color:#f92672>/&gt;</span>
-</span></span><span style=display:flex><span>        <span style=color:#f92672>&lt;</span><span style=color:#a6e22e>ul</span><span style=color:#f92672>&gt;</span>
-</span></span><span style=display:flex><span>          {<span style=color:#a6e22e>filteredList</span>.<span style=color:#a6e22e>map</span>(<span style=color:#a6e22e>item</span> =&gt; (
-</span></span><span style=display:flex><span>            <span style=color:#f92672>&lt;</span><span style=color:#a6e22e>li</span> <span style=color:#a6e22e>key</span><span style=color:#f92672>=</span>{<span style=color:#a6e22e>item</span>.<span style=color:#a6e22e>id</span>}<span style=color:#f92672>&gt;</span>{<span style=color:#a6e22e>item</span>.<span style=color:#a6e22e>text</span>}<span style=color:#f92672>&lt;</span><span style=color:#960050;background-color:#1e0010>/li&gt;</span>
-</span></span><span style=display:flex><span>          ))}
-</span></span><span style=display:flex><span>        <span style=color:#f92672>&lt;</span><span style=color:#960050;background-color:#1e0010>/ul&gt;</span>
-</span></span><span style=display:flex><span>      <span style=color:#f92672>&lt;</span><span style=color:#960050;background-color:#1e0010>/Fragment&gt;</span>
-</span></span><span style=display:flex><span>    )
-</span></span><span style=display:flex><span>  }
-</span></span><span style=display:flex><span>}
-</span></span></code></pre></div><p>这更加简单，而且性能和 derived state 版本的一样好！</p><p>当使用 memoization 时，记住一些约束条件：</p><ol><li><p>在大多数案例中，你会想把 memoized 函数附加到组件实例上。这防止一个组件的多个实例重置彼此的 memoized key。</p></li><li><p>通常地，你会想使用一个具有缓存大小限制的 memoization helper 来避免内存泄露问题。（在以上的例子中，我们用了  <code>memoize-one</code>  因为它仅缓存最近的参数和结果。）</p></li><li><p>如果  <code>props.list</code>  在每次父组件渲染时被重新创建，本节中展示的实现手段是无法工作的。但在多数案例中，这种设置是适当的。</p></li></ol><hr><h1 id=结语>结语</h1><p>在实际的应用中，组件经常包含受控和不受控行为的混合。这是没问题的！如果每一个值都有清晰的真实源，你可以避免上面提及的反模式。</p><p>同样值得重申的是， <code>getDerivedStateFromProps</code> (一般的 derived state) 是一个高级特性，由于其复杂度，应该保守的使用它。如果你使用的案例超出这些模式，请在  <a class=link href="https://link.zhihu.com/?target=https%3A//github.com/reactjs/reactjs.org/issues/new" target=_blank rel=noopener>Github</a>  或  <a class=link href="https://link.zhihu.com/?target=https%3A//twitter.com/reactjs" target=_blank rel=noopener>Twitter</a>  上与我们分享！</p><p>原文链接：<a class=link href="https://link.zhihu.com/?target=https%3A//reactjs.org/blog/2018/06/07/you-probably-dont-need-derived-state.html" target=_blank rel=noopener>You Probably Don&rsquo;t Need Derived State - React Blog</a></p></section><footer class=article-footer><section class=article-share><a href="https://x.com/intent/tweet?text=%E4%BD%A0%E5%8F%AF%E8%83%BD%E4%B8%8D%E9%9C%80%E8%A6%81+Derived%C2%A0State&amp;url=https%3A%2F%2Fedward40.com%2Fzh-cn%2Fp%2Fyou-may-dont-need-drevied-state%2F" target=_blank rel="noopener noreferrer" aria-label="分享到 X"><span class=article-share-icon aria-hidden=true><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231zm-1.161 17.77h1.833L7.084 3.905H5.117L17.083 20.02z"/></svg>
+及时以上例子展示了  > <code>getDerivedStateFromProps</code> ，同样的技术手段也可以被用在  > <code>componentWillReceiveProps</code> 。</p><h2 id=替代方式-2在一个实例方法中重置不受控组件>替代方式 2：在一个实例方法中重置不受控组件</h2><p>更罕见地，你可能需要重置 state 即使没有适当的 ID 可用为  <code>key</code> 。一个解决方案就是每次你想重置时用一个随机数或者自增数字重置 key。另一个可行的方案是暴露一个实例方法命令式的重置内部 state：</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-javascript data-lang=javascript><span class=line><span class=cl><span class=kr>class</span> <span class=nx>EmailInput</span> <span class=kr>extends</span> <span class=nx>Component</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>  <span class=nx>state</span> <span class=o>=</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=nx>email</span><span class=o>:</span> <span class=k>this</span><span class=p>.</span><span class=nx>props</span><span class=p>.</span><span class=nx>defaultEmail</span>
+</span></span><span class=line><span class=cl>  <span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>  <span class=nx>resetEmailForNewUser</span><span class=p>(</span><span class=nx>newEmail</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=k>this</span><span class=p>.</span><span class=nx>setState</span><span class=p>({</span> <span class=nx>email</span><span class=o>:</span> <span class=nx>newEmail</span> <span class=p>})</span>
+</span></span><span class=line><span class=cl>  <span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>  <span class=c1>// ...
+</span></span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span></code></pre></td></tr></table></div></div><p>父组件能<a class=link href="https://link.zhihu.com/?target=https%3A//reactjs.org/docs/glossary.html%23refs" target=_blank rel=noopener>用 ref 来调用这个方法</a>。(<a class=link href="https://link.zhihu.com/?target=https%3A//codesandbox.io/s/l70krvpykl" target=_blank rel=noopener>点击这看这个模式例子</a>)</p><p>Refs 在这个确定的例子中是有用的，但通常上我们建议你保守使用。甚至在这个 demo 中，这个必要的方法是不理想的，因为本来一次的渲染会变成两次。</p><hr><h1 id=扼要重述>扼要重述</h1><p>重述一下，当设计一个组件的时候，决定数据是否受控或不受控是至关重要的。</p><p>让组件变得<strong>受控</strong>，而不是试图在** state 中复制一个 prop **，在一些父组件的 state 中联合两个分散的值。举个例子，与其子组件接收一个“已提交的” <code>props.value</code>  并跟踪一个“草稿” <code>state.value</code> ，不如在父组件中管理  <code>state.draftValue</code>  和  <code>state.committedValue</code> ，并控制直接控制子组件的值。这让数据流更加明确和可预测。</p><p>对<strong>不受控</strong>组件，如果你在一个特殊的 prop (通常是 ID)改变时试图重置 state，你有一些选择：</p><ul><li><p><strong>推荐：重置所有内部 state，使用 key 属性</strong></p></li><li><p>替代方案 1：<em>仅重置确定的 state 字段</em>，监听特定属性的变化(例如： <code>props.userID</code>)。</p></li><li><p>替代方案 2：你也可以考虑使用 refs 调用一个命令式实例方法。</p></li></ul><hr><h1 id=什么是-memoization->什么是 memoization ?</h1><p>我们也看到，仅当输入变化的时候，derived state 被用于确保关键值被用于  <code>render</code>  中会重新计算。这个技巧被称之为  <a class=link href="https://link.zhihu.com/?target=https%3A//en.wikipedia.org/wiki/Memoization" target=_blank rel=noopener>memoization</a>。</p><p>使用 derived state 来完成 memoization 并不一定是坏事，但这经常不是最佳方案。管理 derived state 具有内在复杂度，这个复杂度随着属性的增加而提升。例如，如果我们想要加入第二个 derived feild 到我们的组件 state，那么我们的实现将需要分别跟踪两者的变化。</p><p>让我们来看一个例子——组件携带一个属性(一个 item list)，并渲染匹配用户输入的搜索查询的 item。我们使用 derived state 存储过滤的 list：</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span><span class=lnt>16
+</span><span class=lnt>17
+</span><span class=lnt>18
+</span><span class=lnt>19
+</span><span class=lnt>20
+</span><span class=lnt>21
+</span><span class=lnt>22
+</span><span class=lnt>23
+</span><span class=lnt>24
+</span><span class=lnt>25
+</span><span class=lnt>26
+</span><span class=lnt>27
+</span><span class=lnt>28
+</span><span class=lnt>29
+</span><span class=lnt>30
+</span><span class=lnt>31
+</span><span class=lnt>32
+</span><span class=lnt>33
+</span><span class=lnt>34
+</span><span class=lnt>35
+</span><span class=lnt>36
+</span><span class=lnt>37
+</span><span class=lnt>38
+</span><span class=lnt>39
+</span><span class=lnt>40
+</span><span class=lnt>41
+</span><span class=lnt>42
+</span><span class=lnt>43
+</span><span class=lnt>44
+</span><span class=lnt>45
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-javascript data-lang=javascript><span class=line><span class=cl><span class=kr>class</span> <span class=nx>Example</span> <span class=kr>extends</span> <span class=nx>Component</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>  <span class=nx>state</span> <span class=o>=</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=nx>filterText</span><span class=o>:</span> <span class=s1>&#39;&#39;</span>
+</span></span><span class=line><span class=cl>  <span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>  <span class=c1>// *******************************************************
+</span></span></span><span class=line><span class=cl>  <span class=c1>// NOTE: this example is NOT the recommended approach.
+</span></span></span><span class=line><span class=cl>  <span class=c1>// See the examples below for our recommendations instead.
+</span></span></span><span class=line><span class=cl>  <span class=c1>// *******************************************************
+</span></span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>  <span class=kr>static</span> <span class=nx>getDerivedStateFromProps</span><span class=p>(</span><span class=nx>props</span><span class=p>,</span> <span class=nx>state</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=c1>// Re-run the filter whenever the list array or filter text change.
+</span></span></span><span class=line><span class=cl>    <span class=c1>// Note we need to store prevPropsList and prevFilterText to detect changes.
+</span></span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=p>(</span>
+</span></span><span class=line><span class=cl>      <span class=nx>props</span><span class=p>.</span><span class=nx>list</span> <span class=o>!==</span> <span class=nx>state</span><span class=p>.</span><span class=nx>prevPropsList</span> <span class=o>||</span>
+</span></span><span class=line><span class=cl>      <span class=nx>state</span><span class=p>.</span><span class=nx>prevFilterText</span> <span class=o>!==</span> <span class=nx>state</span><span class=p>.</span><span class=nx>filterText</span>
+</span></span><span class=line><span class=cl>    <span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>      <span class=k>return</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>        <span class=nx>prevPropsList</span><span class=o>:</span> <span class=nx>props</span><span class=p>.</span><span class=nx>list</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>        <span class=nx>prevFilterText</span><span class=o>:</span> <span class=nx>state</span><span class=p>.</span><span class=nx>filterText</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>        <span class=nx>filteredList</span><span class=o>:</span> <span class=nx>props</span><span class=p>.</span><span class=nx>list</span><span class=p>.</span><span class=nx>filter</span><span class=p>(</span><span class=nx>item</span> <span class=p>=&gt;</span>
+</span></span><span class=line><span class=cl>          <span class=nx>item</span><span class=p>.</span><span class=nx>text</span><span class=p>.</span><span class=nx>includes</span><span class=p>(</span><span class=nx>state</span><span class=p>.</span><span class=nx>filterText</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>        <span class=p>)</span>
+</span></span><span class=line><span class=cl>      <span class=p>}</span>
+</span></span><span class=line><span class=cl>    <span class=p>}</span>
+</span></span><span class=line><span class=cl>    <span class=k>return</span> <span class=kc>null</span>
+</span></span><span class=line><span class=cl>  <span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>  <span class=nx>handleChange</span> <span class=o>=</span> <span class=nx>event</span> <span class=p>=&gt;</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=k>this</span><span class=p>.</span><span class=nx>setState</span><span class=p>({</span> <span class=nx>filterText</span><span class=o>:</span> <span class=nx>event</span><span class=p>.</span><span class=nx>target</span><span class=p>.</span><span class=nx>value</span> <span class=p>})</span>
+</span></span><span class=line><span class=cl>  <span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>  <span class=nx>render</span><span class=p>()</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=k>return</span> <span class=p>(</span>
+</span></span><span class=line><span class=cl>      <span class=o>&lt;</span><span class=nx>Fragment</span><span class=o>&gt;</span>
+</span></span><span class=line><span class=cl>        <span class=o>&lt;</span><span class=nx>input</span> <span class=nx>onChange</span><span class=o>=</span><span class=p>{</span><span class=k>this</span><span class=p>.</span><span class=nx>handleChange</span><span class=p>}</span> <span class=nx>value</span><span class=o>=</span><span class=p>{</span><span class=k>this</span><span class=p>.</span><span class=nx>state</span><span class=p>.</span><span class=nx>filterText</span><span class=p>}</span> <span class=o>/&gt;</span>
+</span></span><span class=line><span class=cl>        <span class=o>&lt;</span><span class=nx>ul</span><span class=o>&gt;</span>
+</span></span><span class=line><span class=cl>          <span class=p>{</span><span class=k>this</span><span class=p>.</span><span class=nx>state</span><span class=p>.</span><span class=nx>filteredList</span><span class=p>.</span><span class=nx>map</span><span class=p>(</span><span class=nx>item</span> <span class=p>=&gt;</span> <span class=p>(</span>
+</span></span><span class=line><span class=cl>            <span class=o>&lt;</span><span class=nx>li</span> <span class=nx>key</span><span class=o>=</span><span class=p>{</span><span class=nx>item</span><span class=p>.</span><span class=nx>id</span><span class=p>}</span><span class=o>&gt;</span><span class=p>{</span><span class=nx>item</span><span class=p>.</span><span class=nx>text</span><span class=p>}</span><span class=o>&lt;</span><span class=err>/li&gt;</span>
+</span></span><span class=line><span class=cl>          <span class=p>))}</span>
+</span></span><span class=line><span class=cl>        <span class=o>&lt;</span><span class=err>/ul&gt;</span>
+</span></span><span class=line><span class=cl>      <span class=o>&lt;</span><span class=err>/Fragment&gt;</span>
+</span></span><span class=line><span class=cl>    <span class=p>)</span>
+</span></span><span class=line><span class=cl>  <span class=p>}</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span></code></pre></td></tr></table></div></div><p>这个实现避免了不必要  <code>filteredList</code>  的重新计算。但这比原来的更复杂，因为他必须分开跟踪和检测 props 和 state 的变化，才能正确更新过滤后的列表。在这个例子中，我们能使用  <code>PureComponent</code>  简化工作，移动更新操作到 render 方法中：</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span><span class=lnt>16
+</span><span class=lnt>17
+</span><span class=lnt>18
+</span><span class=lnt>19
+</span><span class=lnt>20
+</span><span class=lnt>21
+</span><span class=lnt>22
+</span><span class=lnt>23
+</span><span class=lnt>24
+</span><span class=lnt>25
+</span><span class=lnt>26
+</span><span class=lnt>27
+</span><span class=lnt>28
+</span><span class=lnt>29
+</span><span class=lnt>30
+</span><span class=lnt>31
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-javascript data-lang=javascript><span class=line><span class=cl><span class=c1>// PureComponents only rerender if at least one state or prop value changes.
+</span></span></span><span class=line><span class=cl><span class=c1>// Change is determined by doing a shallow comparison of state and prop keys.
+</span></span></span><span class=line><span class=cl><span class=kr>class</span> <span class=nx>Example</span> <span class=kr>extends</span> <span class=nx>PureComponent</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>  <span class=c1>// State only needs to hold the current filter text value:
+</span></span></span><span class=line><span class=cl>  <span class=nx>state</span> <span class=o>=</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=nx>filterText</span><span class=o>:</span> <span class=s1>&#39;&#39;</span>
+</span></span><span class=line><span class=cl>  <span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>  <span class=nx>handleChange</span> <span class=o>=</span> <span class=nx>event</span> <span class=p>=&gt;</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=k>this</span><span class=p>.</span><span class=nx>setState</span><span class=p>({</span> <span class=nx>filterText</span><span class=o>:</span> <span class=nx>event</span><span class=p>.</span><span class=nx>target</span><span class=p>.</span><span class=nx>value</span> <span class=p>})</span>
+</span></span><span class=line><span class=cl>  <span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>  <span class=nx>render</span><span class=p>()</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=c1>// The render method on this PureComponent is called only if
+</span></span></span><span class=line><span class=cl>    <span class=c1>// props.list or state.filterText has changed.
+</span></span></span><span class=line><span class=cl>    <span class=kr>const</span> <span class=nx>filteredList</span> <span class=o>=</span> <span class=k>this</span><span class=p>.</span><span class=nx>props</span><span class=p>.</span><span class=nx>list</span><span class=p>.</span><span class=nx>filter</span><span class=p>(</span><span class=nx>item</span> <span class=p>=&gt;</span>
+</span></span><span class=line><span class=cl>      <span class=nx>item</span><span class=p>.</span><span class=nx>text</span><span class=p>.</span><span class=nx>includes</span><span class=p>(</span><span class=k>this</span><span class=p>.</span><span class=nx>state</span><span class=p>.</span><span class=nx>filterText</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>    <span class=p>)</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=k>return</span> <span class=p>(</span>
+</span></span><span class=line><span class=cl>      <span class=o>&lt;</span><span class=nx>Fragment</span><span class=o>&gt;</span>
+</span></span><span class=line><span class=cl>        <span class=o>&lt;</span><span class=nx>input</span> <span class=nx>onChange</span><span class=o>=</span><span class=p>{</span><span class=k>this</span><span class=p>.</span><span class=nx>handleChange</span><span class=p>}</span> <span class=nx>value</span><span class=o>=</span><span class=p>{</span><span class=k>this</span><span class=p>.</span><span class=nx>state</span><span class=p>.</span><span class=nx>filterText</span><span class=p>}</span> <span class=o>/&gt;</span>
+</span></span><span class=line><span class=cl>        <span class=o>&lt;</span><span class=nx>ul</span><span class=o>&gt;</span>
+</span></span><span class=line><span class=cl>          <span class=p>{</span><span class=nx>filteredList</span><span class=p>.</span><span class=nx>map</span><span class=p>(</span><span class=nx>item</span> <span class=p>=&gt;</span> <span class=p>(</span>
+</span></span><span class=line><span class=cl>            <span class=o>&lt;</span><span class=nx>li</span> <span class=nx>key</span><span class=o>=</span><span class=p>{</span><span class=nx>item</span><span class=p>.</span><span class=nx>id</span><span class=p>}</span><span class=o>&gt;</span><span class=p>{</span><span class=nx>item</span><span class=p>.</span><span class=nx>text</span><span class=p>}</span><span class=o>&lt;</span><span class=err>/li&gt;</span>
+</span></span><span class=line><span class=cl>          <span class=p>))}</span>
+</span></span><span class=line><span class=cl>        <span class=o>&lt;</span><span class=err>/ul&gt;</span>
+</span></span><span class=line><span class=cl>      <span class=o>&lt;</span><span class=err>/Fragment&gt;</span>
+</span></span><span class=line><span class=cl>    <span class=p>)</span>
+</span></span><span class=line><span class=cl>  <span class=p>}</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span></code></pre></td></tr></table></div></div><p>这种途径比用 derived state 更加清晰且简单。偶尔地，这不够好——在大列表中过滤会变得慢，如果其他 prop 变化时  <code>PureComponent</code>  不会阻止重渲染。为了解决这些问题，我们可以加入一个 memoization helper 来避免对 list 的不必要过滤：</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span><span class=lnt>16
+</span><span class=lnt>17
+</span><span class=lnt>18
+</span><span class=lnt>19
+</span><span class=lnt>20
+</span><span class=lnt>21
+</span><span class=lnt>22
+</span><span class=lnt>23
+</span><span class=lnt>24
+</span><span class=lnt>25
+</span><span class=lnt>26
+</span><span class=lnt>27
+</span><span class=lnt>28
+</span><span class=lnt>29
+</span><span class=lnt>30
+</span><span class=lnt>31
+</span><span class=lnt>32
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-javascript data-lang=javascript><span class=line><span class=cl><span class=kr>import</span> <span class=nx>memoize</span> <span class=nx>from</span> <span class=s1>&#39;memoize-one&#39;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=kr>class</span> <span class=nx>Example</span> <span class=kr>extends</span> <span class=nx>Component</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>  <span class=c1>// State only needs to hold the current filter text value:
+</span></span></span><span class=line><span class=cl>  <span class=nx>state</span> <span class=o>=</span> <span class=p>{</span> <span class=nx>filterText</span><span class=o>:</span> <span class=s1>&#39;&#39;</span> <span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>  <span class=c1>// Re-run the filter whenever the list array or filter text changes:
+</span></span></span><span class=line><span class=cl>  <span class=nx>filter</span> <span class=o>=</span> <span class=nx>memoize</span><span class=p>((</span><span class=nx>list</span><span class=p>,</span> <span class=nx>filterText</span><span class=p>)</span> <span class=p>=&gt;</span>
+</span></span><span class=line><span class=cl>    <span class=nx>list</span><span class=p>.</span><span class=nx>filter</span><span class=p>(</span><span class=nx>item</span> <span class=p>=&gt;</span> <span class=nx>item</span><span class=p>.</span><span class=nx>text</span><span class=p>.</span><span class=nx>includes</span><span class=p>(</span><span class=nx>filterText</span><span class=p>))</span>
+</span></span><span class=line><span class=cl>  <span class=p>)</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>  <span class=nx>handleChange</span> <span class=o>=</span> <span class=nx>event</span> <span class=p>=&gt;</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=k>this</span><span class=p>.</span><span class=nx>setState</span><span class=p>({</span> <span class=nx>filterText</span><span class=o>:</span> <span class=nx>event</span><span class=p>.</span><span class=nx>target</span><span class=p>.</span><span class=nx>value</span> <span class=p>})</span>
+</span></span><span class=line><span class=cl>  <span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>  <span class=nx>render</span><span class=p>()</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=c1>// Calculate the latest filtered list. If these arguments haven&#39;t changed
+</span></span></span><span class=line><span class=cl>    <span class=c1>// since the last render, `memoize-one` will reuse the last return value.
+</span></span></span><span class=line><span class=cl>    <span class=kr>const</span> <span class=nx>filteredList</span> <span class=o>=</span> <span class=k>this</span><span class=p>.</span><span class=nx>filter</span><span class=p>(</span><span class=k>this</span><span class=p>.</span><span class=nx>props</span><span class=p>.</span><span class=nx>list</span><span class=p>,</span> <span class=k>this</span><span class=p>.</span><span class=nx>state</span><span class=p>.</span><span class=nx>filterText</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=k>return</span> <span class=p>(</span>
+</span></span><span class=line><span class=cl>      <span class=o>&lt;</span><span class=nx>Fragment</span><span class=o>&gt;</span>
+</span></span><span class=line><span class=cl>        <span class=o>&lt;</span><span class=nx>input</span> <span class=nx>onChange</span><span class=o>=</span><span class=p>{</span><span class=k>this</span><span class=p>.</span><span class=nx>handleChange</span><span class=p>}</span> <span class=nx>value</span><span class=o>=</span><span class=p>{</span><span class=k>this</span><span class=p>.</span><span class=nx>state</span><span class=p>.</span><span class=nx>filterText</span><span class=p>}</span> <span class=o>/&gt;</span>
+</span></span><span class=line><span class=cl>        <span class=o>&lt;</span><span class=nx>ul</span><span class=o>&gt;</span>
+</span></span><span class=line><span class=cl>          <span class=p>{</span><span class=nx>filteredList</span><span class=p>.</span><span class=nx>map</span><span class=p>(</span><span class=nx>item</span> <span class=p>=&gt;</span> <span class=p>(</span>
+</span></span><span class=line><span class=cl>            <span class=o>&lt;</span><span class=nx>li</span> <span class=nx>key</span><span class=o>=</span><span class=p>{</span><span class=nx>item</span><span class=p>.</span><span class=nx>id</span><span class=p>}</span><span class=o>&gt;</span><span class=p>{</span><span class=nx>item</span><span class=p>.</span><span class=nx>text</span><span class=p>}</span><span class=o>&lt;</span><span class=err>/li&gt;</span>
+</span></span><span class=line><span class=cl>          <span class=p>))}</span>
+</span></span><span class=line><span class=cl>        <span class=o>&lt;</span><span class=err>/ul&gt;</span>
+</span></span><span class=line><span class=cl>      <span class=o>&lt;</span><span class=err>/Fragment&gt;</span>
+</span></span><span class=line><span class=cl>    <span class=p>)</span>
+</span></span><span class=line><span class=cl>  <span class=p>}</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span></code></pre></td></tr></table></div></div><p>这更加简单，而且性能和 derived state 版本的一样好！</p><p>当使用 memoization 时，记住一些约束条件：</p><ol><li><p>在大多数案例中，你会想把 memoized 函数附加到组件实例上。这防止一个组件的多个实例重置彼此的 memoized key。</p></li><li><p>通常地，你会想使用一个具有缓存大小限制的 memoization helper 来避免内存泄露问题。（在以上的例子中，我们用了  <code>memoize-one</code>  因为它仅缓存最近的参数和结果。）</p></li><li><p>如果  <code>props.list</code>  在每次父组件渲染时被重新创建，本节中展示的实现手段是无法工作的。但在多数案例中，这种设置是适当的。</p></li></ol><hr><h1 id=结语>结语</h1><p>在实际的应用中，组件经常包含受控和不受控行为的混合。这是没问题的！如果每一个值都有清晰的真实源，你可以避免上面提及的反模式。</p><p>同样值得重申的是， <code>getDerivedStateFromProps</code> (一般的 derived state) 是一个高级特性，由于其复杂度，应该保守的使用它。如果你使用的案例超出这些模式，请在  <a class=link href="https://link.zhihu.com/?target=https%3A//github.com/reactjs/reactjs.org/issues/new" target=_blank rel=noopener>Github</a>  或  <a class=link href="https://link.zhihu.com/?target=https%3A//twitter.com/reactjs" target=_blank rel=noopener>Twitter</a>  上与我们分享！</p><p>原文链接：<a class=link href="https://link.zhihu.com/?target=https%3A//reactjs.org/blog/2018/06/07/you-probably-dont-need-derived-state.html" target=_blank rel=noopener>You Probably Don&rsquo;t Need Derived State - React Blog</a></p></section><footer class=article-footer><section class=article-share><a href="https://x.com/intent/tweet?text=%E4%BD%A0%E5%8F%AF%E8%83%BD%E4%B8%8D%E9%9C%80%E8%A6%81+Derived%C2%A0State&amp;url=https%3A%2F%2Fedward40.com%2Fzh-cn%2Fp%2Fyou-may-dont-need-drevied-state%2F" target=_blank rel="noopener noreferrer" aria-label="分享到 X"><span class=article-share-icon aria-hidden=true><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231zm-1.161 17.77h1.833L7.084 3.905H5.117L17.083 20.02z"/></svg>
 </span><span>分享到 X</span></a></section><section class=article-tags><a href=/zh-cn/tags/react/>React</a></section><section class=article-copyright><svg class="icon icon-tabler icon-tabler-copyright" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><circle cx="12" cy="12" r="9"/><path d="M14.5 9a3.5 4 0 100 6"/></svg>
 <span>Licensed under CC BY-NC-SA 4.0</span></section></footer></article><aside class=related-content--wrapper><h2 class=section-title>相关文章</h2><div class=related-content><div class="flex article-list--tile"><article class=has-image><a href=/zh-cn/p/compare-vue-composition-api-with-react-hooks/><div class=article-image><img src=/p/compare-vue-composition-api-with-react-hooks/vue.b7df35f5df14059bbcce379a7d2bc494_hu_cfa0fa88493c21b3.jpg width=250 height=150 loading=lazy alt="Featured image of post 对比 Vue Composition API 和 React Hooks" data-key=compare-vue-composition-api-with-react-hooks data-hash="md5-t9819d8UBZu8zjeafSvElA=="></div><div class=article-details><h2 class=article-title>对比 Vue Composition API 和 React Hooks</h2></div></a></article><article class=has-image><a href=/zh-cn/p/react-official-sample-explanation/><div class=article-image><img src=/p/react-official-sample-explanation/react.5c28025533d676f6b16aba38e733b9da_hu_a3dc17d873475b95.png width=250 height=150 loading=lazy alt="Featured image of post React 官網示例講解" data-key=react-official-sample-explanation data-hash="md5-XCgCVTPWdvaxaro45zO52g=="></div><div class=article-details><h2 class=article-title>React 官網示例講解</h2></div></a></article><article class=has-image><a href=/zh-cn/p/recoil-a-state-management-system-for-react/><div class=article-image><img src=/p/recoil-a-state-management-system-for-react/Recoil%20at%20React%20Europe%202020%2000-07-24%20.511f2376092c2d1eff023b9d688ade66_hu_68511fa99f5e4c4c.png width=250 height=150 loading=lazy alt="Featured image of post Recoil 一个基于 actor 模型的 React 状态管理库" data-key=recoil-a-state-management-system-for-react data-hash="md5-UR8jdgksLR7/AjudaIreZg=="></div><div class=article-details><h2 class=article-title>Recoil 一个基于 actor 模型的 React 状态管理库</h2></div></a></article><article class=has-image><a href=/zh-cn/p/a-guide-to-building-a-personal-website-with-gatsby/><div class=article-image><img src=/p/a-guide-to-building-a-personal-website-with-gatsby/gatsby.2e27d10a334df94c6a21b765dd38005c_hu_1c3b4a1679d3d1ef.jpg width=250 height=150 loading=lazy alt="Featured image of post 使用 Gatsby 搭建个人网站指南" data-key=a-guide-to-building-a-personal-website-with-gatsby data-hash="md5-LifRCjNN+UxqIbdl3TgAXA=="></div><div class=article-details><h2 class=article-title>使用 Gatsby 搭建个人网站指南</h2></div></a></article><article class=has-image><a href=/zh-cn/p/try-writing-fe-with-rust-yew/><div class=article-image><img src=/p/try-writing-fe-with-rust-yew/yew.6bbca50ff9d2808584b41de3bbd77285_hu_937af0f888619faa.jpg width=250 height=150 loading=lazy alt="Featured image of post 尝试用 Rust + Yew 写高性能前端页面" data-key=try-writing-fe-with-rust-yew data-hash="md5-a7ylD/nSgIWEtB3ju9dyhQ=="></div><div class=article-details><h2 class=article-title>尝试用 Rust + Yew 写高性能前端页面</h2></div></a></article></div></div></aside><script src=//unpkg.com/@waline/client@v2/dist/waline.js></script><link href=//unpkg.com/@waline/client@v2/dist/waline.css rel=stylesheet><div id=waline class=waline-container></div><style>.waline-container{background-color:var(--card-background);border-radius:var(--card-border-radius);box-shadow:var(--shadow-l1);padding:var(--card-padding);--waline-font-size:var(--article-font-size)}.waline-container .wl-count{color:var(--card-text-color-main)}</style><script>Waline.init({avatar:"",dark:'html[data-scheme="dark"]',el:"#waline",emoji:["https://cdn.jsdelivr.net/gh/walinejs/emojis/weibo"],lang:"",locale:{admin:"Admin",placeholder:null},placeholder:"",requiredMeta:["name","email","url"],serverURL:"https://waline-gamma.vercel.app/",visitor:""})</script><footer class=site-footer><section class=copyright>&copy;
 2020 -

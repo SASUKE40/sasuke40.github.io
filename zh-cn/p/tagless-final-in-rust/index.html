@@ -8,105 +8,201 @@
 <span>朋友</span></a></li><li class=menu-bottom-section><ol class=menu><li id=i18n-switch><svg class="icon icon-tabler icon-tabler-language" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 5h7"/><path d="M9 3v2c0 4.418-2.239 8-5 8"/><path d="M5 9c-.003 2.144 2.952 3.908 6.7 4"/><path d="M12 20l4-9 4 9"/><path d="M19.1 18h-6.2"/></svg>
 <select name=language title=language onchange="window.location.href=this.selectedOptions[0].value"><option value=https://edward40.com/>English</option><option value=https://edward40.com/zh-cn/ selected>中文</option></select></li><li id=dark-mode-toggle><svg class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><circle cx="8" cy="12" r="2"/><rect x="2" y="6" width="20" height="12" rx="6"/></svg>
 <svg class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><circle cx="16" cy="12" r="2"/><rect x="2" y="6" width="20" height="12" rx="6"/></svg>
-<span>暗色模式</span></li></ol></li></ol></aside><aside class="sidebar right-sidebar sticky"><section class="widget archives"><div class=widget-icon><svg class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><line x1="5" y1="9" x2="19" y2="9"/><line x1="5" y1="15" x2="19" y2="15"/><line x1="11" y1="4" x2="7" y2="20"/><line x1="17" y1="4" x2="13" y2="20"/></svg></div><h2 class="widget-title section-title">目录</h2><div class=widget--toc><nav id=TableOfContents><ul><li><a href=#第一步实现目标>第一步实现目标</a></li><li><a href=#基础的-expr-trait-定义>基础的 Expr trait 定义</a></li><li><a href=#实现-string-和-u32-的-impl>实现 String 和 u32 的 impl</a></li><li><a href=#给-expr-增加-exp-方法>给 expr 增加 exp 方法</a></li></ul></nav></div></section></aside><main class="main full-width"><article class="has-image main-article"><header class=article-header><div class=article-image><a href=/zh-cn/p/tagless-final-in-rust/><img src=/p/tagless-final-in-rust/rust_programming_crab_sea_hu_d76e995e6fcc3ccb.png srcset="/p/tagless-final-in-rust/rust_programming_crab_sea_hu_d76e995e6fcc3ccb.png 800w, /p/tagless-final-in-rust/rust_programming_crab_sea_hu_b714623ca201704c.png 1600w" width=800 height=450 loading=lazy alt="Featured image of post Tagless Final in Rust"></a></div><div class=article-details><header class=article-category><a href=/zh-cn/categories/programming-languages/ style=background-color:#d7efbe;color:#273d0f>Programming Languages</a></header><div class=article-title-wrapper><h2 class=article-title><a href=/zh-cn/p/tagless-final-in-rust/>Tagless Final in Rust</a></h2></div><footer class=article-time><div><svg class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><path d="M11.795 21H5a2 2 0 01-2-2V7a2 2 0 012-2h12a2 2 0 012 2v4"/><circle cx="18" cy="18" r="4"/><path d="M15 3v4"/><path d="M7 3v4"/><path d="M3 11h16"/><path d="M18 16.496V18l1 1"/></svg>
+<span>暗色模式</span></li></ol></li></ol></aside><aside class="sidebar right-sidebar sticky"><section class="widget archives"><div class=widget-icon><svg class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><line x1="5" y1="9" x2="19" y2="9"/><line x1="5" y1="15" x2="19" y2="15"/><line x1="11" y1="4" x2="7" y2="20"/><line x1="17" y1="4" x2="13" y2="20"/></svg></div><h2 class="widget-title section-title">目录</h2><div class=widget--toc><nav id=TableOfContents><ol><li><a href=#第一步实现目标>第一步实现目标</a></li><li><a href=#基础的-expr-trait-定义>基础的 Expr trait 定义</a></li><li><a href=#实现-string-和-u32-的-impl>实现 String 和 u32 的 impl</a></li><li><a href=#给-expr-增加-exp-方法>给 expr 增加 exp 方法</a></li></ol></nav></div></section></aside><main class="main full-width"><article class="has-image main-article"><header class=article-header><div class=article-image><a href=/zh-cn/p/tagless-final-in-rust/><img src=/p/tagless-final-in-rust/rust_programming_crab_sea_hu_d76e995e6fcc3ccb.png srcset="/p/tagless-final-in-rust/rust_programming_crab_sea_hu_d76e995e6fcc3ccb.png 800w, /p/tagless-final-in-rust/rust_programming_crab_sea_hu_b714623ca201704c.png 1600w" width=800 height=450 loading=lazy alt="Featured image of post Tagless Final in Rust"></a></div><div class=article-details><header class=article-category><a href=/zh-cn/categories/programming-languages/ style=background-color:#d7efbe;color:#273d0f>Programming Languages</a></header><div class=article-title-wrapper><h2 class=article-title><a href=/zh-cn/p/tagless-final-in-rust/>Tagless Final in Rust</a></h2></div><footer class=article-time><div><svg class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><path d="M11.795 21H5a2 2 0 01-2-2V7a2 2 0 012-2h12a2 2 0 012 2v4"/><circle cx="18" cy="18" r="4"/><path d="M15 3v4"/><path d="M7 3v4"/><path d="M3 11h16"/><path d="M18 16.496V18l1 1"/></svg>
 <time class=article-time--published datetime=2020-07-18T00:00:00Z>Jul 18, 2020</time></div><div><svg class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
-<time class=article-time--reading>阅读时长: 2 分钟</time></div></footer><footer class=article-translations><svg class="icon icon-tabler icon-tabler-language" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 5h7"/><path d="M9 3v2c0 4.418-2.239 8-5 8"/><path d="M5 9c-.003 2.144 2.952 3.908 6.7 4"/><path d="M12 20l4-9 4 9"/><path d="M19.1 18h-6.2"/></svg><div><a href=https://edward40.com/p/tagless-final-in-rust/ class=link>English</a></div></footer></div></header><section class=article-content><p>总所周知学习 Java 逃不开对各类设计模式的理解运用。今天千里冰封介绍了一个全新的设计模式——&ldquo;Tagless Final&rdquo; Style, 它可以用 <code>trait</code> 在 Rust 中模拟子类型。</p><h2 id=第一步实现目标>第一步实现目标</h2><p>实现一个 expr 范型方法，可以根据类型执行。如下方代码，可以已 <code>u32</code> 或者 <code>String</code> 的类型返回</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-rust data-lang=rust><span style=display:flex><span><span style=color:#66d9ef>fn</span> <span style=color:#a6e22e>main</span>() {
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>fn</span> <span style=color:#a6e22e>expr</span><span style=color:#f92672>&lt;</span>T: <span style=color:#a6e22e>Expr</span><span style=color:#f92672>&gt;</span>() -&gt; <span style=color:#a6e22e>T</span> {
-</span></span><span style=display:flex><span>        Expr::add(
-</span></span><span style=display:flex><span>            Expr::div(Expr::lit(<span style=color:#ae81ff>100</span>), Expr::lit(<span style=color:#ae81ff>10</span>)),
-</span></span><span style=display:flex><span>            Expr::sub(Expr::lit(<span style=color:#ae81ff>223</span>), Expr::lit(<span style=color:#ae81ff>23</span>)),
-</span></span><span style=display:flex><span>        )
-</span></span><span style=display:flex><span>    }
-</span></span><span style=display:flex><span>    <span style=color:#a6e22e>println!</span>(<span style=color:#e6db74>&#34;</span><span style=color:#e6db74>{}</span><span style=color:#e6db74>&#34;</span>, expr::<span style=color:#f92672>&lt;</span><span style=color:#66d9ef>u32</span><span style=color:#f92672>&gt;</span>());
-</span></span><span style=display:flex><span>    <span style=color:#a6e22e>println!</span>(<span style=color:#e6db74>&#34;</span><span style=color:#e6db74>{}</span><span style=color:#e6db74>&#34;</span>, expr::<span style=color:#f92672>&lt;</span>String<span style=color:#f92672>&gt;</span>());
-</span></span><span style=display:flex><span>}
-</span></span></code></pre></div><p>output:</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-shell data-lang=shell><span style=display:flex><span>/Users/edward/.cargo/bin/cargo run --color<span style=color:#f92672>=</span>always --package tagless --bin tagless
-</span></span><span style=display:flex><span>   Compiling tagless v0.1.0 <span style=color:#f92672>(</span>/Users/edward/github/SASUKE40/tagless<span style=color:#f92672>)</span>
-</span></span><span style=display:flex><span>    Finished dev <span style=color:#f92672>[</span>unoptimized + debuginfo<span style=color:#f92672>]</span> target<span style=color:#f92672>(</span>s<span style=color:#f92672>)</span> in 0.39s
-</span></span><span style=display:flex><span>     Running <span style=color:#e6db74>`</span>target/debug/tagless<span style=color:#e6db74>`</span>
-</span></span><span style=display:flex><span><span style=color:#ae81ff>210</span>
-</span></span><span style=display:flex><span><span style=color:#f92672>((</span><span style=color:#ae81ff>100</span> / 10<span style=color:#f92672>)</span> + <span style=color:#f92672>(</span><span style=color:#ae81ff>223</span> - 23<span style=color:#f92672>))</span>
-</span></span></code></pre></div><h2 id=基础的-expr-trait-定义>基础的 Expr trait 定义</h2><p>这个最基础的 <code>trait</code> 是外部引入，不能更改的。</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-rust data-lang=rust><span style=display:flex><span><span style=color:#66d9ef>pub</span>(<span style=color:#66d9ef>crate</span>) <span style=color:#66d9ef>trait</span> Expr {
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>fn</span> <span style=color:#a6e22e>lit</span>(i: <span style=color:#66d9ef>u32</span>) -&gt; <span style=color:#a6e22e>Self</span>;
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>fn</span> <span style=color:#a6e22e>add</span>(lhs: <span style=color:#a6e22e>Self</span>, rhs: <span style=color:#a6e22e>Self</span>) -&gt; <span style=color:#a6e22e>Self</span>;
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>fn</span> <span style=color:#a6e22e>sub</span>(lhs: <span style=color:#a6e22e>Self</span>, rhs: <span style=color:#a6e22e>Self</span>) -&gt; <span style=color:#a6e22e>Self</span>;
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>fn</span> <span style=color:#a6e22e>mul</span>(lhs: <span style=color:#a6e22e>Self</span>, rhs: <span style=color:#a6e22e>Self</span>) -&gt; <span style=color:#a6e22e>Self</span>;
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>fn</span> <span style=color:#a6e22e>div</span>(lhs: <span style=color:#a6e22e>Self</span>, rhs: <span style=color:#a6e22e>Self</span>) -&gt; <span style=color:#a6e22e>Self</span>;
-</span></span><span style=display:flex><span>}
-</span></span></code></pre></div><h2 id=实现-string-和-u32-的-impl>实现 String 和 u32 的 impl</h2><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-rust data-lang=rust><span style=display:flex><span>
-</span></span><span style=display:flex><span><span style=color:#66d9ef>impl</span> Expr <span style=color:#66d9ef>for</span> <span style=color:#66d9ef>u32</span> {
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>fn</span> <span style=color:#a6e22e>lit</span>(i: <span style=color:#66d9ef>u32</span>) -&gt; <span style=color:#a6e22e>Self</span> {
-</span></span><span style=display:flex><span>        i
-</span></span><span style=display:flex><span>    }
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>fn</span> <span style=color:#a6e22e>add</span>(lhs: <span style=color:#a6e22e>Self</span>, rhs: <span style=color:#a6e22e>Self</span>) -&gt; <span style=color:#a6e22e>Self</span> {
-</span></span><span style=display:flex><span>        lhs <span style=color:#f92672>+</span> rhs
-</span></span><span style=display:flex><span>    }
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>fn</span> <span style=color:#a6e22e>sub</span>(lhs: <span style=color:#a6e22e>Self</span>, rhs: <span style=color:#a6e22e>Self</span>) -&gt; <span style=color:#a6e22e>Self</span> {
-</span></span><span style=display:flex><span>        lhs <span style=color:#f92672>-</span> rhs
-</span></span><span style=display:flex><span>    }
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>fn</span> <span style=color:#a6e22e>mul</span>(lhs: <span style=color:#a6e22e>Self</span>, rhs: <span style=color:#a6e22e>Self</span>) -&gt; <span style=color:#a6e22e>Self</span> {
-</span></span><span style=display:flex><span>        lhs <span style=color:#f92672>*</span> rhs
-</span></span><span style=display:flex><span>    }
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>fn</span> <span style=color:#a6e22e>div</span>(lhs: <span style=color:#a6e22e>Self</span>, rhs: <span style=color:#a6e22e>Self</span>) -&gt; <span style=color:#a6e22e>Self</span> {
-</span></span><span style=display:flex><span>        lhs <span style=color:#f92672>/</span> rhs
-</span></span><span style=display:flex><span>    }
-</span></span><span style=display:flex><span>}
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span><span style=color:#66d9ef>impl</span> Expr <span style=color:#66d9ef>for</span> String {
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>fn</span> <span style=color:#a6e22e>lit</span>(i: <span style=color:#66d9ef>u32</span>) -&gt; <span style=color:#a6e22e>Self</span> {
-</span></span><span style=display:flex><span>        i.to_string()
-</span></span><span style=display:flex><span>    }
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>fn</span> <span style=color:#a6e22e>add</span>(lhs: <span style=color:#a6e22e>Self</span>, rhs: <span style=color:#a6e22e>Self</span>) -&gt; <span style=color:#a6e22e>Self</span> {
-</span></span><span style=display:flex><span>        <span style=color:#a6e22e>format!</span>(<span style=color:#e6db74>&#34;(</span><span style=color:#e6db74>{}</span><span style=color:#e6db74> + </span><span style=color:#e6db74>{}</span><span style=color:#e6db74>)&#34;</span>, lhs, rhs)
-</span></span><span style=display:flex><span>    }
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>fn</span> <span style=color:#a6e22e>sub</span>(lhs: <span style=color:#a6e22e>Self</span>, rhs: <span style=color:#a6e22e>Self</span>) -&gt; <span style=color:#a6e22e>Self</span> {
-</span></span><span style=display:flex><span>        <span style=color:#a6e22e>format!</span>(<span style=color:#e6db74>&#34;(</span><span style=color:#e6db74>{}</span><span style=color:#e6db74> - </span><span style=color:#e6db74>{}</span><span style=color:#e6db74>)&#34;</span>, lhs, rhs)
-</span></span><span style=display:flex><span>    }
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>fn</span> <span style=color:#a6e22e>mul</span>(lhs: <span style=color:#a6e22e>Self</span>, rhs: <span style=color:#a6e22e>Self</span>) -&gt; <span style=color:#a6e22e>Self</span> {
-</span></span><span style=display:flex><span>        <span style=color:#a6e22e>format!</span>(<span style=color:#e6db74>&#34;(</span><span style=color:#e6db74>{}</span><span style=color:#e6db74> * </span><span style=color:#e6db74>{}</span><span style=color:#e6db74>)&#34;</span>, lhs, rhs)
-</span></span><span style=display:flex><span>    }
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>fn</span> <span style=color:#a6e22e>div</span>(lhs: <span style=color:#a6e22e>Self</span>, rhs: <span style=color:#a6e22e>Self</span>) -&gt; <span style=color:#a6e22e>Self</span> {
-</span></span><span style=display:flex><span>        <span style=color:#a6e22e>format!</span>(<span style=color:#e6db74>&#34;(</span><span style=color:#e6db74>{}</span><span style=color:#e6db74> / </span><span style=color:#e6db74>{}</span><span style=color:#e6db74>)&#34;</span>, lhs, rhs)
-</span></span><span style=display:flex><span>    }
-</span></span><span style=display:flex><span>}
-</span></span></code></pre></div><p>以上的内容都单独抽出放入到 <code>expr.rs</code> 中。</p><h2 id=给-expr-增加-exp-方法>给 expr 增加 exp 方法</h2><p>因为 Expr trait 不可被更改，所以新增一个 <code>trait</code> 的 TypeParamBounds[^https://doc.rust-lang.org/reference/items/traits.html]: Rust traits</p><pre tabindex=0><code>Syntax
-Trait :
-   unsafe? trait IDENTIFIER  Generics? ( : TypeParamBounds? )? WhereClause? {
-     TraitItem*
-   }
-</code></pre><p>定义一个新的 <code>ExprWithExp</code> trait，并实现 <code>u32</code> 和 <code>String</code> 类型的 <code>exp</code> 方法：</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-rust data-lang=rust><span style=display:flex><span><span style=color:#66d9ef>trait</span> ExprWithExp: <span style=color:#a6e22e>Expr</span> {
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>fn</span> <span style=color:#a6e22e>exp</span>(lhs: <span style=color:#a6e22e>Self</span>, rhs: <span style=color:#a6e22e>Self</span>) -&gt; <span style=color:#a6e22e>Self</span>;
-</span></span><span style=display:flex><span>}
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span><span style=color:#66d9ef>impl</span> ExprWithExp <span style=color:#66d9ef>for</span> <span style=color:#66d9ef>u32</span> {
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>fn</span> <span style=color:#a6e22e>exp</span>(lhs: <span style=color:#a6e22e>Self</span>, rhs: <span style=color:#a6e22e>Self</span>) -&gt; <span style=color:#a6e22e>Self</span> {
-</span></span><span style=display:flex><span>        lhs.pow(rhs)
-</span></span><span style=display:flex><span>    }
-</span></span><span style=display:flex><span>}
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span><span style=color:#66d9ef>impl</span> ExprWithExp <span style=color:#66d9ef>for</span> String {
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>fn</span> <span style=color:#a6e22e>exp</span>(lhs: <span style=color:#a6e22e>Self</span>, rhs: <span style=color:#a6e22e>Self</span>) -&gt; <span style=color:#a6e22e>Self</span> {
-</span></span><span style=display:flex><span>        <span style=color:#a6e22e>format!</span>(<span style=color:#e6db74>&#34;(</span><span style=color:#e6db74>{}</span><span style=color:#e6db74> ^ </span><span style=color:#e6db74>{}</span><span style=color:#e6db74>)&#34;</span>, lhs, rhs)
-</span></span><span style=display:flex><span>    }
-</span></span><span style=display:flex><span>}
-</span></span></code></pre></div><p>这样就可以给 <code>u32</code> 和 <code>String</code> 拓展出 <code>exp</code> 方法</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-rust data-lang=rust><span style=display:flex><span><span style=color:#66d9ef>fn</span> <span style=color:#a6e22e>main</span>() {
-</span></span><span style=display:flex><span>    <span style=color:#75715e>// snippet
-</span></span></span><span style=display:flex><span>    <span style=color:#66d9ef>fn</span> <span style=color:#a6e22e>expr2</span><span style=color:#f92672>&lt;</span>T: <span style=color:#a6e22e>ExprWithExp</span><span style=color:#f92672>&gt;</span>() -&gt; <span style=color:#a6e22e>T</span> {
-</span></span><span style=display:flex><span>        ExprWithExp::exp(expr(), Expr::lit(<span style=color:#ae81ff>2</span>))
-</span></span><span style=display:flex><span>    }
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span>    <span style=color:#a6e22e>println!</span>(<span style=color:#e6db74>&#34;</span><span style=color:#e6db74>{}</span><span style=color:#e6db74>&#34;</span>, expr2::<span style=color:#f92672>&lt;</span><span style=color:#66d9ef>u32</span><span style=color:#f92672>&gt;</span>());
-</span></span><span style=display:flex><span>    <span style=color:#a6e22e>println!</span>(<span style=color:#e6db74>&#34;</span><span style=color:#e6db74>{}</span><span style=color:#e6db74>&#34;</span>, expr2::<span style=color:#f92672>&lt;</span>String<span style=color:#f92672>&gt;</span>());
-</span></span><span style=display:flex><span>}
-</span></span></code></pre></div><p>output:</p><pre tabindex=0><code>/Users/edward/.cargo/bin/cargo run --color=always --package tagless --bin tagless
-   Compiling tagless v0.1.0 (/Users/edward/github/SASUKE40/tagless)
-    Finished dev [unoptimized + debuginfo] target(s) in 0.56s
-     Running `target/debug/tagless`
-210
-((100 / 10) + (223 - 23))
-44100
-(((100 / 10) + (223 - 23)) ^ 2)
-</code></pre></section><footer class=article-footer><section class=article-share><a href="https://x.com/intent/tweet?text=Tagless+Final+in+Rust&amp;url=https%3A%2F%2Fedward40.com%2Fzh-cn%2Fp%2Ftagless-final-in-rust%2F" target=_blank rel="noopener noreferrer" aria-label="分享到 X"><span class=article-share-icon aria-hidden=true><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231zm-1.161 17.77h1.833L7.084 3.905H5.117L17.083 20.02z"/></svg>
+<time class=article-time--reading>阅读时长: 2 分钟</time></div></footer><footer class=article-translations><svg class="icon icon-tabler icon-tabler-language" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 5h7"/><path d="M9 3v2c0 4.418-2.239 8-5 8"/><path d="M5 9c-.003 2.144 2.952 3.908 6.7 4"/><path d="M12 20l4-9 4 9"/><path d="M19.1 18h-6.2"/></svg><div><a href=https://edward40.com/p/tagless-final-in-rust/ class=link>English</a></div></footer></div></header><section class=article-content><p>总所周知学习 Java 逃不开对各类设计模式的理解运用。今天千里冰封介绍了一个全新的设计模式——&ldquo;Tagless Final&rdquo; Style, 它可以用 <code>trait</code> 在 Rust 中模拟子类型。</p><h2 id=第一步实现目标>第一步实现目标</h2><p>实现一个 expr 范型方法，可以根据类型执行。如下方代码，可以已 <code>u32</code> 或者 <code>String</code> 的类型返回</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-rust data-lang=rust><span class=line><span class=cl><span class=k>fn</span> <span class=nf>main</span><span class=p>()</span><span class=w> </span><span class=p>{</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=k>fn</span> <span class=nf>expr</span><span class=o>&lt;</span><span class=n>T</span>: <span class=nc>Expr</span><span class=o>&gt;</span><span class=p>()</span><span class=w> </span>-&gt; <span class=nc>T</span><span class=w> </span><span class=p>{</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>        </span><span class=n>Expr</span>::<span class=n>add</span><span class=p>(</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>            </span><span class=n>Expr</span>::<span class=n>div</span><span class=p>(</span><span class=n>Expr</span>::<span class=n>lit</span><span class=p>(</span><span class=mi>100</span><span class=p>),</span><span class=w> </span><span class=n>Expr</span>::<span class=n>lit</span><span class=p>(</span><span class=mi>10</span><span class=p>)),</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>            </span><span class=n>Expr</span>::<span class=n>sub</span><span class=p>(</span><span class=n>Expr</span>::<span class=n>lit</span><span class=p>(</span><span class=mi>223</span><span class=p>),</span><span class=w> </span><span class=n>Expr</span>::<span class=n>lit</span><span class=p>(</span><span class=mi>23</span><span class=p>)),</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>        </span><span class=p>)</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=p>}</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=fm>println!</span><span class=p>(</span><span class=s>&#34;</span><span class=si>{}</span><span class=s>&#34;</span><span class=p>,</span><span class=w> </span><span class=n>expr</span>::<span class=o>&lt;</span><span class=kt>u32</span><span class=o>&gt;</span><span class=p>());</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=fm>println!</span><span class=p>(</span><span class=s>&#34;</span><span class=si>{}</span><span class=s>&#34;</span><span class=p>,</span><span class=w> </span><span class=n>expr</span>::<span class=o>&lt;</span><span class=nb>String</span><span class=o>&gt;</span><span class=p>());</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=p>}</span><span class=w>
+</span></span></span></code></pre></td></tr></table></div></div><p>output:</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span><span class=lnt>3
+</span><span class=lnt>4
+</span><span class=lnt>5
+</span><span class=lnt>6
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-shell data-lang=shell><span class=line><span class=cl>/Users/edward/.cargo/bin/cargo run --color<span class=o>=</span>always --package tagless --bin tagless
+</span></span><span class=line><span class=cl>   Compiling tagless v0.1.0 <span class=o>(</span>/Users/edward/github/SASUKE40/tagless<span class=o>)</span>
+</span></span><span class=line><span class=cl>    Finished dev <span class=o>[</span>unoptimized + debuginfo<span class=o>]</span> target<span class=o>(</span>s<span class=o>)</span> in 0.39s
+</span></span><span class=line><span class=cl>     Running <span class=sb>`</span>target/debug/tagless<span class=sb>`</span>
+</span></span><span class=line><span class=cl><span class=m>210</span>
+</span></span><span class=line><span class=cl><span class=o>((</span><span class=m>100</span> / 10<span class=o>)</span> + <span class=o>(</span><span class=m>223</span> - 23<span class=o>))</span>
+</span></span></code></pre></td></tr></table></div></div><h2 id=基础的-expr-trait-定义>基础的 Expr trait 定义</h2><p>这个最基础的 <code>trait</code> 是外部引入，不能更改的。</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span><span class=lnt>3
+</span><span class=lnt>4
+</span><span class=lnt>5
+</span><span class=lnt>6
+</span><span class=lnt>7
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-rust data-lang=rust><span class=line><span class=cl><span class=k>pub</span><span class=p>(</span><span class=k>crate</span><span class=p>)</span><span class=w> </span><span class=k>trait</span><span class=w> </span><span class=n>Expr</span><span class=w> </span><span class=p>{</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=k>fn</span> <span class=nf>lit</span><span class=p>(</span><span class=n>i</span>: <span class=kt>u32</span><span class=p>)</span><span class=w> </span>-&gt; <span class=nc>Self</span><span class=p>;</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=k>fn</span> <span class=nf>add</span><span class=p>(</span><span class=n>lhs</span>: <span class=nc>Self</span><span class=p>,</span><span class=w> </span><span class=n>rhs</span>: <span class=nc>Self</span><span class=p>)</span><span class=w> </span>-&gt; <span class=nc>Self</span><span class=p>;</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=k>fn</span> <span class=nf>sub</span><span class=p>(</span><span class=n>lhs</span>: <span class=nc>Self</span><span class=p>,</span><span class=w> </span><span class=n>rhs</span>: <span class=nc>Self</span><span class=p>)</span><span class=w> </span>-&gt; <span class=nc>Self</span><span class=p>;</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=k>fn</span> <span class=nf>mul</span><span class=p>(</span><span class=n>lhs</span>: <span class=nc>Self</span><span class=p>,</span><span class=w> </span><span class=n>rhs</span>: <span class=nc>Self</span><span class=p>)</span><span class=w> </span>-&gt; <span class=nc>Self</span><span class=p>;</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=k>fn</span> <span class=nf>div</span><span class=p>(</span><span class=n>lhs</span>: <span class=nc>Self</span><span class=p>,</span><span class=w> </span><span class=n>rhs</span>: <span class=nc>Self</span><span class=p>)</span><span class=w> </span>-&gt; <span class=nc>Self</span><span class=p>;</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=p>}</span><span class=w>
+</span></span></span></code></pre></td></tr></table></div></div><h2 id=实现-string-和-u32-的-impl>实现 String 和 u32 的 impl</h2><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span><span class=lnt>16
+</span><span class=lnt>17
+</span><span class=lnt>18
+</span><span class=lnt>19
+</span><span class=lnt>20
+</span><span class=lnt>21
+</span><span class=lnt>22
+</span><span class=lnt>23
+</span><span class=lnt>24
+</span><span class=lnt>25
+</span><span class=lnt>26
+</span><span class=lnt>27
+</span><span class=lnt>28
+</span><span class=lnt>29
+</span><span class=lnt>30
+</span><span class=lnt>31
+</span><span class=lnt>32
+</span><span class=lnt>33
+</span><span class=lnt>34
+</span><span class=lnt>35
+</span><span class=lnt>36
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-rust data-lang=rust><span class=line><span class=cl><span class=w>
+</span></span></span><span class=line><span class=cl><span class=k>impl</span><span class=w> </span><span class=n>Expr</span><span class=w> </span><span class=k>for</span><span class=w> </span><span class=kt>u32</span><span class=w> </span><span class=p>{</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=k>fn</span> <span class=nf>lit</span><span class=p>(</span><span class=n>i</span>: <span class=kt>u32</span><span class=p>)</span><span class=w> </span>-&gt; <span class=nc>Self</span><span class=w> </span><span class=p>{</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>        </span><span class=n>i</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=p>}</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=k>fn</span> <span class=nf>add</span><span class=p>(</span><span class=n>lhs</span>: <span class=nc>Self</span><span class=p>,</span><span class=w> </span><span class=n>rhs</span>: <span class=nc>Self</span><span class=p>)</span><span class=w> </span>-&gt; <span class=nc>Self</span><span class=w> </span><span class=p>{</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>        </span><span class=n>lhs</span><span class=w> </span><span class=o>+</span><span class=w> </span><span class=n>rhs</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=p>}</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=k>fn</span> <span class=nf>sub</span><span class=p>(</span><span class=n>lhs</span>: <span class=nc>Self</span><span class=p>,</span><span class=w> </span><span class=n>rhs</span>: <span class=nc>Self</span><span class=p>)</span><span class=w> </span>-&gt; <span class=nc>Self</span><span class=w> </span><span class=p>{</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>        </span><span class=n>lhs</span><span class=w> </span><span class=o>-</span><span class=w> </span><span class=n>rhs</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=p>}</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=k>fn</span> <span class=nf>mul</span><span class=p>(</span><span class=n>lhs</span>: <span class=nc>Self</span><span class=p>,</span><span class=w> </span><span class=n>rhs</span>: <span class=nc>Self</span><span class=p>)</span><span class=w> </span>-&gt; <span class=nc>Self</span><span class=w> </span><span class=p>{</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>        </span><span class=n>lhs</span><span class=w> </span><span class=o>*</span><span class=w> </span><span class=n>rhs</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=p>}</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=k>fn</span> <span class=nf>div</span><span class=p>(</span><span class=n>lhs</span>: <span class=nc>Self</span><span class=p>,</span><span class=w> </span><span class=n>rhs</span>: <span class=nc>Self</span><span class=p>)</span><span class=w> </span>-&gt; <span class=nc>Self</span><span class=w> </span><span class=p>{</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>        </span><span class=n>lhs</span><span class=w> </span><span class=o>/</span><span class=w> </span><span class=n>rhs</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=p>}</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=p>}</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>
+</span></span></span><span class=line><span class=cl><span class=k>impl</span><span class=w> </span><span class=n>Expr</span><span class=w> </span><span class=k>for</span><span class=w> </span><span class=nb>String</span><span class=w> </span><span class=p>{</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=k>fn</span> <span class=nf>lit</span><span class=p>(</span><span class=n>i</span>: <span class=kt>u32</span><span class=p>)</span><span class=w> </span>-&gt; <span class=nc>Self</span><span class=w> </span><span class=p>{</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>        </span><span class=n>i</span><span class=p>.</span><span class=n>to_string</span><span class=p>()</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=p>}</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=k>fn</span> <span class=nf>add</span><span class=p>(</span><span class=n>lhs</span>: <span class=nc>Self</span><span class=p>,</span><span class=w> </span><span class=n>rhs</span>: <span class=nc>Self</span><span class=p>)</span><span class=w> </span>-&gt; <span class=nc>Self</span><span class=w> </span><span class=p>{</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>        </span><span class=fm>format!</span><span class=p>(</span><span class=s>&#34;(</span><span class=si>{}</span><span class=s> + </span><span class=si>{}</span><span class=s>)&#34;</span><span class=p>,</span><span class=w> </span><span class=n>lhs</span><span class=p>,</span><span class=w> </span><span class=n>rhs</span><span class=p>)</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=p>}</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=k>fn</span> <span class=nf>sub</span><span class=p>(</span><span class=n>lhs</span>: <span class=nc>Self</span><span class=p>,</span><span class=w> </span><span class=n>rhs</span>: <span class=nc>Self</span><span class=p>)</span><span class=w> </span>-&gt; <span class=nc>Self</span><span class=w> </span><span class=p>{</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>        </span><span class=fm>format!</span><span class=p>(</span><span class=s>&#34;(</span><span class=si>{}</span><span class=s> - </span><span class=si>{}</span><span class=s>)&#34;</span><span class=p>,</span><span class=w> </span><span class=n>lhs</span><span class=p>,</span><span class=w> </span><span class=n>rhs</span><span class=p>)</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=p>}</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=k>fn</span> <span class=nf>mul</span><span class=p>(</span><span class=n>lhs</span>: <span class=nc>Self</span><span class=p>,</span><span class=w> </span><span class=n>rhs</span>: <span class=nc>Self</span><span class=p>)</span><span class=w> </span>-&gt; <span class=nc>Self</span><span class=w> </span><span class=p>{</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>        </span><span class=fm>format!</span><span class=p>(</span><span class=s>&#34;(</span><span class=si>{}</span><span class=s> * </span><span class=si>{}</span><span class=s>)&#34;</span><span class=p>,</span><span class=w> </span><span class=n>lhs</span><span class=p>,</span><span class=w> </span><span class=n>rhs</span><span class=p>)</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=p>}</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=k>fn</span> <span class=nf>div</span><span class=p>(</span><span class=n>lhs</span>: <span class=nc>Self</span><span class=p>,</span><span class=w> </span><span class=n>rhs</span>: <span class=nc>Self</span><span class=p>)</span><span class=w> </span>-&gt; <span class=nc>Self</span><span class=w> </span><span class=p>{</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>        </span><span class=fm>format!</span><span class=p>(</span><span class=s>&#34;(</span><span class=si>{}</span><span class=s> / </span><span class=si>{}</span><span class=s>)&#34;</span><span class=p>,</span><span class=w> </span><span class=n>lhs</span><span class=p>,</span><span class=w> </span><span class=n>rhs</span><span class=p>)</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=p>}</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=p>}</span><span class=w>
+</span></span></span></code></pre></td></tr></table></div></div><p>以上的内容都单独抽出放入到 <code>expr.rs</code> 中。</p><h2 id=给-expr-增加-exp-方法>给 expr 增加 exp 方法</h2><p>因为 Expr trait 不可被更改，所以新增一个 <code>trait</code> 的 TypeParamBounds[^https://doc.rust-lang.org/reference/items/traits.html]: Rust traits</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span><span class=lnt>3
+</span><span class=lnt>4
+</span><span class=lnt>5
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-fallback data-lang=fallback><span class=line><span class=cl>Syntax
+</span></span><span class=line><span class=cl>Trait :
+</span></span><span class=line><span class=cl>   unsafe? trait IDENTIFIER  Generics? ( : TypeParamBounds? )? WhereClause? {
+</span></span><span class=line><span class=cl>     TraitItem*
+</span></span><span class=line><span class=cl>   }
+</span></span></code></pre></td></tr></table></div></div><p>定义一个新的 <code>ExprWithExp</code> trait，并实现 <code>u32</code> 和 <code>String</code> 类型的 <code>exp</code> 方法：</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-rust data-lang=rust><span class=line><span class=cl><span class=k>trait</span><span class=w> </span><span class=n>ExprWithExp</span>: <span class=nc>Expr</span><span class=w> </span><span class=p>{</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=k>fn</span> <span class=nf>exp</span><span class=p>(</span><span class=n>lhs</span>: <span class=nc>Self</span><span class=p>,</span><span class=w> </span><span class=n>rhs</span>: <span class=nc>Self</span><span class=p>)</span><span class=w> </span>-&gt; <span class=nc>Self</span><span class=p>;</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=p>}</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>
+</span></span></span><span class=line><span class=cl><span class=k>impl</span><span class=w> </span><span class=n>ExprWithExp</span><span class=w> </span><span class=k>for</span><span class=w> </span><span class=kt>u32</span><span class=w> </span><span class=p>{</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=k>fn</span> <span class=nf>exp</span><span class=p>(</span><span class=n>lhs</span>: <span class=nc>Self</span><span class=p>,</span><span class=w> </span><span class=n>rhs</span>: <span class=nc>Self</span><span class=p>)</span><span class=w> </span>-&gt; <span class=nc>Self</span><span class=w> </span><span class=p>{</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>        </span><span class=n>lhs</span><span class=p>.</span><span class=n>pow</span><span class=p>(</span><span class=n>rhs</span><span class=p>)</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=p>}</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=p>}</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>
+</span></span></span><span class=line><span class=cl><span class=k>impl</span><span class=w> </span><span class=n>ExprWithExp</span><span class=w> </span><span class=k>for</span><span class=w> </span><span class=nb>String</span><span class=w> </span><span class=p>{</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=k>fn</span> <span class=nf>exp</span><span class=p>(</span><span class=n>lhs</span>: <span class=nc>Self</span><span class=p>,</span><span class=w> </span><span class=n>rhs</span>: <span class=nc>Self</span><span class=p>)</span><span class=w> </span>-&gt; <span class=nc>Self</span><span class=w> </span><span class=p>{</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>        </span><span class=fm>format!</span><span class=p>(</span><span class=s>&#34;(</span><span class=si>{}</span><span class=s> ^ </span><span class=si>{}</span><span class=s>)&#34;</span><span class=p>,</span><span class=w> </span><span class=n>lhs</span><span class=p>,</span><span class=w> </span><span class=n>rhs</span><span class=p>)</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=p>}</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=p>}</span><span class=w>
+</span></span></span></code></pre></td></tr></table></div></div><p>这样就可以给 <code>u32</code> 和 <code>String</code> 拓展出 <code>exp</code> 方法</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span><span class=lnt>3
+</span><span class=lnt>4
+</span><span class=lnt>5
+</span><span class=lnt>6
+</span><span class=lnt>7
+</span><span class=lnt>8
+</span><span class=lnt>9
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-rust data-lang=rust><span class=line><span class=cl><span class=k>fn</span> <span class=nf>main</span><span class=p>()</span><span class=w> </span><span class=p>{</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=c1>// snippet
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=k>fn</span> <span class=nf>expr2</span><span class=o>&lt;</span><span class=n>T</span>: <span class=nc>ExprWithExp</span><span class=o>&gt;</span><span class=p>()</span><span class=w> </span>-&gt; <span class=nc>T</span><span class=w> </span><span class=p>{</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>        </span><span class=n>ExprWithExp</span>::<span class=n>exp</span><span class=p>(</span><span class=n>expr</span><span class=p>(),</span><span class=w> </span><span class=n>Expr</span>::<span class=n>lit</span><span class=p>(</span><span class=mi>2</span><span class=p>))</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=p>}</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=fm>println!</span><span class=p>(</span><span class=s>&#34;</span><span class=si>{}</span><span class=s>&#34;</span><span class=p>,</span><span class=w> </span><span class=n>expr2</span>::<span class=o>&lt;</span><span class=kt>u32</span><span class=o>&gt;</span><span class=p>());</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=fm>println!</span><span class=p>(</span><span class=s>&#34;</span><span class=si>{}</span><span class=s>&#34;</span><span class=p>,</span><span class=w> </span><span class=n>expr2</span>::<span class=o>&lt;</span><span class=nb>String</span><span class=o>&gt;</span><span class=p>());</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=p>}</span><span class=w>
+</span></span></span></code></pre></td></tr></table></div></div><p>output:</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span><span class=lnt>3
+</span><span class=lnt>4
+</span><span class=lnt>5
+</span><span class=lnt>6
+</span><span class=lnt>7
+</span><span class=lnt>8
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-go data-lang=go><span class=line><span class=cl><span class=o>/</span><span class=nx>Users</span><span class=o>/</span><span class=nx>edward</span><span class=o>/</span><span class=p>.</span><span class=nx>cargo</span><span class=o>/</span><span class=nx>bin</span><span class=o>/</span><span class=nx>cargo</span><span class=w> </span><span class=nx>run</span><span class=w> </span><span class=o>--</span><span class=nx>color</span><span class=p>=</span><span class=nx>always</span><span class=w> </span><span class=o>--</span><span class=kn>package</span><span class=w> </span><span class=nx>tagless</span><span class=w> </span><span class=o>--</span><span class=nx>bin</span><span class=w> </span><span class=nx>tagless</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>   </span><span class=nx>Compiling</span><span class=w> </span><span class=nx>tagless</span><span class=w> </span><span class=nx>v0</span><span class=mf>.1.0</span><span class=w> </span><span class=p>(</span><span class=o>/</span><span class=nx>Users</span><span class=o>/</span><span class=nx>edward</span><span class=o>/</span><span class=nx>github</span><span class=o>/</span><span class=nx>SASUKE40</span><span class=o>/</span><span class=nx>tagless</span><span class=p>)</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nx>Finished</span><span class=w> </span><span class=nx>dev</span><span class=w> </span><span class=p>[</span><span class=nx>unoptimized</span><span class=w> </span><span class=o>+</span><span class=w> </span><span class=nx>debuginfo</span><span class=p>]</span><span class=w> </span><span class=nf>target</span><span class=p>(</span><span class=nx>s</span><span class=p>)</span><span class=w> </span><span class=nx>in</span><span class=w> </span><span class=mf>0.56</span><span class=nx>s</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>     </span><span class=nx>Running</span><span class=w> </span><span class=s>`target/debug/tagless`</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=mi>210</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=p>((</span><span class=mi>100</span><span class=w> </span><span class=o>/</span><span class=w> </span><span class=mi>10</span><span class=p>)</span><span class=w> </span><span class=o>+</span><span class=w> </span><span class=p>(</span><span class=mi>223</span><span class=w> </span><span class=o>-</span><span class=w> </span><span class=mi>23</span><span class=p>))</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=mi>44100</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=p>(((</span><span class=mi>100</span><span class=w> </span><span class=o>/</span><span class=w> </span><span class=mi>10</span><span class=p>)</span><span class=w> </span><span class=o>+</span><span class=w> </span><span class=p>(</span><span class=mi>223</span><span class=w> </span><span class=o>-</span><span class=w> </span><span class=mi>23</span><span class=p>))</span><span class=w> </span><span class=p>^</span><span class=w> </span><span class=mi>2</span><span class=p>)</span><span class=w>
+</span></span></span></code></pre></td></tr></table></div></div></section><footer class=article-footer><section class=article-share><a href="https://x.com/intent/tweet?text=Tagless+Final+in+Rust&amp;url=https%3A%2F%2Fedward40.com%2Fzh-cn%2Fp%2Ftagless-final-in-rust%2F" target=_blank rel="noopener noreferrer" aria-label="分享到 X"><span class=article-share-icon aria-hidden=true><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231zm-1.161 17.77h1.833L7.084 3.905H5.117L17.083 20.02z"/></svg>
 </span><span>分享到 X</span></a></section><section class=article-tags><a href=/zh-cn/tags/rust/>Rust</a>
 <a href=/zh-cn/tags/tagless-final/>Tagless Final</a></section><section class=article-copyright><svg class="icon icon-tabler icon-tabler-copyright" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><circle cx="12" cy="12" r="9"/><path d="M14.5 9a3.5 4 0 100 6"/></svg>
 <span>Licensed under CC BY-NC-SA 4.0</span></section></footer></article><script src=//unpkg.com/@waline/client@v2/dist/waline.js></script><link href=//unpkg.com/@waline/client@v2/dist/waline.css rel=stylesheet><div id=waline class=waline-container></div><style>.waline-container{background-color:var(--card-background);border-radius:var(--card-border-radius);box-shadow:var(--shadow-l1);padding:var(--card-padding);--waline-font-size:var(--article-font-size)}.waline-container .wl-count{color:var(--card-text-color-main)}</style><script>Waline.init({avatar:"",dark:'html[data-scheme="dark"]',el:"#waline",emoji:["https://cdn.jsdelivr.net/gh/walinejs/emojis/weibo"],lang:"",locale:{admin:"Admin",placeholder:null},placeholder:"",requiredMeta:["name","email","url"],serverURL:"https://waline-gamma.vercel.app/",visitor:""})</script><footer class=site-footer><section class=copyright>&copy;

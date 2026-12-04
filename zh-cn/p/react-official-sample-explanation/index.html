@@ -11,172 +11,335 @@
 <span>暗色模式</span></li></ol></li></ol></aside><main class="main full-width"><article class="has-image main-article"><header class=article-header><div class=article-image><a href=/zh-cn/p/react-official-sample-explanation/><img src=/p/react-official-sample-explanation/react_hu_1bfea2524ced851b.png srcset="/p/react-official-sample-explanation/react_hu_1bfea2524ced851b.png 800w, /p/react-official-sample-explanation/react_hu_152512aaf3e890af.png 1600w" width=800 height=288 loading=lazy alt="Featured image of post React 官網示例講解"></a></div><div class=article-details><header class=article-category><a href=/zh-cn/categories/frontend/ style=background-color:#e1efbe;color:#303d0f>Frontend</a></header><div class=article-title-wrapper><h2 class=article-title><a href=/zh-cn/p/react-official-sample-explanation/>React 官網示例講解</a></h2></div><footer class=article-time><div><svg class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><path d="M11.795 21H5a2 2 0 01-2-2V7a2 2 0 012-2h12a2 2 0 012 2v4"/><circle cx="18" cy="18" r="4"/><path d="M15 3v4"/><path d="M7 3v4"/><path d="M3 11h16"/><path d="M18 16.496V18l1 1"/></svg>
 <time class=article-time--published datetime=2016-03-01T00:00:00Z>Mar 01, 2016</time></div><div><svg class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
 <time class=article-time--reading>阅读时长: 4 分钟</time></div></footer><footer class=article-translations><svg class="icon icon-tabler icon-tabler-language" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 5h7"/><path d="M9 3v2c0 4.418-2.239 8-5 8"/><path d="M5 9c-.003 2.144 2.952 3.908 6.7 4"/><path d="M12 20l4-9 4 9"/><path d="M19.1 18h-6.2"/></svg><div><a href=https://edward40.com/p/react-official-sample-explanation/ class=link>English</a></div></footer></div></header><section class=article-content><h1 id=前言>前言</h1><p>可能大家會問：“官網示例那麼簡單，有必要講解嗎？”，我的看法是：“非常需要！”。一般而言，官方文檔是學習新知識最好的去處，你可以瞭解它的理念、思想、模式和 API 等等，可謂是無所不包。相對來說，官網的 Sample 就是能快速的瞭解和切入的直觀體現。因此，今天來看看官網的示例要告訴我們什麼，相信它對感興趣 React 但是不是很瞭解的人可以有個感性的瞭解。</p><h1 id=什麼是-react個人見解官方簡介轉述>什麼是 React（個人見解/官方簡介轉述）</h1><ol><li>它只做 UI 層面的事，你可以理解為是 Web Component 的特殊實現</li><li>Virtual DOM，就一個字：“快”，同時支持服務端渲染</li><li>數據流，單向的數據綁定足夠應付大部分的業務場景，同時使得數據和事件的流動變得清晰</li></ol><h1 id=怎麼開始用上-react>怎麼開始用上 React</h1><p>這裡我們先不用 Webpack、gulp 這些這麼“高級”的工具，方便小白入門。
-我們直接引入對應的腳本更加方便，大概是這樣子的：</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-html data-lang=html><span style=display:flex><span><span style=color:#75715e>&lt;!DOCTYPE html&gt;</span>
-</span></span><span style=display:flex><span>&lt;<span style=color:#f92672>html</span> <span style=color:#a6e22e>lang</span><span style=color:#f92672>=</span><span style=color:#e6db74>&#34;en&#34;</span>&gt;
-</span></span><span style=display:flex><span>  &lt;<span style=color:#f92672>head</span>&gt;
-</span></span><span style=display:flex><span>    &lt;<span style=color:#f92672>meta</span> <span style=color:#a6e22e>charset</span><span style=color:#f92672>=</span><span style=color:#e6db74>&#34;UTF-8&#34;</span> /&gt;
-</span></span><span style=display:flex><span>    &lt;<span style=color:#f92672>title</span>&gt;React Sample 1&lt;/<span style=color:#f92672>title</span>&gt;
-</span></span><span style=display:flex><span>  &lt;/<span style=color:#f92672>head</span>&gt;
-</span></span><span style=display:flex><span>  &lt;<span style=color:#f92672>body</span>&gt;
-</span></span><span style=display:flex><span>    &lt;<span style=color:#f92672>div</span> <span style=color:#a6e22e>id</span><span style=color:#f92672>=</span><span style=color:#e6db74>&#34;container&#34;</span>&gt;&lt;/<span style=color:#f92672>div</span>&gt;
-</span></span><span style=display:flex><span>    &lt;<span style=color:#f92672>script</span> <span style=color:#a6e22e>src</span><span style=color:#f92672>=</span><span style=color:#e6db74>&#34;http://cdn.bootcss.com/babel-core/5.8.34/browser.js&#34;</span>&gt;&lt;/<span style=color:#f92672>script</span>&gt;
-</span></span><span style=display:flex><span>    &lt;<span style=color:#f92672>script</span> <span style=color:#a6e22e>src</span><span style=color:#f92672>=</span><span style=color:#e6db74>&#34;http://cdn.bootcss.com/react/0.14.7/react-with-addons.js&#34;</span>&gt;&lt;/<span style=color:#f92672>script</span>&gt;
-</span></span><span style=display:flex><span>    &lt;<span style=color:#f92672>script</span> <span style=color:#a6e22e>src</span><span style=color:#f92672>=</span><span style=color:#e6db74>&#34;http://cdn.bootcss.com/react/0.14.7/react-dom.js&#34;</span>&gt;&lt;/<span style=color:#f92672>script</span>&gt;
-</span></span><span style=display:flex><span>    &lt;<span style=color:#f92672>script</span> <span style=color:#a6e22e>type</span><span style=color:#f92672>=</span><span style=color:#e6db74>&#34;text/babel&#34;</span>&gt;
-</span></span><span style=display:flex><span>      <span style=color:#66d9ef>var</span> <span style=color:#a6e22e>mountNode</span> <span style=color:#f92672>=</span> document.<span style=color:#a6e22e>getElementById</span>(<span style=color:#e6db74>&#39;container&#39;</span>)
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span>      <span style=color:#66d9ef>var</span> <span style=color:#a6e22e>HelloMessage</span> <span style=color:#f92672>=</span> <span style=color:#a6e22e>React</span>.<span style=color:#a6e22e>createClass</span>({
-</span></span><span style=display:flex><span>        <span style=color:#a6e22e>render</span><span style=color:#f92672>:</span> <span style=color:#66d9ef>function</span>() {
-</span></span><span style=display:flex><span>          <span style=color:#66d9ef>return</span> <span style=color:#f92672>&lt;</span><span style=color:#a6e22e>div</span><span style=color:#f92672>&gt;</span><span style=color:#a6e22e>Hello</span> {<span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>props</span>.<span style=color:#a6e22e>name</span>}<span style=color:#f92672>&lt;</span><span style=color:#960050;background-color:#1e0010>/div&gt;</span>
-</span></span><span style=display:flex><span>        }
-</span></span><span style=display:flex><span>      })
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span>      <span style=color:#a6e22e>ReactDOM</span>.<span style=color:#a6e22e>render</span>(<span style=color:#f92672>&lt;</span><span style=color:#a6e22e>HelloMessage</span> <span style=color:#a6e22e>name</span><span style=color:#f92672>=</span><span style=color:#e6db74>&#34;SASUKE40&#34;</span> <span style=color:#f92672>/&gt;</span>, <span style=color:#a6e22e>mountNode</span>)
-</span></span><span style=display:flex><span>    &lt;/<span style=color:#f92672>script</span>&gt;
-</span></span><span style=display:flex><span>  &lt;/<span style=color:#f92672>body</span>&gt;
-</span></span><span style=display:flex><span>&lt;/<span style=color:#f92672>html</span>&gt;
-</span></span></code></pre></div><p>這是官網的第一個示例，當然官網略去了很多東西沒說。
+我們直接引入對應的腳本更加方便，大概是這樣子的：</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span><span class=lnt>16
+</span><span class=lnt>17
+</span><span class=lnt>18
+</span><span class=lnt>19
+</span><span class=lnt>20
+</span><span class=lnt>21
+</span><span class=lnt>22
+</span><span class=lnt>23
+</span><span class=lnt>24
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-html data-lang=html><span class=line><span class=cl><span class=cp>&lt;!DOCTYPE html&gt;</span>
+</span></span><span class=line><span class=cl><span class=p>&lt;</span><span class=nt>html</span> <span class=na>lang</span><span class=o>=</span><span class=s>&#34;en&#34;</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>  <span class=p>&lt;</span><span class=nt>head</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>    <span class=p>&lt;</span><span class=nt>meta</span> <span class=na>charset</span><span class=o>=</span><span class=s>&#34;UTF-8&#34;</span> <span class=p>/&gt;</span>
+</span></span><span class=line><span class=cl>    <span class=p>&lt;</span><span class=nt>title</span><span class=p>&gt;</span>React Sample 1<span class=p>&lt;/</span><span class=nt>title</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>  <span class=p>&lt;/</span><span class=nt>head</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>  <span class=p>&lt;</span><span class=nt>body</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>    <span class=p>&lt;</span><span class=nt>div</span> <span class=na>id</span><span class=o>=</span><span class=s>&#34;container&#34;</span><span class=p>&gt;&lt;/</span><span class=nt>div</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>    <span class=p>&lt;</span><span class=nt>script</span> <span class=na>src</span><span class=o>=</span><span class=s>&#34;http://cdn.bootcss.com/babel-core/5.8.34/browser.js&#34;</span><span class=p>&gt;&lt;/</span><span class=nt>script</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>    <span class=p>&lt;</span><span class=nt>script</span> <span class=na>src</span><span class=o>=</span><span class=s>&#34;http://cdn.bootcss.com/react/0.14.7/react-with-addons.js&#34;</span><span class=p>&gt;&lt;/</span><span class=nt>script</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>    <span class=p>&lt;</span><span class=nt>script</span> <span class=na>src</span><span class=o>=</span><span class=s>&#34;http://cdn.bootcss.com/react/0.14.7/react-dom.js&#34;</span><span class=p>&gt;&lt;/</span><span class=nt>script</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>    <span class=p>&lt;</span><span class=nt>script</span> <span class=na>type</span><span class=o>=</span><span class=s>&#34;text/babel&#34;</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>      <span class=kd>var</span> <span class=nx>mountNode</span> <span class=o>=</span> <span class=nb>document</span><span class=p>.</span><span class=nx>getElementById</span><span class=p>(</span><span class=s1>&#39;container&#39;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>      <span class=kd>var</span> <span class=nx>HelloMessage</span> <span class=o>=</span> <span class=nx>React</span><span class=p>.</span><span class=nx>createClass</span><span class=p>({</span>
+</span></span><span class=line><span class=cl>        <span class=nx>render</span><span class=o>:</span> <span class=kd>function</span><span class=p>()</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>          <span class=k>return</span> <span class=o>&lt;</span><span class=nx>div</span><span class=o>&gt;</span><span class=nx>Hello</span> <span class=p>{</span><span class=k>this</span><span class=p>.</span><span class=nx>props</span><span class=p>.</span><span class=nx>name</span><span class=p>}</span><span class=o>&lt;</span><span class=err>/div&gt;</span>
+</span></span><span class=line><span class=cl>        <span class=p>}</span>
+</span></span><span class=line><span class=cl>      <span class=p>})</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>      <span class=nx>ReactDOM</span><span class=p>.</span><span class=nx>render</span><span class=p>(</span><span class=o>&lt;</span><span class=nx>HelloMessage</span> <span class=nx>name</span><span class=o>=</span><span class=s2>&#34;SASUKE40&#34;</span> <span class=o>/&gt;</span><span class=p>,</span> <span class=nx>mountNode</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>    <span class=p>&lt;/</span><span class=nt>script</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>  <span class=p>&lt;/</span><span class=nt>body</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl><span class=p>&lt;/</span><span class=nt>html</span><span class=p>&gt;</span>
+</span></span></code></pre></td></tr></table></div></div><p>這是官網的第一個示例，當然官網略去了很多東西沒說。
 先說一下上面代碼我加了的東西：</p><ol><li><code>browser.js</code> 是 <code>babel</code> 的瀏覽器版本，<code>babel</code> 是一個很酷的東西，自己 Google 下就知道有多酷。提示一下，千萬別急著用 babel6，你會用哭的~</li><li><code>react</code> 就不必多說了，我們的主角</li><li><code>react-dom</code> 是最近從 <code>react</code> 拆出來的，以前是包在 <code>react</code> 中的</li></ol><p>細心的朋友可能看到 <code>type="text/babel"</code> 這個奇怪的類型屬性，其實它是為了讓 <code>babel</code> 能去轉換 <code>jsx</code> 成瀏覽器讀得懂兼容較好的 <code>JavaScript</code></p><h1 id=示例初步講解>示例初步講解</h1><p>為什麼說初步呢？因為深挖底層具體的動作，可能很多人都會暈，所以只講表層我們看的到的東西。</p><p>第一個官方示例主要分成兩個步驟：</p><ol><li>創建 React 類，使用 <code>React.createClass</code> 創建，傳入一個 object，
-這個 object 有個成員屬性 render 返回 <code>jsx</code></li><li>用 ReactDOM 如渲染並掛載到某個具體的 DOM 節點上</li></ol><blockquote><p>額外的 Tip：在這裡的 <code>&lt;div>Hello {this.props.name}&lt;/div></code> 這一部分並不是 HTML，而是貨真價實的 JavaScript，並且創建出來對象是 React 實例，並不是 HTML 的 DOM 節點。</p></blockquote><h1 id=使用-react-在這個示例的好處>使用 React 在這個示例的好處</h1><p>可以自定義標籤屬性，在渲染的時候可以插入到內容中</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-html data-lang=html><span style=display:flex><span><span style=color:#75715e>&lt;!DOCTYPE html&gt;</span>
-</span></span><span style=display:flex><span>&lt;<span style=color:#f92672>html</span> <span style=color:#a6e22e>lang</span><span style=color:#f92672>=</span><span style=color:#e6db74>&#34;en&#34;</span>&gt;
-</span></span><span style=display:flex><span>  &lt;<span style=color:#f92672>head</span>&gt;
-</span></span><span style=display:flex><span>    &lt;<span style=color:#f92672>meta</span> <span style=color:#a6e22e>charset</span><span style=color:#f92672>=</span><span style=color:#e6db74>&#34;UTF-8&#34;</span> /&gt;
-</span></span><span style=display:flex><span>    &lt;<span style=color:#f92672>title</span>&gt;React Sample 2&lt;/<span style=color:#f92672>title</span>&gt;
-</span></span><span style=display:flex><span>  &lt;/<span style=color:#f92672>head</span>&gt;
-</span></span><span style=display:flex><span>  &lt;<span style=color:#f92672>body</span>&gt;
-</span></span><span style=display:flex><span>    &lt;<span style=color:#f92672>div</span> <span style=color:#a6e22e>id</span><span style=color:#f92672>=</span><span style=color:#e6db74>&#34;container&#34;</span>&gt;&lt;/<span style=color:#f92672>div</span>&gt;
-</span></span><span style=display:flex><span>    &lt;<span style=color:#f92672>script</span> <span style=color:#a6e22e>src</span><span style=color:#f92672>=</span><span style=color:#e6db74>&#34;http://cdn.bootcss.com/babel-core/5.8.34/browser.js&#34;</span>&gt;&lt;/<span style=color:#f92672>script</span>&gt;
-</span></span><span style=display:flex><span>    &lt;<span style=color:#f92672>script</span> <span style=color:#a6e22e>src</span><span style=color:#f92672>=</span><span style=color:#e6db74>&#34;http://cdn.bootcss.com/react/0.14.7/react-with-addons.js&#34;</span>&gt;&lt;/<span style=color:#f92672>script</span>&gt;
-</span></span><span style=display:flex><span>    &lt;<span style=color:#f92672>script</span> <span style=color:#a6e22e>src</span><span style=color:#f92672>=</span><span style=color:#e6db74>&#34;http://cdn.bootcss.com/react/0.14.7/react-dom.js&#34;</span>&gt;&lt;/<span style=color:#f92672>script</span>&gt;
-</span></span><span style=display:flex><span>    &lt;<span style=color:#f92672>script</span> <span style=color:#a6e22e>type</span><span style=color:#f92672>=</span><span style=color:#e6db74>&#34;text/babel&#34;</span>&gt;
-</span></span><span style=display:flex><span>      <span style=color:#66d9ef>var</span> <span style=color:#a6e22e>mountNode</span> <span style=color:#f92672>=</span> document.<span style=color:#a6e22e>getElementById</span>(<span style=color:#e6db74>&#39;container&#39;</span>)
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span>      <span style=color:#66d9ef>var</span> <span style=color:#a6e22e>Timer</span> <span style=color:#f92672>=</span> <span style=color:#a6e22e>React</span>.<span style=color:#a6e22e>createClass</span>({
-</span></span><span style=display:flex><span>        <span style=color:#a6e22e>getInitialState</span><span style=color:#f92672>:</span> <span style=color:#66d9ef>function</span>() {
-</span></span><span style=display:flex><span>          <span style=color:#66d9ef>return</span> { <span style=color:#a6e22e>secondsElapsed</span><span style=color:#f92672>:</span> <span style=color:#ae81ff>0</span> }
-</span></span><span style=display:flex><span>        },
-</span></span><span style=display:flex><span>        <span style=color:#a6e22e>tick</span><span style=color:#f92672>:</span> <span style=color:#66d9ef>function</span>() {
-</span></span><span style=display:flex><span>          <span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>setState</span>({ <span style=color:#a6e22e>secondsElapsed</span><span style=color:#f92672>:</span> <span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>state</span>.<span style=color:#a6e22e>secondsElapsed</span> <span style=color:#f92672>+</span> <span style=color:#ae81ff>1</span> })
-</span></span><span style=display:flex><span>        },
-</span></span><span style=display:flex><span>        <span style=color:#a6e22e>componentDidMount</span><span style=color:#f92672>:</span> <span style=color:#66d9ef>function</span>() {
-</span></span><span style=display:flex><span>          <span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>interval</span> <span style=color:#f92672>=</span> <span style=color:#a6e22e>setInterval</span>(<span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>tick</span>, <span style=color:#ae81ff>1000</span>)
-</span></span><span style=display:flex><span>        },
-</span></span><span style=display:flex><span>        <span style=color:#a6e22e>componentWillUnmount</span><span style=color:#f92672>:</span> <span style=color:#66d9ef>function</span>() {
-</span></span><span style=display:flex><span>          <span style=color:#a6e22e>clearInterval</span>(<span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>interval</span>)
-</span></span><span style=display:flex><span>        },
-</span></span><span style=display:flex><span>        <span style=color:#a6e22e>render</span><span style=color:#f92672>:</span> <span style=color:#66d9ef>function</span>() {
-</span></span><span style=display:flex><span>          <span style=color:#66d9ef>return</span> <span style=color:#f92672>&lt;</span><span style=color:#a6e22e>div</span><span style=color:#f92672>&gt;</span><span style=color:#a6e22e>過去了</span><span style=color:#960050;background-color:#1e0010>：</span>{<span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>state</span>.<span style=color:#a6e22e>secondsElapsed</span>}<span style=color:#a6e22e>秒</span><span style=color:#f92672>&lt;</span><span style=color:#960050;background-color:#1e0010>/div&gt;</span>
-</span></span><span style=display:flex><span>        }
-</span></span><span style=display:flex><span>      })
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span>      <span style=color:#a6e22e>ReactDOM</span>.<span style=color:#a6e22e>render</span>(<span style=color:#f92672>&lt;</span><span style=color:#a6e22e>Timer</span> <span style=color:#f92672>/&gt;</span>, <span style=color:#a6e22e>mountNode</span>)
-</span></span><span style=display:flex><span>    &lt;/<span style=color:#f92672>script</span>&gt;
-</span></span><span style=display:flex><span>  &lt;/<span style=color:#f92672>body</span>&gt;
-</span></span><span style=display:flex><span>&lt;/<span style=color:#f92672>html</span>&gt;
-</span></span></code></pre></div><p>這個示例多了好多：</p><ol><li><code>getInitialState</code> 是一個關鍵的成員屬性，它可以初始化 state，在 render 中可以調用 <code>this.state.xxx</code> 就能拿到</li><li><code>tick</code> 是一個自定義的成員屬性，其中 <code>this.setState</code> 是 React 類的關鍵方法，可以修改 state 的值</li><li><code>componentDidMount</code> 顧名思義，在掛載後執行一些東西，這裡是弄了個定時器</li><li><code>componentWillUnmount</code> 也顧名思義，將要卸載的時候做點事情，良好的編碼習慣，這裡清除定時</li></ol><h1 id=示例-3>示例 3</h1><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-html data-lang=html><span style=display:flex><span><span style=color:#75715e>&lt;!DOCTYPE html&gt;</span>
-</span></span><span style=display:flex><span>&lt;<span style=color:#f92672>html</span> <span style=color:#a6e22e>lang</span><span style=color:#f92672>=</span><span style=color:#e6db74>&#34;en&#34;</span>&gt;
-</span></span><span style=display:flex><span>  &lt;<span style=color:#f92672>head</span>&gt;
-</span></span><span style=display:flex><span>    &lt;<span style=color:#f92672>meta</span> <span style=color:#a6e22e>charset</span><span style=color:#f92672>=</span><span style=color:#e6db74>&#34;UTF-8&#34;</span> /&gt;
-</span></span><span style=display:flex><span>    &lt;<span style=color:#f92672>title</span>&gt;React Sample 3&lt;/<span style=color:#f92672>title</span>&gt;
-</span></span><span style=display:flex><span>  &lt;/<span style=color:#f92672>head</span>&gt;
-</span></span><span style=display:flex><span>  &lt;<span style=color:#f92672>body</span>&gt;
-</span></span><span style=display:flex><span>    &lt;<span style=color:#f92672>div</span> <span style=color:#a6e22e>id</span><span style=color:#f92672>=</span><span style=color:#e6db74>&#34;container&#34;</span>&gt;&lt;/<span style=color:#f92672>div</span>&gt;
-</span></span><span style=display:flex><span>    &lt;<span style=color:#f92672>script</span> <span style=color:#a6e22e>src</span><span style=color:#f92672>=</span><span style=color:#e6db74>&#34;http://cdn.bootcss.com/babel-core/5.8.34/browser.js&#34;</span>&gt;&lt;/<span style=color:#f92672>script</span>&gt;
-</span></span><span style=display:flex><span>    &lt;<span style=color:#f92672>script</span> <span style=color:#a6e22e>src</span><span style=color:#f92672>=</span><span style=color:#e6db74>&#34;http://cdn.bootcss.com/react/0.14.7/react-with-addons.js&#34;</span>&gt;&lt;/<span style=color:#f92672>script</span>&gt;
-</span></span><span style=display:flex><span>    &lt;<span style=color:#f92672>script</span> <span style=color:#a6e22e>src</span><span style=color:#f92672>=</span><span style=color:#e6db74>&#34;http://cdn.bootcss.com/react/0.14.7/react-dom.js&#34;</span>&gt;&lt;/<span style=color:#f92672>script</span>&gt;
-</span></span><span style=display:flex><span>    &lt;<span style=color:#f92672>script</span> <span style=color:#a6e22e>type</span><span style=color:#f92672>=</span><span style=color:#e6db74>&#34;text/babel&#34;</span>&gt;
-</span></span><span style=display:flex><span>      <span style=color:#66d9ef>var</span> <span style=color:#a6e22e>mountNode</span> <span style=color:#f92672>=</span> document.<span style=color:#a6e22e>getElementById</span>(<span style=color:#e6db74>&#39;container&#39;</span>)
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span>      <span style=color:#66d9ef>var</span> <span style=color:#a6e22e>TodoList</span> <span style=color:#f92672>=</span> <span style=color:#a6e22e>React</span>.<span style=color:#a6e22e>createClass</span>({
-</span></span><span style=display:flex><span>        <span style=color:#a6e22e>render</span><span style=color:#f92672>:</span> <span style=color:#66d9ef>function</span>() {
-</span></span><span style=display:flex><span>          <span style=color:#66d9ef>var</span> <span style=color:#a6e22e>createItem</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>function</span>(<span style=color:#a6e22e>item</span>) {
-</span></span><span style=display:flex><span>            <span style=color:#66d9ef>return</span> <span style=color:#f92672>&lt;</span><span style=color:#a6e22e>li</span> <span style=color:#a6e22e>key</span><span style=color:#f92672>=</span>{<span style=color:#a6e22e>item</span>.<span style=color:#a6e22e>id</span>}<span style=color:#f92672>&gt;</span>{<span style=color:#a6e22e>item</span>.<span style=color:#a6e22e>text</span>}<span style=color:#f92672>&lt;</span><span style=color:#960050;background-color:#1e0010>/li&gt;</span>
-</span></span><span style=display:flex><span>          }
-</span></span><span style=display:flex><span>          <span style=color:#66d9ef>return</span> <span style=color:#f92672>&lt;</span><span style=color:#a6e22e>ul</span><span style=color:#f92672>&gt;</span>{<span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>props</span>.<span style=color:#a6e22e>items</span>.<span style=color:#a6e22e>map</span>(<span style=color:#a6e22e>createItem</span>)}<span style=color:#f92672>&lt;</span><span style=color:#960050;background-color:#1e0010>/ul&gt;</span>
-</span></span><span style=display:flex><span>        }
-</span></span><span style=display:flex><span>      })
-</span></span><span style=display:flex><span>      <span style=color:#66d9ef>var</span> <span style=color:#a6e22e>TodoApp</span> <span style=color:#f92672>=</span> <span style=color:#a6e22e>React</span>.<span style=color:#a6e22e>createClass</span>({
-</span></span><span style=display:flex><span>        <span style=color:#a6e22e>getInitialState</span><span style=color:#f92672>:</span> <span style=color:#66d9ef>function</span>() {
-</span></span><span style=display:flex><span>          <span style=color:#66d9ef>return</span> { <span style=color:#a6e22e>items</span><span style=color:#f92672>:</span> [], <span style=color:#a6e22e>text</span><span style=color:#f92672>:</span> <span style=color:#e6db74>&#39;&#39;</span> }
-</span></span><span style=display:flex><span>        },
-</span></span><span style=display:flex><span>        <span style=color:#a6e22e>onChange</span><span style=color:#f92672>:</span> <span style=color:#66d9ef>function</span>(<span style=color:#a6e22e>e</span>) {
-</span></span><span style=display:flex><span>          <span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>setState</span>({ <span style=color:#a6e22e>text</span><span style=color:#f92672>:</span> <span style=color:#a6e22e>e</span>.<span style=color:#a6e22e>target</span>.<span style=color:#a6e22e>value</span> })
-</span></span><span style=display:flex><span>        },
-</span></span><span style=display:flex><span>        <span style=color:#a6e22e>handleSubmit</span><span style=color:#f92672>:</span> <span style=color:#66d9ef>function</span>(<span style=color:#a6e22e>e</span>) {
-</span></span><span style=display:flex><span>          <span style=color:#a6e22e>e</span>.<span style=color:#a6e22e>preventDefault</span>()
-</span></span><span style=display:flex><span>          <span style=color:#66d9ef>var</span> <span style=color:#a6e22e>nextItems</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>state</span>.<span style=color:#a6e22e>items</span>.<span style=color:#a6e22e>concat</span>([
-</span></span><span style=display:flex><span>            { <span style=color:#a6e22e>text</span><span style=color:#f92672>:</span> <span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>state</span>.<span style=color:#a6e22e>text</span>, <span style=color:#a6e22e>id</span><span style=color:#f92672>:</span> Date.<span style=color:#a6e22e>now</span>() }
-</span></span><span style=display:flex><span>          ])
-</span></span><span style=display:flex><span>          <span style=color:#66d9ef>var</span> <span style=color:#a6e22e>nextText</span> <span style=color:#f92672>=</span> <span style=color:#e6db74>&#39;&#39;</span>
-</span></span><span style=display:flex><span>          <span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>setState</span>({ <span style=color:#a6e22e>items</span><span style=color:#f92672>:</span> <span style=color:#a6e22e>nextItems</span>, <span style=color:#a6e22e>text</span><span style=color:#f92672>:</span> <span style=color:#a6e22e>nextText</span> })
-</span></span><span style=display:flex><span>        },
-</span></span><span style=display:flex><span>        <span style=color:#a6e22e>render</span><span style=color:#f92672>:</span> <span style=color:#66d9ef>function</span>() {
-</span></span><span style=display:flex><span>          <span style=color:#66d9ef>return</span> (
-</span></span><span style=display:flex><span>            <span style=color:#f92672>&lt;</span><span style=color:#a6e22e>div</span><span style=color:#f92672>&gt;</span>
-</span></span><span style=display:flex><span>              <span style=color:#f92672>&lt;</span><span style=color:#a6e22e>h3</span><span style=color:#f92672>&gt;</span><span style=color:#a6e22e>TODO</span><span style=color:#f92672>&lt;</span><span style=color:#960050;background-color:#1e0010>/h3&gt;</span>
-</span></span><span style=display:flex><span>              <span style=color:#f92672>&lt;</span><span style=color:#a6e22e>TodoList</span> <span style=color:#a6e22e>items</span><span style=color:#f92672>=</span>{<span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>state</span>.<span style=color:#a6e22e>items</span>} <span style=color:#f92672>/&gt;</span>
-</span></span><span style=display:flex><span>              <span style=color:#f92672>&lt;</span><span style=color:#a6e22e>form</span> <span style=color:#a6e22e>onSubmit</span><span style=color:#f92672>=</span>{<span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>handleSubmit</span>}<span style=color:#f92672>&gt;</span>
-</span></span><span style=display:flex><span>                <span style=color:#f92672>&lt;</span><span style=color:#a6e22e>input</span> <span style=color:#a6e22e>onChange</span><span style=color:#f92672>=</span>{<span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>onChange</span>} <span style=color:#a6e22e>value</span><span style=color:#f92672>=</span>{<span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>state</span>.<span style=color:#a6e22e>text</span>} <span style=color:#f92672>/&gt;</span>
-</span></span><span style=display:flex><span>                <span style=color:#f92672>&lt;</span><span style=color:#a6e22e>button</span><span style=color:#f92672>&gt;</span>{<span style=color:#e6db74>&#39;Add #&#39;</span> <span style=color:#f92672>+</span> (<span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>state</span>.<span style=color:#a6e22e>items</span>.<span style=color:#a6e22e>length</span> <span style=color:#f92672>+</span> <span style=color:#ae81ff>1</span>)}<span style=color:#f92672>&lt;</span><span style=color:#960050;background-color:#1e0010>/button&gt;</span>
-</span></span><span style=display:flex><span>              <span style=color:#f92672>&lt;</span><span style=color:#960050;background-color:#1e0010>/form&gt;</span>
-</span></span><span style=display:flex><span>            <span style=color:#f92672>&lt;</span><span style=color:#960050;background-color:#1e0010>/div&gt;</span>
-</span></span><span style=display:flex><span>          )
-</span></span><span style=display:flex><span>        }
-</span></span><span style=display:flex><span>      })
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span>      <span style=color:#a6e22e>ReactDOM</span>.<span style=color:#a6e22e>render</span>(<span style=color:#f92672>&lt;</span><span style=color:#a6e22e>TodoApp</span> <span style=color:#f92672>/&gt;</span>, <span style=color:#a6e22e>mountNode</span>)
-</span></span><span style=display:flex><span>    &lt;/<span style=color:#f92672>script</span>&gt;
-</span></span><span style=display:flex><span>  &lt;/<span style=color:#f92672>body</span>&gt;
-</span></span><span style=display:flex><span>&lt;/<span style=color:#f92672>html</span>&gt;
-</span></span></code></pre></div><p>關鍵點：</p><ol><li>標籤可以嵌套</li><li>可以些一些事件，以自定義事件函數體現，不管這裡的是 JavaScript 的事件，並不是 DOM 節點上定義的</li><li>列表組件定義的一種推薦寫法：<code>this.props.items.map</code> 傳入單個組件</li></ol><h1 id=示例-4>示例 4</h1><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-html data-lang=html><span style=display:flex><span><span style=color:#75715e>&lt;!DOCTYPE html&gt;</span>
-</span></span><span style=display:flex><span>&lt;<span style=color:#f92672>html</span> <span style=color:#a6e22e>lang</span><span style=color:#f92672>=</span><span style=color:#e6db74>&#34;en&#34;</span>&gt;
-</span></span><span style=display:flex><span>  &lt;<span style=color:#f92672>head</span>&gt;
-</span></span><span style=display:flex><span>    &lt;<span style=color:#f92672>meta</span> <span style=color:#a6e22e>charset</span><span style=color:#f92672>=</span><span style=color:#e6db74>&#34;UTF-8&#34;</span> /&gt;
-</span></span><span style=display:flex><span>    &lt;<span style=color:#f92672>title</span>&gt;React Sample 4&lt;/<span style=color:#f92672>title</span>&gt;
-</span></span><span style=display:flex><span>  &lt;/<span style=color:#f92672>head</span>&gt;
-</span></span><span style=display:flex><span>  &lt;<span style=color:#f92672>body</span>&gt;
-</span></span><span style=display:flex><span>    &lt;<span style=color:#f92672>div</span> <span style=color:#a6e22e>id</span><span style=color:#f92672>=</span><span style=color:#e6db74>&#34;container&#34;</span>&gt;&lt;/<span style=color:#f92672>div</span>&gt;
-</span></span><span style=display:flex><span>    &lt;<span style=color:#f92672>script</span> <span style=color:#a6e22e>src</span><span style=color:#f92672>=</span><span style=color:#e6db74>&#34;http://cdn.bootcss.com/babel-core/5.8.34/browser.js&#34;</span>&gt;&lt;/<span style=color:#f92672>script</span>&gt;
-</span></span><span style=display:flex><span>    &lt;<span style=color:#f92672>script</span> <span style=color:#a6e22e>src</span><span style=color:#f92672>=</span><span style=color:#e6db74>&#34;http://cdn.bootcss.com/react/0.14.7/react-with-addons.js&#34;</span>&gt;&lt;/<span style=color:#f92672>script</span>&gt;
-</span></span><span style=display:flex><span>    &lt;<span style=color:#f92672>script</span> <span style=color:#a6e22e>src</span><span style=color:#f92672>=</span><span style=color:#e6db74>&#34;http://cdn.bootcss.com/react/0.14.7/react-dom.js&#34;</span>&gt;&lt;/<span style=color:#f92672>script</span>&gt;
-</span></span><span style=display:flex><span>    &lt;<span style=color:#f92672>script</span> <span style=color:#a6e22e>src</span><span style=color:#f92672>=</span><span style=color:#e6db74>&#34;http://cdn.bootcss.com/marked/0.3.5/marked.js&#34;</span>&gt;&lt;/<span style=color:#f92672>script</span>&gt;
-</span></span><span style=display:flex><span>    &lt;<span style=color:#f92672>script</span> <span style=color:#a6e22e>type</span><span style=color:#f92672>=</span><span style=color:#e6db74>&#34;text/babel&#34;</span>&gt;
-</span></span><span style=display:flex><span>      <span style=color:#66d9ef>var</span> <span style=color:#a6e22e>mountNode</span> <span style=color:#f92672>=</span> document.<span style=color:#a6e22e>getElementById</span>(<span style=color:#e6db74>&#39;container&#39;</span>)
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span>      <span style=color:#66d9ef>var</span> <span style=color:#a6e22e>MarkdownEditor</span> <span style=color:#f92672>=</span> <span style=color:#a6e22e>React</span>.<span style=color:#a6e22e>createClass</span>({
-</span></span><span style=display:flex><span>        <span style=color:#a6e22e>getInitialState</span><span style=color:#f92672>:</span> <span style=color:#66d9ef>function</span>() {
-</span></span><span style=display:flex><span>          <span style=color:#66d9ef>return</span> { <span style=color:#a6e22e>value</span><span style=color:#f92672>:</span> <span style=color:#e6db74>&#39;Type some *markdown* here!&#39;</span> }
-</span></span><span style=display:flex><span>        },
-</span></span><span style=display:flex><span>        <span style=color:#a6e22e>handleChange</span><span style=color:#f92672>:</span> <span style=color:#66d9ef>function</span>() {
-</span></span><span style=display:flex><span>          <span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>setState</span>({ <span style=color:#a6e22e>value</span><span style=color:#f92672>:</span> <span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>refs</span>.<span style=color:#a6e22e>textarea</span>.<span style=color:#a6e22e>value</span> })
-</span></span><span style=display:flex><span>        },
-</span></span><span style=display:flex><span>        <span style=color:#a6e22e>rawMarkup</span><span style=color:#f92672>:</span> <span style=color:#66d9ef>function</span>() {
-</span></span><span style=display:flex><span>          <span style=color:#66d9ef>return</span> { <span style=color:#a6e22e>__html</span><span style=color:#f92672>:</span> <span style=color:#a6e22e>marked</span>(<span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>state</span>.<span style=color:#a6e22e>value</span>, { <span style=color:#a6e22e>sanitize</span><span style=color:#f92672>:</span> <span style=color:#66d9ef>true</span> }) }
-</span></span><span style=display:flex><span>        },
-</span></span><span style=display:flex><span>        <span style=color:#a6e22e>render</span><span style=color:#f92672>:</span> <span style=color:#66d9ef>function</span>() {
-</span></span><span style=display:flex><span>          <span style=color:#66d9ef>return</span> (
-</span></span><span style=display:flex><span>            <span style=color:#f92672>&lt;</span><span style=color:#a6e22e>div</span> <span style=color:#a6e22e>className</span><span style=color:#f92672>=</span><span style=color:#e6db74>&#34;MarkdownEditor&#34;</span><span style=color:#f92672>&gt;</span>
-</span></span><span style=display:flex><span>              <span style=color:#f92672>&lt;</span><span style=color:#a6e22e>h3</span><span style=color:#f92672>&gt;</span><span style=color:#a6e22e>Input</span><span style=color:#f92672>&lt;</span><span style=color:#960050;background-color:#1e0010>/h3&gt;</span>
-</span></span><span style=display:flex><span>              <span style=color:#f92672>&lt;</span><span style=color:#a6e22e>textarea</span>
-</span></span><span style=display:flex><span>                <span style=color:#a6e22e>onChange</span><span style=color:#f92672>=</span>{<span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>handleChange</span>}
-</span></span><span style=display:flex><span>                <span style=color:#a6e22e>ref</span><span style=color:#f92672>=</span><span style=color:#e6db74>&#34;textarea&#34;</span>
-</span></span><span style=display:flex><span>                <span style=color:#a6e22e>defaultValue</span><span style=color:#f92672>=</span>{<span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>state</span>.<span style=color:#a6e22e>value</span>}
-</span></span><span style=display:flex><span>              <span style=color:#f92672>/&gt;</span>
-</span></span><span style=display:flex><span>              <span style=color:#f92672>&lt;</span><span style=color:#a6e22e>h3</span><span style=color:#f92672>&gt;</span><span style=color:#a6e22e>Output</span><span style=color:#f92672>&lt;</span><span style=color:#960050;background-color:#1e0010>/h3&gt;</span>
-</span></span><span style=display:flex><span>              <span style=color:#f92672>&lt;</span><span style=color:#a6e22e>div</span>
-</span></span><span style=display:flex><span>                <span style=color:#a6e22e>className</span><span style=color:#f92672>=</span><span style=color:#e6db74>&#34;content&#34;</span>
-</span></span><span style=display:flex><span>                <span style=color:#a6e22e>dangerouslySetInnerHTML</span><span style=color:#f92672>=</span>{<span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>rawMarkup</span>()}
-</span></span><span style=display:flex><span>              <span style=color:#f92672>/&gt;</span>
-</span></span><span style=display:flex><span>            <span style=color:#f92672>&lt;</span><span style=color:#960050;background-color:#1e0010>/div&gt;</span>
-</span></span><span style=display:flex><span>          )
-</span></span><span style=display:flex><span>        }
-</span></span><span style=display:flex><span>      })
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span>      <span style=color:#a6e22e>ReactDOM</span>.<span style=color:#a6e22e>render</span>(<span style=color:#f92672>&lt;</span><span style=color:#a6e22e>MarkdownEditor</span> <span style=color:#f92672>/&gt;</span>, <span style=color:#a6e22e>mountNode</span>)
-</span></span><span style=display:flex><span>    &lt;/<span style=color:#f92672>script</span>&gt;
-</span></span><span style=display:flex><span>  &lt;/<span style=color:#f92672>body</span>&gt;
-</span></span><span style=display:flex><span>&lt;/<span style=color:#f92672>html</span>&gt;
-</span></span></code></pre></div><p>關鍵點：</p><ol><li>可以使用自定義函數用作過濾器，如這裡引入的 <code>marked.js</code> 裏的 <code>marked()</code></li><li>React 中的設置 HTML 的 <code>APIdangerouslySetInnerHTML，返回含有</code> <code>__html</code> 屬性的 object 即可</li><li>使用 <code>refs</code> 拿到 DOM？思考一下是不是吧~</li></ol><blockquote><p>額外的 Tip：React 還沒有 1.0.0，很多都經常變化，<code>refs</code> 在以前不是這麼拿到，哭死我們這些前端小白了~</p></blockquote><h1 id=結語>結語</h1><p>前端之路還很長，React 大法好啊~</p></section><footer class=article-footer><section class=article-share><a href="https://x.com/intent/tweet?text=React+%E5%AE%98%E7%B6%B2%E7%A4%BA%E4%BE%8B%E8%AC%9B%E8%A7%A3&amp;url=https%3A%2F%2Fedward40.com%2Fzh-cn%2Fp%2Freact-official-sample-explanation%2F" target=_blank rel="noopener noreferrer" aria-label="分享到 X"><span class=article-share-icon aria-hidden=true><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231zm-1.161 17.77h1.833L7.084 3.905H5.117L17.083 20.02z"/></svg>
+這個 object 有個成員屬性 render 返回 <code>jsx</code></li><li>用 ReactDOM 如渲染並掛載到某個具體的 DOM 節點上</li></ol><blockquote><p>額外的 Tip：在這裡的 <code>&lt;div>Hello {this.props.name}&lt;/div></code> 這一部分並不是 HTML，而是貨真價實的 JavaScript，並且創建出來對象是 React 實例，並不是 HTML 的 DOM 節點。</p></blockquote><h1 id=使用-react-在這個示例的好處>使用 React 在這個示例的好處</h1><p>可以自定義標籤屬性，在渲染的時候可以插入到內容中</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span><span class=lnt>16
+</span><span class=lnt>17
+</span><span class=lnt>18
+</span><span class=lnt>19
+</span><span class=lnt>20
+</span><span class=lnt>21
+</span><span class=lnt>22
+</span><span class=lnt>23
+</span><span class=lnt>24
+</span><span class=lnt>25
+</span><span class=lnt>26
+</span><span class=lnt>27
+</span><span class=lnt>28
+</span><span class=lnt>29
+</span><span class=lnt>30
+</span><span class=lnt>31
+</span><span class=lnt>32
+</span><span class=lnt>33
+</span><span class=lnt>34
+</span><span class=lnt>35
+</span><span class=lnt>36
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-html data-lang=html><span class=line><span class=cl><span class=cp>&lt;!DOCTYPE html&gt;</span>
+</span></span><span class=line><span class=cl><span class=p>&lt;</span><span class=nt>html</span> <span class=na>lang</span><span class=o>=</span><span class=s>&#34;en&#34;</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>  <span class=p>&lt;</span><span class=nt>head</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>    <span class=p>&lt;</span><span class=nt>meta</span> <span class=na>charset</span><span class=o>=</span><span class=s>&#34;UTF-8&#34;</span> <span class=p>/&gt;</span>
+</span></span><span class=line><span class=cl>    <span class=p>&lt;</span><span class=nt>title</span><span class=p>&gt;</span>React Sample 2<span class=p>&lt;/</span><span class=nt>title</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>  <span class=p>&lt;/</span><span class=nt>head</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>  <span class=p>&lt;</span><span class=nt>body</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>    <span class=p>&lt;</span><span class=nt>div</span> <span class=na>id</span><span class=o>=</span><span class=s>&#34;container&#34;</span><span class=p>&gt;&lt;/</span><span class=nt>div</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>    <span class=p>&lt;</span><span class=nt>script</span> <span class=na>src</span><span class=o>=</span><span class=s>&#34;http://cdn.bootcss.com/babel-core/5.8.34/browser.js&#34;</span><span class=p>&gt;&lt;/</span><span class=nt>script</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>    <span class=p>&lt;</span><span class=nt>script</span> <span class=na>src</span><span class=o>=</span><span class=s>&#34;http://cdn.bootcss.com/react/0.14.7/react-with-addons.js&#34;</span><span class=p>&gt;&lt;/</span><span class=nt>script</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>    <span class=p>&lt;</span><span class=nt>script</span> <span class=na>src</span><span class=o>=</span><span class=s>&#34;http://cdn.bootcss.com/react/0.14.7/react-dom.js&#34;</span><span class=p>&gt;&lt;/</span><span class=nt>script</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>    <span class=p>&lt;</span><span class=nt>script</span> <span class=na>type</span><span class=o>=</span><span class=s>&#34;text/babel&#34;</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>      <span class=kd>var</span> <span class=nx>mountNode</span> <span class=o>=</span> <span class=nb>document</span><span class=p>.</span><span class=nx>getElementById</span><span class=p>(</span><span class=s1>&#39;container&#39;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>      <span class=kd>var</span> <span class=nx>Timer</span> <span class=o>=</span> <span class=nx>React</span><span class=p>.</span><span class=nx>createClass</span><span class=p>({</span>
+</span></span><span class=line><span class=cl>        <span class=nx>getInitialState</span><span class=o>:</span> <span class=kd>function</span><span class=p>()</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>          <span class=k>return</span> <span class=p>{</span> <span class=nx>secondsElapsed</span><span class=o>:</span> <span class=mi>0</span> <span class=p>}</span>
+</span></span><span class=line><span class=cl>        <span class=p>},</span>
+</span></span><span class=line><span class=cl>        <span class=nx>tick</span><span class=o>:</span> <span class=kd>function</span><span class=p>()</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>          <span class=k>this</span><span class=p>.</span><span class=nx>setState</span><span class=p>({</span> <span class=nx>secondsElapsed</span><span class=o>:</span> <span class=k>this</span><span class=p>.</span><span class=nx>state</span><span class=p>.</span><span class=nx>secondsElapsed</span> <span class=o>+</span> <span class=mi>1</span> <span class=p>})</span>
+</span></span><span class=line><span class=cl>        <span class=p>},</span>
+</span></span><span class=line><span class=cl>        <span class=nx>componentDidMount</span><span class=o>:</span> <span class=kd>function</span><span class=p>()</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>          <span class=k>this</span><span class=p>.</span><span class=nx>interval</span> <span class=o>=</span> <span class=nx>setInterval</span><span class=p>(</span><span class=k>this</span><span class=p>.</span><span class=nx>tick</span><span class=p>,</span> <span class=mi>1000</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>        <span class=p>},</span>
+</span></span><span class=line><span class=cl>        <span class=nx>componentWillUnmount</span><span class=o>:</span> <span class=kd>function</span><span class=p>()</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>          <span class=nx>clearInterval</span><span class=p>(</span><span class=k>this</span><span class=p>.</span><span class=nx>interval</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>        <span class=p>},</span>
+</span></span><span class=line><span class=cl>        <span class=nx>render</span><span class=o>:</span> <span class=kd>function</span><span class=p>()</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>          <span class=k>return</span> <span class=o>&lt;</span><span class=nx>div</span><span class=o>&gt;</span><span class=nx>過去了</span><span class=err>：</span><span class=p>{</span><span class=k>this</span><span class=p>.</span><span class=nx>state</span><span class=p>.</span><span class=nx>secondsElapsed</span><span class=p>}</span><span class=nx>秒</span><span class=o>&lt;</span><span class=err>/div&gt;</span>
+</span></span><span class=line><span class=cl>        <span class=p>}</span>
+</span></span><span class=line><span class=cl>      <span class=p>})</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>      <span class=nx>ReactDOM</span><span class=p>.</span><span class=nx>render</span><span class=p>(</span><span class=o>&lt;</span><span class=nx>Timer</span> <span class=o>/&gt;</span><span class=p>,</span> <span class=nx>mountNode</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>    <span class=p>&lt;/</span><span class=nt>script</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>  <span class=p>&lt;/</span><span class=nt>body</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl><span class=p>&lt;/</span><span class=nt>html</span><span class=p>&gt;</span>
+</span></span></code></pre></td></tr></table></div></div><p>這個示例多了好多：</p><ol><li><code>getInitialState</code> 是一個關鍵的成員屬性，它可以初始化 state，在 render 中可以調用 <code>this.state.xxx</code> 就能拿到</li><li><code>tick</code> 是一個自定義的成員屬性，其中 <code>this.setState</code> 是 React 類的關鍵方法，可以修改 state 的值</li><li><code>componentDidMount</code> 顧名思義，在掛載後執行一些東西，這裡是弄了個定時器</li><li><code>componentWillUnmount</code> 也顧名思義，將要卸載的時候做點事情，良好的編碼習慣，這裡清除定時</li></ol><h1 id=示例-3>示例 3</h1><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span><span class=lnt>16
+</span><span class=lnt>17
+</span><span class=lnt>18
+</span><span class=lnt>19
+</span><span class=lnt>20
+</span><span class=lnt>21
+</span><span class=lnt>22
+</span><span class=lnt>23
+</span><span class=lnt>24
+</span><span class=lnt>25
+</span><span class=lnt>26
+</span><span class=lnt>27
+</span><span class=lnt>28
+</span><span class=lnt>29
+</span><span class=lnt>30
+</span><span class=lnt>31
+</span><span class=lnt>32
+</span><span class=lnt>33
+</span><span class=lnt>34
+</span><span class=lnt>35
+</span><span class=lnt>36
+</span><span class=lnt>37
+</span><span class=lnt>38
+</span><span class=lnt>39
+</span><span class=lnt>40
+</span><span class=lnt>41
+</span><span class=lnt>42
+</span><span class=lnt>43
+</span><span class=lnt>44
+</span><span class=lnt>45
+</span><span class=lnt>46
+</span><span class=lnt>47
+</span><span class=lnt>48
+</span><span class=lnt>49
+</span><span class=lnt>50
+</span><span class=lnt>51
+</span><span class=lnt>52
+</span><span class=lnt>53
+</span><span class=lnt>54
+</span><span class=lnt>55
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-html data-lang=html><span class=line><span class=cl><span class=cp>&lt;!DOCTYPE html&gt;</span>
+</span></span><span class=line><span class=cl><span class=p>&lt;</span><span class=nt>html</span> <span class=na>lang</span><span class=o>=</span><span class=s>&#34;en&#34;</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>  <span class=p>&lt;</span><span class=nt>head</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>    <span class=p>&lt;</span><span class=nt>meta</span> <span class=na>charset</span><span class=o>=</span><span class=s>&#34;UTF-8&#34;</span> <span class=p>/&gt;</span>
+</span></span><span class=line><span class=cl>    <span class=p>&lt;</span><span class=nt>title</span><span class=p>&gt;</span>React Sample 3<span class=p>&lt;/</span><span class=nt>title</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>  <span class=p>&lt;/</span><span class=nt>head</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>  <span class=p>&lt;</span><span class=nt>body</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>    <span class=p>&lt;</span><span class=nt>div</span> <span class=na>id</span><span class=o>=</span><span class=s>&#34;container&#34;</span><span class=p>&gt;&lt;/</span><span class=nt>div</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>    <span class=p>&lt;</span><span class=nt>script</span> <span class=na>src</span><span class=o>=</span><span class=s>&#34;http://cdn.bootcss.com/babel-core/5.8.34/browser.js&#34;</span><span class=p>&gt;&lt;/</span><span class=nt>script</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>    <span class=p>&lt;</span><span class=nt>script</span> <span class=na>src</span><span class=o>=</span><span class=s>&#34;http://cdn.bootcss.com/react/0.14.7/react-with-addons.js&#34;</span><span class=p>&gt;&lt;/</span><span class=nt>script</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>    <span class=p>&lt;</span><span class=nt>script</span> <span class=na>src</span><span class=o>=</span><span class=s>&#34;http://cdn.bootcss.com/react/0.14.7/react-dom.js&#34;</span><span class=p>&gt;&lt;/</span><span class=nt>script</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>    <span class=p>&lt;</span><span class=nt>script</span> <span class=na>type</span><span class=o>=</span><span class=s>&#34;text/babel&#34;</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>      <span class=kd>var</span> <span class=nx>mountNode</span> <span class=o>=</span> <span class=nb>document</span><span class=p>.</span><span class=nx>getElementById</span><span class=p>(</span><span class=s1>&#39;container&#39;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>      <span class=kd>var</span> <span class=nx>TodoList</span> <span class=o>=</span> <span class=nx>React</span><span class=p>.</span><span class=nx>createClass</span><span class=p>({</span>
+</span></span><span class=line><span class=cl>        <span class=nx>render</span><span class=o>:</span> <span class=kd>function</span><span class=p>()</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>          <span class=kd>var</span> <span class=nx>createItem</span> <span class=o>=</span> <span class=kd>function</span><span class=p>(</span><span class=nx>item</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>            <span class=k>return</span> <span class=o>&lt;</span><span class=nx>li</span> <span class=nx>key</span><span class=o>=</span><span class=p>{</span><span class=nx>item</span><span class=p>.</span><span class=nx>id</span><span class=p>}</span><span class=o>&gt;</span><span class=p>{</span><span class=nx>item</span><span class=p>.</span><span class=nx>text</span><span class=p>}</span><span class=o>&lt;</span><span class=err>/li&gt;</span>
+</span></span><span class=line><span class=cl>          <span class=p>}</span>
+</span></span><span class=line><span class=cl>          <span class=k>return</span> <span class=o>&lt;</span><span class=nx>ul</span><span class=o>&gt;</span><span class=p>{</span><span class=k>this</span><span class=p>.</span><span class=nx>props</span><span class=p>.</span><span class=nx>items</span><span class=p>.</span><span class=nx>map</span><span class=p>(</span><span class=nx>createItem</span><span class=p>)}</span><span class=o>&lt;</span><span class=err>/ul&gt;</span>
+</span></span><span class=line><span class=cl>        <span class=p>}</span>
+</span></span><span class=line><span class=cl>      <span class=p>})</span>
+</span></span><span class=line><span class=cl>      <span class=kd>var</span> <span class=nx>TodoApp</span> <span class=o>=</span> <span class=nx>React</span><span class=p>.</span><span class=nx>createClass</span><span class=p>({</span>
+</span></span><span class=line><span class=cl>        <span class=nx>getInitialState</span><span class=o>:</span> <span class=kd>function</span><span class=p>()</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>          <span class=k>return</span> <span class=p>{</span> <span class=nx>items</span><span class=o>:</span> <span class=p>[],</span> <span class=nx>text</span><span class=o>:</span> <span class=s1>&#39;&#39;</span> <span class=p>}</span>
+</span></span><span class=line><span class=cl>        <span class=p>},</span>
+</span></span><span class=line><span class=cl>        <span class=nx>onChange</span><span class=o>:</span> <span class=kd>function</span><span class=p>(</span><span class=nx>e</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>          <span class=k>this</span><span class=p>.</span><span class=nx>setState</span><span class=p>({</span> <span class=nx>text</span><span class=o>:</span> <span class=nx>e</span><span class=p>.</span><span class=nx>target</span><span class=p>.</span><span class=nx>value</span> <span class=p>})</span>
+</span></span><span class=line><span class=cl>        <span class=p>},</span>
+</span></span><span class=line><span class=cl>        <span class=nx>handleSubmit</span><span class=o>:</span> <span class=kd>function</span><span class=p>(</span><span class=nx>e</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>          <span class=nx>e</span><span class=p>.</span><span class=nx>preventDefault</span><span class=p>()</span>
+</span></span><span class=line><span class=cl>          <span class=kd>var</span> <span class=nx>nextItems</span> <span class=o>=</span> <span class=k>this</span><span class=p>.</span><span class=nx>state</span><span class=p>.</span><span class=nx>items</span><span class=p>.</span><span class=nx>concat</span><span class=p>([</span>
+</span></span><span class=line><span class=cl>            <span class=p>{</span> <span class=nx>text</span><span class=o>:</span> <span class=k>this</span><span class=p>.</span><span class=nx>state</span><span class=p>.</span><span class=nx>text</span><span class=p>,</span> <span class=nx>id</span><span class=o>:</span> <span class=nb>Date</span><span class=p>.</span><span class=nx>now</span><span class=p>()</span> <span class=p>}</span>
+</span></span><span class=line><span class=cl>          <span class=p>])</span>
+</span></span><span class=line><span class=cl>          <span class=kd>var</span> <span class=nx>nextText</span> <span class=o>=</span> <span class=s1>&#39;&#39;</span>
+</span></span><span class=line><span class=cl>          <span class=k>this</span><span class=p>.</span><span class=nx>setState</span><span class=p>({</span> <span class=nx>items</span><span class=o>:</span> <span class=nx>nextItems</span><span class=p>,</span> <span class=nx>text</span><span class=o>:</span> <span class=nx>nextText</span> <span class=p>})</span>
+</span></span><span class=line><span class=cl>        <span class=p>},</span>
+</span></span><span class=line><span class=cl>        <span class=nx>render</span><span class=o>:</span> <span class=kd>function</span><span class=p>()</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>          <span class=k>return</span> <span class=p>(</span>
+</span></span><span class=line><span class=cl>            <span class=o>&lt;</span><span class=nx>div</span><span class=o>&gt;</span>
+</span></span><span class=line><span class=cl>              <span class=o>&lt;</span><span class=nx>h3</span><span class=o>&gt;</span><span class=nx>TODO</span><span class=o>&lt;</span><span class=err>/h3&gt;</span>
+</span></span><span class=line><span class=cl>              <span class=o>&lt;</span><span class=nx>TodoList</span> <span class=nx>items</span><span class=o>=</span><span class=p>{</span><span class=k>this</span><span class=p>.</span><span class=nx>state</span><span class=p>.</span><span class=nx>items</span><span class=p>}</span> <span class=o>/&gt;</span>
+</span></span><span class=line><span class=cl>              <span class=o>&lt;</span><span class=nx>form</span> <span class=nx>onSubmit</span><span class=o>=</span><span class=p>{</span><span class=k>this</span><span class=p>.</span><span class=nx>handleSubmit</span><span class=p>}</span><span class=o>&gt;</span>
+</span></span><span class=line><span class=cl>                <span class=o>&lt;</span><span class=nx>input</span> <span class=nx>onChange</span><span class=o>=</span><span class=p>{</span><span class=k>this</span><span class=p>.</span><span class=nx>onChange</span><span class=p>}</span> <span class=nx>value</span><span class=o>=</span><span class=p>{</span><span class=k>this</span><span class=p>.</span><span class=nx>state</span><span class=p>.</span><span class=nx>text</span><span class=p>}</span> <span class=o>/&gt;</span>
+</span></span><span class=line><span class=cl>                <span class=o>&lt;</span><span class=nx>button</span><span class=o>&gt;</span><span class=p>{</span><span class=s1>&#39;Add #&#39;</span> <span class=o>+</span> <span class=p>(</span><span class=k>this</span><span class=p>.</span><span class=nx>state</span><span class=p>.</span><span class=nx>items</span><span class=p>.</span><span class=nx>length</span> <span class=o>+</span> <span class=mi>1</span><span class=p>)}</span><span class=o>&lt;</span><span class=err>/button&gt;</span>
+</span></span><span class=line><span class=cl>              <span class=o>&lt;</span><span class=err>/form&gt;</span>
+</span></span><span class=line><span class=cl>            <span class=o>&lt;</span><span class=err>/div&gt;</span>
+</span></span><span class=line><span class=cl>          <span class=p>)</span>
+</span></span><span class=line><span class=cl>        <span class=p>}</span>
+</span></span><span class=line><span class=cl>      <span class=p>})</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>      <span class=nx>ReactDOM</span><span class=p>.</span><span class=nx>render</span><span class=p>(</span><span class=o>&lt;</span><span class=nx>TodoApp</span> <span class=o>/&gt;</span><span class=p>,</span> <span class=nx>mountNode</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>    <span class=p>&lt;/</span><span class=nt>script</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>  <span class=p>&lt;/</span><span class=nt>body</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl><span class=p>&lt;/</span><span class=nt>html</span><span class=p>&gt;</span>
+</span></span></code></pre></td></tr></table></div></div><p>關鍵點：</p><ol><li>標籤可以嵌套</li><li>可以些一些事件，以自定義事件函數體現，不管這裡的是 JavaScript 的事件，並不是 DOM 節點上定義的</li><li>列表組件定義的一種推薦寫法：<code>this.props.items.map</code> 傳入單個組件</li></ol><h1 id=示例-4>示例 4</h1><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span><span class=lnt>16
+</span><span class=lnt>17
+</span><span class=lnt>18
+</span><span class=lnt>19
+</span><span class=lnt>20
+</span><span class=lnt>21
+</span><span class=lnt>22
+</span><span class=lnt>23
+</span><span class=lnt>24
+</span><span class=lnt>25
+</span><span class=lnt>26
+</span><span class=lnt>27
+</span><span class=lnt>28
+</span><span class=lnt>29
+</span><span class=lnt>30
+</span><span class=lnt>31
+</span><span class=lnt>32
+</span><span class=lnt>33
+</span><span class=lnt>34
+</span><span class=lnt>35
+</span><span class=lnt>36
+</span><span class=lnt>37
+</span><span class=lnt>38
+</span><span class=lnt>39
+</span><span class=lnt>40
+</span><span class=lnt>41
+</span><span class=lnt>42
+</span><span class=lnt>43
+</span><span class=lnt>44
+</span><span class=lnt>45
+</span><span class=lnt>46
+</span><span class=lnt>47
+</span><span class=lnt>48
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-html data-lang=html><span class=line><span class=cl><span class=cp>&lt;!DOCTYPE html&gt;</span>
+</span></span><span class=line><span class=cl><span class=p>&lt;</span><span class=nt>html</span> <span class=na>lang</span><span class=o>=</span><span class=s>&#34;en&#34;</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>  <span class=p>&lt;</span><span class=nt>head</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>    <span class=p>&lt;</span><span class=nt>meta</span> <span class=na>charset</span><span class=o>=</span><span class=s>&#34;UTF-8&#34;</span> <span class=p>/&gt;</span>
+</span></span><span class=line><span class=cl>    <span class=p>&lt;</span><span class=nt>title</span><span class=p>&gt;</span>React Sample 4<span class=p>&lt;/</span><span class=nt>title</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>  <span class=p>&lt;/</span><span class=nt>head</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>  <span class=p>&lt;</span><span class=nt>body</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>    <span class=p>&lt;</span><span class=nt>div</span> <span class=na>id</span><span class=o>=</span><span class=s>&#34;container&#34;</span><span class=p>&gt;&lt;/</span><span class=nt>div</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>    <span class=p>&lt;</span><span class=nt>script</span> <span class=na>src</span><span class=o>=</span><span class=s>&#34;http://cdn.bootcss.com/babel-core/5.8.34/browser.js&#34;</span><span class=p>&gt;&lt;/</span><span class=nt>script</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>    <span class=p>&lt;</span><span class=nt>script</span> <span class=na>src</span><span class=o>=</span><span class=s>&#34;http://cdn.bootcss.com/react/0.14.7/react-with-addons.js&#34;</span><span class=p>&gt;&lt;/</span><span class=nt>script</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>    <span class=p>&lt;</span><span class=nt>script</span> <span class=na>src</span><span class=o>=</span><span class=s>&#34;http://cdn.bootcss.com/react/0.14.7/react-dom.js&#34;</span><span class=p>&gt;&lt;/</span><span class=nt>script</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>    <span class=p>&lt;</span><span class=nt>script</span> <span class=na>src</span><span class=o>=</span><span class=s>&#34;http://cdn.bootcss.com/marked/0.3.5/marked.js&#34;</span><span class=p>&gt;&lt;/</span><span class=nt>script</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>    <span class=p>&lt;</span><span class=nt>script</span> <span class=na>type</span><span class=o>=</span><span class=s>&#34;text/babel&#34;</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>      <span class=kd>var</span> <span class=nx>mountNode</span> <span class=o>=</span> <span class=nb>document</span><span class=p>.</span><span class=nx>getElementById</span><span class=p>(</span><span class=s1>&#39;container&#39;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>      <span class=kd>var</span> <span class=nx>MarkdownEditor</span> <span class=o>=</span> <span class=nx>React</span><span class=p>.</span><span class=nx>createClass</span><span class=p>({</span>
+</span></span><span class=line><span class=cl>        <span class=nx>getInitialState</span><span class=o>:</span> <span class=kd>function</span><span class=p>()</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>          <span class=k>return</span> <span class=p>{</span> <span class=nx>value</span><span class=o>:</span> <span class=s1>&#39;Type some *markdown* here!&#39;</span> <span class=p>}</span>
+</span></span><span class=line><span class=cl>        <span class=p>},</span>
+</span></span><span class=line><span class=cl>        <span class=nx>handleChange</span><span class=o>:</span> <span class=kd>function</span><span class=p>()</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>          <span class=k>this</span><span class=p>.</span><span class=nx>setState</span><span class=p>({</span> <span class=nx>value</span><span class=o>:</span> <span class=k>this</span><span class=p>.</span><span class=nx>refs</span><span class=p>.</span><span class=nx>textarea</span><span class=p>.</span><span class=nx>value</span> <span class=p>})</span>
+</span></span><span class=line><span class=cl>        <span class=p>},</span>
+</span></span><span class=line><span class=cl>        <span class=nx>rawMarkup</span><span class=o>:</span> <span class=kd>function</span><span class=p>()</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>          <span class=k>return</span> <span class=p>{</span> <span class=nx>__html</span><span class=o>:</span> <span class=nx>marked</span><span class=p>(</span><span class=k>this</span><span class=p>.</span><span class=nx>state</span><span class=p>.</span><span class=nx>value</span><span class=p>,</span> <span class=p>{</span> <span class=nx>sanitize</span><span class=o>:</span> <span class=kc>true</span> <span class=p>})</span> <span class=p>}</span>
+</span></span><span class=line><span class=cl>        <span class=p>},</span>
+</span></span><span class=line><span class=cl>        <span class=nx>render</span><span class=o>:</span> <span class=kd>function</span><span class=p>()</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>          <span class=k>return</span> <span class=p>(</span>
+</span></span><span class=line><span class=cl>            <span class=o>&lt;</span><span class=nx>div</span> <span class=nx>className</span><span class=o>=</span><span class=s2>&#34;MarkdownEditor&#34;</span><span class=o>&gt;</span>
+</span></span><span class=line><span class=cl>              <span class=o>&lt;</span><span class=nx>h3</span><span class=o>&gt;</span><span class=nx>Input</span><span class=o>&lt;</span><span class=err>/h3&gt;</span>
+</span></span><span class=line><span class=cl>              <span class=o>&lt;</span><span class=nx>textarea</span>
+</span></span><span class=line><span class=cl>                <span class=nx>onChange</span><span class=o>=</span><span class=p>{</span><span class=k>this</span><span class=p>.</span><span class=nx>handleChange</span><span class=p>}</span>
+</span></span><span class=line><span class=cl>                <span class=nx>ref</span><span class=o>=</span><span class=s2>&#34;textarea&#34;</span>
+</span></span><span class=line><span class=cl>                <span class=nx>defaultValue</span><span class=o>=</span><span class=p>{</span><span class=k>this</span><span class=p>.</span><span class=nx>state</span><span class=p>.</span><span class=nx>value</span><span class=p>}</span>
+</span></span><span class=line><span class=cl>              <span class=o>/&gt;</span>
+</span></span><span class=line><span class=cl>              <span class=o>&lt;</span><span class=nx>h3</span><span class=o>&gt;</span><span class=nx>Output</span><span class=o>&lt;</span><span class=err>/h3&gt;</span>
+</span></span><span class=line><span class=cl>              <span class=o>&lt;</span><span class=nx>div</span>
+</span></span><span class=line><span class=cl>                <span class=nx>className</span><span class=o>=</span><span class=s2>&#34;content&#34;</span>
+</span></span><span class=line><span class=cl>                <span class=nx>dangerouslySetInnerHTML</span><span class=o>=</span><span class=p>{</span><span class=k>this</span><span class=p>.</span><span class=nx>rawMarkup</span><span class=p>()}</span>
+</span></span><span class=line><span class=cl>              <span class=o>/&gt;</span>
+</span></span><span class=line><span class=cl>            <span class=o>&lt;</span><span class=err>/div&gt;</span>
+</span></span><span class=line><span class=cl>          <span class=p>)</span>
+</span></span><span class=line><span class=cl>        <span class=p>}</span>
+</span></span><span class=line><span class=cl>      <span class=p>})</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>      <span class=nx>ReactDOM</span><span class=p>.</span><span class=nx>render</span><span class=p>(</span><span class=o>&lt;</span><span class=nx>MarkdownEditor</span> <span class=o>/&gt;</span><span class=p>,</span> <span class=nx>mountNode</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>    <span class=p>&lt;/</span><span class=nt>script</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>  <span class=p>&lt;/</span><span class=nt>body</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl><span class=p>&lt;/</span><span class=nt>html</span><span class=p>&gt;</span>
+</span></span></code></pre></td></tr></table></div></div><p>關鍵點：</p><ol><li>可以使用自定義函數用作過濾器，如這裡引入的 <code>marked.js</code> 裏的 <code>marked()</code></li><li>React 中的設置 HTML 的 <code>APIdangerouslySetInnerHTML，返回含有</code> <code>__html</code> 屬性的 object 即可</li><li>使用 <code>refs</code> 拿到 DOM？思考一下是不是吧~</li></ol><blockquote><p>額外的 Tip：React 還沒有 1.0.0，很多都經常變化，<code>refs</code> 在以前不是這麼拿到，哭死我們這些前端小白了~</p></blockquote><h1 id=結語>結語</h1><p>前端之路還很長，React 大法好啊~</p></section><footer class=article-footer><section class=article-share><a href="https://x.com/intent/tweet?text=React+%E5%AE%98%E7%B6%B2%E7%A4%BA%E4%BE%8B%E8%AC%9B%E8%A7%A3&amp;url=https%3A%2F%2Fedward40.com%2Fzh-cn%2Fp%2Freact-official-sample-explanation%2F" target=_blank rel="noopener noreferrer" aria-label="分享到 X"><span class=article-share-icon aria-hidden=true><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231zm-1.161 17.77h1.833L7.084 3.905H5.117L17.083 20.02z"/></svg>
 </span><span>分享到 X</span></a></section><section class=article-tags><a href=/zh-cn/tags/mvvm/>MVVM</a>
 <a href=/zh-cn/tags/react/>React</a></section><section class=article-copyright><svg class="icon icon-tabler icon-tabler-copyright" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><circle cx="12" cy="12" r="9"/><path d="M14.5 9a3.5 4 0 100 6"/></svg>
 <span>Licensed under CC BY-NC-SA 4.0</span></section></footer></article><aside class=related-content--wrapper><h2 class=section-title>相关文章</h2><div class=related-content><div class="flex article-list--tile"><article class=has-image><a href=/zh-cn/p/compare-vue-composition-api-with-react-hooks/><div class=article-image><img src=/p/compare-vue-composition-api-with-react-hooks/vue.b7df35f5df14059bbcce379a7d2bc494_hu_cfa0fa88493c21b3.jpg width=250 height=150 loading=lazy alt="Featured image of post 对比 Vue Composition API 和 React Hooks" data-key=compare-vue-composition-api-with-react-hooks data-hash="md5-t9819d8UBZu8zjeafSvElA=="></div><div class=article-details><h2 class=article-title>对比 Vue Composition API 和 React Hooks</h2></div></a></article><article class=has-image><a href=/zh-cn/p/you-may-dont-need-drevied-state/><div class=article-image><img src=/p/you-may-dont-need-drevied-state/react-derived-state.6986addc146b07e2d2557d267011f063_hu_4ee48b228e702a9e.jpg width=250 height=150 loading=lazy alt="Featured image of post 你可能不需要 Derived State" data-key=you-may-dont-need-drevied-state data-hash="md5-aYat3BRrB+LSVX0mcBHwYw=="></div><div class=article-details><h2 class=article-title>你可能不需要 Derived State</h2></div></a></article><article class=has-image><a href=/zh-cn/p/recoil-a-state-management-system-for-react/><div class=article-image><img src=/p/recoil-a-state-management-system-for-react/Recoil%20at%20React%20Europe%202020%2000-07-24%20.511f2376092c2d1eff023b9d688ade66_hu_68511fa99f5e4c4c.png width=250 height=150 loading=lazy alt="Featured image of post Recoil 一个基于 actor 模型的 React 状态管理库" data-key=recoil-a-state-management-system-for-react data-hash="md5-UR8jdgksLR7/AjudaIreZg=="></div><div class=article-details><h2 class=article-title>Recoil 一个基于 actor 模型的 React 状态管理库</h2></div></a></article><article class=has-image><a href=/zh-cn/p/a-guide-to-building-a-personal-website-with-gatsby/><div class=article-image><img src=/p/a-guide-to-building-a-personal-website-with-gatsby/gatsby.2e27d10a334df94c6a21b765dd38005c_hu_1c3b4a1679d3d1ef.jpg width=250 height=150 loading=lazy alt="Featured image of post 使用 Gatsby 搭建个人网站指南" data-key=a-guide-to-building-a-personal-website-with-gatsby data-hash="md5-LifRCjNN+UxqIbdl3TgAXA=="></div><div class=article-details><h2 class=article-title>使用 Gatsby 搭建个人网站指南</h2></div></a></article><article class=has-image><a href=/zh-cn/p/try-writing-fe-with-rust-yew/><div class=article-image><img src=/p/try-writing-fe-with-rust-yew/yew.6bbca50ff9d2808584b41de3bbd77285_hu_937af0f888619faa.jpg width=250 height=150 loading=lazy alt="Featured image of post 尝试用 Rust + Yew 写高性能前端页面" data-key=try-writing-fe-with-rust-yew data-hash="md5-a7ylD/nSgIWEtB3ju9dyhQ=="></div><div class=article-details><h2 class=article-title>尝试用 Rust + Yew 写高性能前端页面</h2></div></a></article></div></div></aside><script src=//unpkg.com/@waline/client@v2/dist/waline.js></script><link href=//unpkg.com/@waline/client@v2/dist/waline.css rel=stylesheet><div id=waline class=waline-container></div><style>.waline-container{background-color:var(--card-background);border-radius:var(--card-border-radius);box-shadow:var(--shadow-l1);padding:var(--card-padding);--waline-font-size:var(--article-font-size)}.waline-container .wl-count{color:var(--card-text-color-main)}</style><script>Waline.init({avatar:"",dark:'html[data-scheme="dark"]',el:"#waline",emoji:["https://cdn.jsdelivr.net/gh/walinejs/emojis/weibo"],lang:"",locale:{admin:"Admin",placeholder:null},placeholder:"",requiredMeta:["name","email","url"],serverURL:"https://waline-gamma.vercel.app/",visitor:""})</script><footer class=site-footer><section class=copyright>&copy;
