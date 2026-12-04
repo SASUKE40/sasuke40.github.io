@@ -22,7 +22,7 @@ ry 近期把 deno 的第二版原型从 deno2 文件夹中转移到 src 上了�
   翻译：
 - 使用 [GN](https://link.zhihu.com/?target=https%3A//chromium.googlesource.com/chromium/src/%2B/master/tools/gn/docs/quick_start.md) 这个构建工具，这是 chromium 团队使用的构建工具
 - 使用 V8 Snapshots 提升启动速度（已完成）
-- **移除 Golang，**因为不想同时存在两个 GC（Go 和 TS）
+- **移除 Golang**，因为不想同时存在两个 GC（Go 和 TS）
 - 弄了一个 C++ 库叫 libdeno，负责 TS 的运行时环境
 
 # 试玩
