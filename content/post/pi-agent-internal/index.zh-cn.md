@@ -308,7 +308,7 @@ Pi 的 TUI 使用差量渲染。它构建下一帧，与上一帧比较，再选
 
 长时间运行的会话最终会接近模型上下文上限。编程 Agent 尤其容易遇到这个问题，因为文件内容、命令输出、工具 Schema、系统指令、图片和生成 Token 都会占用空间。
 
-默认情况下，Pi 会为模型的下一次回复保留 **16,384 个 Token**。[`shouldCompact`](https://github.com/earendil-works/pi/blob/main/packages/agent/src/harness/compaction/compaction.ts#L251) 会在估算上下文超过剩余预算时触发自动压缩：
+默认情况下，Pi 会为模型的下一次回复保留 **16,384 个 Token**。[`shouldCompact`](https://github.com/earendil-works/pi/blob/35690c6ded0c2f8bd5d53055694c794efd028dc0/packages/coding-agent/src/core/compaction/compaction.ts#L267) 会在估算上下文超过剩余预算时触发自动压缩：
 
 ```ts
 const DEFAULT_COMPACTION_SETTINGS = {
@@ -340,7 +340,7 @@ contextTokens > contextWindow - reserveTokens
 
 ### Pi 如何估算 Token
 
-Pi 不会在每次检查前，针对每条消息运行 Provider 专用 Tokenizer。[`estimateTokens`](https://github.com/earendil-works/pi/blob/main/packages/agent/src/harness/compaction/compaction.ts#L275) 使用一种保守的字符估算法：
+Pi 不会在每次检查前，针对每条消息运行 Provider 专用 Tokenizer。[`estimateTokens`](https://github.com/earendil-works/pi/blob/35690c6ded0c2f8bd5d53055694c794efd028dc0/packages/coding-agent/src/core/compaction/compaction.ts#L298) 使用一种保守的字符估算法：
 
 ```ts
 function estimateTokens(message: AgentMessage): number {
@@ -357,7 +357,7 @@ function estimateTokens(message: AgentMessage): number {
 - Branch 和 Compaction 记录计算摘要文本；
 - 每张图片固定按 4,800 个字符估算，也就是大约 1,200 个 Token。
 
-完整的 [`estimateContextTokens`](https://github.com/earendil-works/pi/blob/main/packages/agent/src/harness/compaction/compaction.ts#L220) 会优先使用最近一条 Assistant 消息中 Provider 报告的真实用量。然后只对该用量快照之后新增的消息使用 `字符数 / 4` 估算：
+完整的 [`estimateContextTokens`](https://github.com/earendil-works/pi/blob/35690c6ded0c2f8bd5d53055694c794efd028dc0/packages/coding-agent/src/core/compaction/compaction.ts#L196) 会优先使用最近一条 Assistant 消息中 Provider 报告的真实用量。然后只对该用量快照之后新增的消息使用 `字符数 / 4` 估算：
 
 ```text
 上下文估算值 = Provider 最近一次报告的用量
@@ -375,7 +375,7 @@ Pi 会在下一次请求可能溢出上下文窗口之前进行压缩。较旧�
 - 尚未解决的错误和阻塞项；
 - 下一步计划。
 
-摘要 Contract 定义在 [`compaction.ts`](https://github.com/earendil-works/pi/blob/main/packages/agent/src/harness/compaction/compaction.ts#L434) 中。Pi 使用两个职责不同的 Prompt。下面的精简版本保留了结构，也更容易看清它们的分工：
+摘要 Contract 定义在 [`compaction.ts`](https://github.com/earendil-works/pi/blob/35690c6ded0c2f8bd5d53055694c794efd028dc0/packages/coding-agent/src/core/compaction/compaction.ts#L509) 中。Pi 使用两个职责不同的 Prompt。下面的精简版本保留了结构，也更容易看清它们的分工：
 
 ```ts
 export const SUMMARIZATION_SYSTEM_PROMPT = `
@@ -400,7 +400,7 @@ Keep the checkpoint concise and retain precise technical identifiers.
 `
 ```
 
-`SUMMARIZATION_SYSTEM_PROMPT` 限定摘要模型的角色。这很重要，因为输入中包含真实对话、问题和指令，摘要模型只能描述它们，而不能执行它们。`SUMMARIZATION_PROMPT` 定义交接 Schema：目标、约束、已完成和进行中的工作、阻塞项、决策、下一步，以及安全恢复工作所需的详细信息。[完整源码 Prompt](https://github.com/earendil-works/pi/blob/main/packages/agent/src/harness/compaction/compaction.ts#L434) 还明确要求保留精确的文件路径、函数名和错误消息，避免它们在摘要过程中变得模糊。
+`SUMMARIZATION_SYSTEM_PROMPT` 限定摘要模型的角色。这很重要，因为输入中包含真实对话、问题和指令，摘要模型只能描述它们，而不能执行它们。`SUMMARIZATION_PROMPT` 定义交接 Schema：目标、约束、已完成和进行中的工作、阻塞项、决策、下一步，以及安全恢复工作所需的详细信息。[完整源码 Prompt](https://github.com/earendil-works/pi/blob/35690c6ded0c2f8bd5d53055694c794efd028dc0/packages/coding-agent/src/core/compaction/compaction.ts#L509) 还明确要求保留精确的文件路径、函数名和错误消息，避免它们在摘要过程中变得模糊。
 
 在 `generateSummaryWithUsage` 内部，对话和 Prompt 大致按以下方式组装：
 
@@ -443,7 +443,7 @@ Skill 是以 `SKILL.md` 文件为中心的可复用操作指令。它不仅提�
 
 Skill 也有助于控制提示词大小。Agent 启动时只需要一个紧凑目录，只有当某个 Skill 与任务相关时才加载完整指令。这样既能保持默认上下文精简，也不会向 Agent 隐藏专门工作流。
 
-具体实现在 [`system-prompt.ts`](https://github.com/earendil-works/pi/blob/main/packages/agent/src/harness/system-prompt.ts) 中。下面是 `formatSkillsForSystemPrompt` 的简化版本，重点展示 Skill 被插入的位置：
+具体实现在 [`system-prompt.ts`](https://github.com/earendil-works/pi/blob/f29ea3deb298280b417892c6229ce478ad8c4d2f/packages/agent/src/harness/system-prompt.ts) 中。下面是 `formatSkillsForSystemPrompt` 的简化版本，重点展示 Skill 被插入的位置：
 
 ```ts
 export function formatSkillsForSystemPrompt(skills: Skill[]): string {

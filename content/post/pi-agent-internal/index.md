@@ -309,7 +309,7 @@ Because all four modes share the same harness, automation does not require a sep
 
 Long-running sessions eventually approach the model's context limit. Coding agents reach it especially quickly because file contents, command output, tool schemas, system instructions, images, and generated tokens all consume space.
 
-By default, Pi reserves **16,384 tokens** for the next model response. The [`shouldCompact`](https://github.com/earendil-works/pi/blob/main/packages/agent/src/harness/compaction/compaction.ts#L251) check triggers automatic compaction when the estimated context crosses the remaining budget:
+By default, Pi reserves **16,384 tokens** for the next model response. The [`shouldCompact`](https://github.com/earendil-works/pi/blob/35690c6ded0c2f8bd5d53055694c794efd028dc0/packages/coding-agent/src/core/compaction/compaction.ts#L267) check triggers automatic compaction when the estimated context crosses the remaining budget:
 
 ```ts
 const DEFAULT_COMPACTION_SETTINGS = {
@@ -341,7 +341,7 @@ For a model with a 128,000-token context window, the default threshold is theref
 
 ### How Pi estimates tokens
 
-Pi does not run a provider-specific tokenizer over every message before each check. Its [`estimateTokens`](https://github.com/earendil-works/pi/blob/main/packages/agent/src/harness/compaction/compaction.ts#L275) helper uses a conservative character heuristic:
+Pi does not run a provider-specific tokenizer over every message before each check. Its [`estimateTokens`](https://github.com/earendil-works/pi/blob/35690c6ded0c2f8bd5d53055694c794efd028dc0/packages/coding-agent/src/core/compaction/compaction.ts#L298) helper uses a conservative character heuristic:
 
 ```ts
 function estimateTokens(message: AgentMessage): number {
@@ -358,7 +358,7 @@ In other words, Pi estimates approximately **one token for every four characters
 - branch and compaction entries count their summary text;
 - each image is represented by a fixed 4,800-character estimate, or roughly 1,200 tokens.
 
-The full [`estimateContextTokens`](https://github.com/earendil-works/pi/blob/main/packages/agent/src/harness/compaction/compaction.ts#L220) calculation prefers the provider's reported usage from the most recent assistant message when one exists. It then applies the `characters / 4` heuristic only to messages added after that usage snapshot:
+The full [`estimateContextTokens`](https://github.com/earendil-works/pi/blob/35690c6ded0c2f8bd5d53055694c794efd028dc0/packages/coding-agent/src/core/compaction/compaction.ts#L196) calculation prefers the provider's reported usage from the most recent assistant message when one exists. It then applies the `characters / 4` heuristic only to messages added after that usage snapshot:
 
 ```text
 estimated context = last provider-reported usage
@@ -376,7 +376,7 @@ Pi estimates the context size and compacts before the next request would overflo
 - unresolved errors and blockers;
 - the next intended steps.
 
-The summarization contract is defined in [`compaction.ts`](https://github.com/earendil-works/pi/blob/main/packages/agent/src/harness/compaction/compaction.ts#L434). Pi uses two prompts with separate responsibilities. The following abridged version preserves the structure while making the division easier to see:
+The summarization contract is defined in [`compaction.ts`](https://github.com/earendil-works/pi/blob/35690c6ded0c2f8bd5d53055694c794efd028dc0/packages/coding-agent/src/core/compaction/compaction.ts#L509). Pi uses two prompts with separate responsibilities. The following abridged version preserves the structure while making the division easier to see:
 
 ```ts
 export const SUMMARIZATION_SYSTEM_PROMPT = `
@@ -401,7 +401,7 @@ Keep the checkpoint concise and retain precise technical identifiers.
 `
 ```
 
-`SUMMARIZATION_SYSTEM_PROMPT` constrains the summarizer's role. This is important because the input contains a real conversation with questions and instructions that the summarization model must describe, not execute. `SUMMARIZATION_PROMPT` defines the handoff schema: goals, constraints, completed and active work, blockers, decisions, next steps, and details needed to resume safely. The [full source prompt](https://github.com/earendil-works/pi/blob/main/packages/agent/src/harness/compaction/compaction.ts#L434) also explicitly protects exact file paths, function names, and error messages from being blurred by summarization.
+`SUMMARIZATION_SYSTEM_PROMPT` constrains the summarizer's role. This is important because the input contains a real conversation with questions and instructions that the summarization model must describe, not execute. `SUMMARIZATION_PROMPT` defines the handoff schema: goals, constraints, completed and active work, blockers, decisions, next steps, and details needed to resume safely. The [full source prompt](https://github.com/earendil-works/pi/blob/35690c6ded0c2f8bd5d53055694c794efd028dc0/packages/coding-agent/src/core/compaction/compaction.ts#L509) also explicitly protects exact file paths, function names, and error messages from being blurred by summarization.
 
 Inside `generateSummaryWithUsage`, the conversation and prompt are assembled roughly like this:
 
@@ -444,7 +444,7 @@ Instead of asking the model to rediscover a complicated procedure in every sessi
 
 Skills also help control prompt size. The agent can begin with a compact catalog and load the full instructions only when a skill is relevant. This keeps the default context small without hiding specialized workflows from the agent.
 
-The implementation is visible in [`system-prompt.ts`](https://github.com/earendil-works/pi/blob/main/packages/agent/src/harness/system-prompt.ts). The following is a simplified version of `formatSkillsForSystemPrompt` that highlights the insertion path:
+The implementation is visible in [`system-prompt.ts`](https://github.com/earendil-works/pi/blob/f29ea3deb298280b417892c6229ce478ad8c4d2f/packages/agent/src/harness/system-prompt.ts). The following is a simplified version of `formatSkillsForSystemPrompt` that highlights the insertion path:
 
 ```ts
 export function formatSkillsForSystemPrompt(skills: Skill[]): string {
