@@ -46,9 +46,9 @@ cargo install wasm-pack
 cargo install cargo-web
 ```
 
-![](https://user-images.githubusercontent.com/3114495/71768267-99f34400-2f4f-11ea-927f-9f919876c04f.png)
+![终端中运行 cargo install cargo-web 的安装输出](https://user-images.githubusercontent.com/3114495/71768267-99f34400-2f4f-11ea-927f-9f919876c04f.png)
 
-![](https://user-images.githubusercontent.com/3114495/71768269-9a8bda80-2f4f-11ea-8e2f-4fba76bfd7fd.png)
+![终端中运行 cargo install wasm-pack 的安装输出](https://user-images.githubusercontent.com/3114495/71768269-9a8bda80-2f4f-11ea-8e2f-4fba76bfd7fd.png)
 
 # 上手
 
@@ -118,7 +118,7 @@ run_app()
 ## 构建套件
 
 使用 Parcel 是最方便的，开箱即用。既可以直接 import rs，也可以 import wasm。
-![image](https://user-images.githubusercontent.com/3114495/71775834-453ce100-2fc2-11ea-8c66-27f19c0b8c98.png)
+![Parcel 文档中关于直接导入 Rust（.rs）文件的说明](https://user-images.githubusercontent.com/3114495/71775834-453ce100-2fc2-11ea-8c66-27f19c0b8c98.png)
 我这里用了 `parcel-plugin-wasm.rs` 插件完成 Cargo loader 的工作，和上述 import rs 的方式不同：
 
 ```js
@@ -184,8 +184,8 @@ html! {
 
 # 效果
 
-Navigate to https://yew-starter.netlify.com/
-![image](https://user-images.githubusercontent.com/3114495/71775897-ffcce380-2fc2-11ea-85f8-c3fbae3099e2.png)
+Navigate to https://yew-starter.netlify.app/
+![yew-starter 页面显示 Hello world!，开发者工具网络面板中 wasm 文件约 50 KB](https://user-images.githubusercontent.com/3114495/71775897-ffcce380-2fc2-11ea-85f8-c3fbae3099e2.png)
 实际上 WASM 没有大家相信的那么“便携小巧”，WASM 吃掉的体积有 50kb。
 
 # 总结
@@ -199,7 +199,7 @@ Navigate to https://yew-starter.netlify.com/
 - 可移植性，要做 Web 的 JVM？
 
 WASM 的生态日趋丰富完善，未来 WASM 在前端必然会大放异彩。不过也无需夸大其地位，可以参考 [WebAssembly 的出现是否会取代 JavaScript？](https://www.zhihu.com/question/322007706/answer/741764049)这个知乎回答。摘抄官方对其定位的[一个回答](https://webassembly.org/docs/faq/)：WebAssembly 旨在作为 JavaScript 的补充而不是替代。
-![image](https://user-images.githubusercontent.com/3114495/71776039-49b6c900-2fc5-11ea-9bab-23f88030bfa8.png)
+![WebAssembly 官方 FAQ：Is WebAssembly trying to replace JavaScript? 的回答](https://user-images.githubusercontent.com/3114495/71776039-49b6c900-2fc5-11ea-9bab-23f88030bfa8.png)
 
 通宵写文，求 🌟🌟 求关注，不胜感激 ⬇️
 
