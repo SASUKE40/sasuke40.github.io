@@ -55,7 +55,7 @@ Actor Model 主要有几个特点：
 
 因此开发过程中要尽量做到页面最小化更新达到高性能的目的，需要对数据流的操作更加精细。
 
-![](Recoil at React Europe 2020 00-00-12 .jpg)
+![性能分析面板中包含大量节点的调用图，示意复杂的前端应用](<Recoil at React Europe 2020 00-00-12 .jpg>)
 
 面对这样的挑战，一般会想到用一些状态管理的函数或者库，如 React 内置的 state 管理，或者 Redux。
 
@@ -71,7 +71,7 @@ Recoil 想通过一个不一样的方式来解决这些问题，主要分为 3 �
 
 有一个应用基于这样一个场景，将 List 中更新一个节点，然后对应 Canvas 中的节点也更新
 
-![](Recoil at React Europe 2020 00-04-55 .png)
+![组件树中 List 和 Canvas 各有 6 个子节点，两边的第 2 个节点同时高亮](<Recoil at React Europe 2020 00-04-55 .png>)
 
 #### 第 1 种方式
 
@@ -81,13 +81,13 @@ Recoil 想通过一个不一样的方式来解决这些问题，主要分为 3 �
 
 给父节点加 Provider 在子节点加 Consumer，不过每多加一个 item 就要多一层 Provider
 
-![](Recoil at React Europe 2020 00-06-43 .png)
+![组件树上方嵌套 Provider 1 到 Provider 6，箭头标注子节点与 Provider 之间的耦合（Coupling）](<Recoil at React Europe 2020 00-06-43 .png>)
 
 #### 第 3 种方式
 
 在 react tree 上创建另一个正交的 tree，把每片 item 的 state 抽出来。每个 component 都有对应单独的一片 state，当数据更新的时候对应的组件也会更新。Recoil 把 这每一片的数据称为 Atom，Atom 是可订阅可变的 state 单元。
 
-![](Recoil at React Europe 2020 00-07-24 .png)
+![组件树之外的 6 个 Atom 分别指向 List 和 Canvas 中对应的子节点](<Recoil at React Europe 2020 00-07-24 .png>)
 
 配合 `useRecoilState` 可以使用这些 Atom，实践上对多个 item 的 Atom 可以用 memorize 进行优化，具体可以在官方文档查看，这里不赘述。
 
@@ -97,11 +97,11 @@ Recoil 想通过一个不一样的方式来解决这些问题，主要分为 3 �
 
 有这么一个场景需要根据多个 Item Box 计算 Bounding Box
 
-![](derived_data.png)
+![虚线 Bounding Box 包围三个灰色 Item Box](derived_data.png)
 
 如果你是 Vue 的爱好者，你可能想到了计算属性。Derived Data 确实有 computed props 的味道，具体思路是选取多个 Atom 进行计算，然后返回一个新的 state。因此在 Recoil 中设计了 `select` 这样的 API 来选取多个 Atom 进行计算。
 
-![](Recoil at React Europe 2020 00-14-53 .png)
+![selection 与 Atom 3、4 共同计算出 boundingBox，再传给组件树中的节点](<Recoil at React Europe 2020 00-14-53 .png>)
 
 `select` 的设计和 Proxy 挺像的，属性上有 `get` 进行读取，有 `set` 进行设置，函数内部又有 `get`， `set` 操作 state
 

@@ -61,7 +61,7 @@ gclient sync --no-history
 
 然后你就会在 `src` 下看到一堆三方包和 `v8` 被下载下来
 
-![](https://cdn.yuque.com/yuque/0/2018/png/99653/1529995554027-c933cf86-d4df-4399-a4e2-eb1a7a5a9e31.png)
+![VS Code 资源管理器中 src 目录下的 third_party 三方包和 v8 目录](https://cdn.yuque.com/yuque/0/2018/png/99653/1529995554027-c933cf86-d4df-4399-a4e2-eb1a7a5a9e31.png)
 
 ## 安装 js 依赖
 
@@ -75,7 +75,7 @@ gn gen out/Debug --args='cc_wrapper="ccache" is_debug=true '
 
 mac 上得先安装 `ccache` 不然会报 `subcommand failed` 错误
 
-![](https://cdn.yuque.com/yuque/0/2018/png/99653/1529995488649-004e99f7-50ff-4456-b394-15c20a1ec5ff.png)
+![ninja 编译报错 ccache: command not found 和 subcommand failed](https://cdn.yuque.com/yuque/0/2018/png/99653/1529995488649-004e99f7-50ff-4456-b394-15c20a1ec5ff.png)
 
 ```bash
 brew install ccache
@@ -87,16 +87,16 @@ brew install ccache
 ninja -C out/Debug/ deno
 ```
 
-![](https://cdn.yuque.com/yuque/0/2018/png/99653/1529995461197-704e52ca-67a1-4682-a8fd-7060b393d590.png)
+![ninja 编译完成，输出 Built in 110.95s 并链接生成 ./deno](https://cdn.yuque.com/yuque/0/2018/png/99653/1529995461197-704e52ca-67a1-4682-a8fd-7060b393d590.png)
 
 ## 试着执行
 
 这样 deno 的执行文件就产生了
 
-![](https://cdn.yuque.com/yuque/0/2018/png/99653/1529996003157-e93454bd-02ab-4daf-9cdb-f617221510c1.png)
+![Finder 中 out/Debug 目录下生成的 deno 可执行文件](https://cdn.yuque.com/yuque/0/2018/png/99653/1529996003157-e93454bd-02ab-4daf-9cdb-f617221510c1.png)
 
 接着运行看看
 
-![](https://cdn.yuque.com/yuque/0/2018/png/99653/1529996089799-7ddd86b3-9b2b-421d-abf1-e8044df6c462.png)
+![运行 ./out/Debug/deno 输出 Hi 和 v8 版本 6.8.275.14-deno](https://cdn.yuque.com/yuque/0/2018/png/99653/1529996089799-7ddd86b3-9b2b-421d-abf1-e8044df6c462.png)
 
 打印出了 v8 的版本 V8 6.8.275.14
