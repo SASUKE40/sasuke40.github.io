@@ -24,12 +24,12 @@ url = "https://github.com/sasuke40"
 icon = "brand-github"
 
 [[social]]
-identifier = "twitter"
-name = "Twitter"
-url = "https://twitter.com/edward40e"
+identifier = "x"
+name = "X"
+url = "https://x.com/edward40e"
 
 [social.params]
-icon = "brand-twitter"
+icon = "brand-x"
 
 [[social]]
 identifier = "telegram"
