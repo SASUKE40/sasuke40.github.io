@@ -6,6 +6,7 @@ title = "Shilin's Blog"
 weight = 1
 
 [zh-cn]
+locale = "zh-CN"
 label = "中文"
 direction = "ltr"
 title = "仕麟的博客"

@@ -1,3 +1,54 @@
+{{- if not .IsHome -}}
+    {{- with .Site.Home.OutputFormats.Get "rss" -}}
+        <link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ $.Site.Title }}">
+    {{- end -}}
+{{- end -}}
+
+{{- if .IsTranslated -}}
+    {{- range .AllTranslations -}}
+        <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
+    {{- end -}}
+    {{- range where .AllTranslations "Language.Lang" hugo.Sites.Default.Language.Lang -}}
+        <link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
+    {{- end -}}
+{{- end -}}
+
+<meta property="og:locale" content="{{ replace .Language.Locale "-" "_" }}">
+
+{{- $author := dict "@type" "Person" "name" (.Params.author | default "Shilin") "url" .Site.Home.Permalink -}}
+{{- if and .IsPage (eq .Section "post") -}}
+    {{- $image := partialCached "helper/image" (dict "Context" . "Type" "opengraph") .RelPermalink "opengraph" -}}
+    {{- $ld := dict
+        "@context" "https://schema.org"
+        "@type" "BlogPosting"
+        "headline" .Title
+        "description" (partialCached "data/description" . .RelPermalink)
+        "url" .Permalink
+        "mainEntityOfPage" .Permalink
+        "inLanguage" .Language.Locale
+        "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+        "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+        "author" $author
+        "publisher" $author
+        "keywords" (delimit (.Params.tags | default slice) ", ")
+    -}}
+    {{- if $image.exists -}}
+        {{- $ld = merge $ld (dict "image" (absURL $image.permalink)) -}}
+    {{- end -}}
+    <script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
+{{- else if .IsHome -}}
+    {{- $ld := dict
+        "@context" "https://schema.org"
+        "@type" "WebSite"
+        "name" .Site.Title
+        "url" .Permalink
+        "inLanguage" .Language.Locale
+        "description" (partialCached "data/description" . .RelPermalink)
+        "author" $author
+    -}}
+    <script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
+{{- end -}}
+
 <style>
     .article-footer .article-share {
         text-transform: none;
