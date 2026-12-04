@@ -292,9 +292,11 @@ WASM 的框架 / 库的选择已经比较丰富了，如：C# + Blazor、Go + Vu
 &lt;/div&gt;
 &lt;/div&gt;&lt;p&gt;&lt;img src="https://user-images.githubusercontent.com/3114495/71768267-99f34400-2f4f-11ea-927f-9f919876c04f.png"
 loading="lazy"
+alt="终端中运行 cargo install cargo-web 的安装输出"
 &gt;&lt;/p&gt;
 &lt;p&gt;&lt;img src="https://user-images.githubusercontent.com/3114495/71768269-9a8bda80-2f4f-11ea-8e2f-4fba76bfd7fd.png"
 loading="lazy"
+alt="终端中运行 cargo install wasm-pack 的安装输出"
 &gt;&lt;/p&gt;
 &lt;h1 id="上手"&gt;上手
 &lt;/h1&gt;&lt;h2 id="一些说明"&gt;一些说明
@@ -400,7 +402,7 @@ loading="lazy"
 &lt;/h2&gt;&lt;p&gt;使用 Parcel 是最方便的，开箱即用。既可以直接 import rs，也可以 import wasm。
 &lt;img src="https://user-images.githubusercontent.com/3114495/71775834-453ce100-2fc2-11ea-8c66-27f19c0b8c98.png"
 loading="lazy"
-alt="image"
+alt="Parcel 文档中关于直接导入 Rust（.rs）文件的说明"
 &gt;
 我这里用了 &lt;code&gt;parcel-plugin-wasm.rs&lt;/code&gt; 插件完成 Cargo loader 的工作，和上述 import rs 的方式不同：&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
@@ -516,11 +518,11 @@ alt="image"
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;h1 id="效果"&gt;效果
-&lt;/h1&gt;&lt;p&gt;Navigate to &lt;a class="link" href="https://yew-starter.netlify.com/" target="_blank" rel="noopener"
-&gt;https://yew-starter.netlify.com/&lt;/a&gt;
+&lt;/h1&gt;&lt;p&gt;Navigate to &lt;a class="link" href="https://yew-starter.netlify.app/" target="_blank" rel="noopener"
+&gt;https://yew-starter.netlify.app/&lt;/a&gt;
 &lt;img src="https://user-images.githubusercontent.com/3114495/71775897-ffcce380-2fc2-11ea-85f8-c3fbae3099e2.png"
 loading="lazy"
-alt="image"
+alt="yew-starter 页面显示 Hello world!，开发者工具网络面板中 wasm 文件约 50 KB"
 &gt;
 实际上 WASM 没有大家相信的那么“便携小巧”，WASM 吃掉的体积有 50kb。&lt;/p&gt;
 &lt;h1 id="总结"&gt;总结
@@ -537,7 +539,7 @@ alt="image"
 &gt;一个回答&lt;/a&gt;：WebAssembly 旨在作为 JavaScript 的补充而不是替代。
 &lt;img src="https://user-images.githubusercontent.com/3114495/71776039-49b6c900-2fc5-11ea-9bab-23f88030bfa8.png"
 loading="lazy"
-alt="image"
+alt="WebAssembly 官方 FAQ：Is WebAssembly trying to replace JavaScript? 的回答"
 &gt;&lt;/p&gt;
 &lt;p&gt;通宵写文，求 🌟🌟 求关注，不胜感激 ⬇️&lt;/p&gt;
 &lt;p&gt;&lt;a class="link" href="https://github.com/SASUKE40/yew-starter" target="_blank" rel="noopener"

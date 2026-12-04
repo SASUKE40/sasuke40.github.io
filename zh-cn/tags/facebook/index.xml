@@ -24,7 +24,16 @@
 &lt;/h1&gt;&lt;h2 id="recoil-产生背景"&gt;Recoil 产生背景
 &lt;/h2&gt;&lt;p&gt;前端的应用越来越复杂，诸如常见的 Web 监控面板，包含各类的性能数据、节点信息、分类聚合用来进行应用分析。可以想象得到面板中包含各类的交互行为，编辑、删除、添加、将一个数据源绑定多个面板等等。除此之外，还需要对数据持久化，这样就能把 url 分享给其他人，并要确保被分享的人看到的是一致的。&lt;/p&gt;
 &lt;p&gt;因此开发过程中要尽量做到页面最小化更新达到高性能的目的，需要对数据流的操作更加精细。&lt;/p&gt;
-&lt;p&gt;![](Recoil at React Europe 2020 00-00-12 .jpg)&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://edward40.com/p/recoil-a-state-management-system-for-react/Recoil%20at%20React%20Europe%202020%2000-00-12%20.jpg"
+width="1920"
+height="1080"
+srcset="https://edward40.com/p/recoil-a-state-management-system-for-react/Recoil%20at%20React%20Europe%202020%2000-00-12%20_hu_3713da3f137bdc53.webp 480w, https://edward40.com/p/recoil-a-state-management-system-for-react/Recoil%20at%20React%20Europe%202020%2000-00-12%20_hu_f90e545514a816b6.webp 1024w"
+loading="lazy"
+alt="性能分析面板中包含大量节点的调用图，示意复杂的前端应用"
+class="gallery-image"
+data-flex-grow="177"
+data-flex-basis="426px"
+&gt;&lt;/p&gt;
 &lt;p&gt;面对这样的挑战，一般会想到用一些状态管理的函数或者库，如 React 内置的 state 管理，或者 Redux。&lt;/p&gt;
 &lt;p&gt;Recoil 想通过一个不一样的方式来解决这些问题，主要分为 3 个方面：&lt;/p&gt;
 &lt;ul&gt;
@@ -35,15 +44,42 @@
 &lt;p&gt;##Recoil 主要设计&lt;/p&gt;
 &lt;h3 id="shared-state"&gt;Shared state
 &lt;/h3&gt;&lt;p&gt;有一个应用基于这样一个场景，将 List 中更新一个节点，然后对应 Canvas 中的节点也更新&lt;/p&gt;
-&lt;p&gt;![](Recoil at React Europe 2020 00-04-55 .png)&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://edward40.com/p/recoil-a-state-management-system-for-react/Recoil%20at%20React%20Europe%202020%2000-04-55%20.png"
+width="1920"
+height="1080"
+srcset="https://edward40.com/p/recoil-a-state-management-system-for-react/Recoil%20at%20React%20Europe%202020%2000-04-55%20_hu_699969585483b91a.webp 480w, https://edward40.com/p/recoil-a-state-management-system-for-react/Recoil%20at%20React%20Europe%202020%2000-04-55%20_hu_9e4710ac44a10bae.webp 1024w"
+loading="lazy"
+alt="组件树中 List 和 Canvas 各有 6 个子节点，两边的第 2 个节点同时高亮"
+class="gallery-image"
+data-flex-grow="177"
+data-flex-basis="426px"
+&gt;&lt;/p&gt;
 &lt;h4 id="第-1-种方式"&gt;第 1 种方式
 &lt;/h4&gt;&lt;p&gt;把 state 传到公共的父节点转发给 canvas 子节点，这样显然会全量 re-render&lt;/p&gt;
 &lt;h4 id="第-2-种方式"&gt;第 2 种方式
 &lt;/h4&gt;&lt;p&gt;给父节点加 Provider 在子节点加 Consumer，不过每多加一个 item 就要多一层 Provider&lt;/p&gt;
-&lt;p&gt;![](Recoil at React Europe 2020 00-06-43 .png)&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://edward40.com/p/recoil-a-state-management-system-for-react/Recoil%20at%20React%20Europe%202020%2000-06-43%20.png"
+width="1920"
+height="1080"
+srcset="https://edward40.com/p/recoil-a-state-management-system-for-react/Recoil%20at%20React%20Europe%202020%2000-06-43%20_hu_c8e9da3bd53586cb.webp 480w, https://edward40.com/p/recoil-a-state-management-system-for-react/Recoil%20at%20React%20Europe%202020%2000-06-43%20_hu_97e30374332db62a.webp 1024w"
+loading="lazy"
+alt="组件树上方嵌套 Provider 1 到 Provider 6，箭头标注子节点与 Provider 之间的耦合（Coupling）"
+class="gallery-image"
+data-flex-grow="177"
+data-flex-basis="426px"
+&gt;&lt;/p&gt;
 &lt;h4 id="第-3-种方式"&gt;第 3 种方式
 &lt;/h4&gt;&lt;p&gt;在 react tree 上创建另一个正交的 tree，把每片 item 的 state 抽出来。每个 component 都有对应单独的一片 state，当数据更新的时候对应的组件也会更新。Recoil 把 这每一片的数据称为 Atom，Atom 是可订阅可变的 state 单元。&lt;/p&gt;
-&lt;p&gt;![](Recoil at React Europe 2020 00-07-24 .png)&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://edward40.com/p/recoil-a-state-management-system-for-react/Recoil%20at%20React%20Europe%202020%2000-07-24%20.png"
+width="1920"
+height="1080"
+srcset="https://edward40.com/p/recoil-a-state-management-system-for-react/Recoil%20at%20React%20Europe%202020%2000-07-24%20_hu_c91c927cbbd11c20.webp 480w, https://edward40.com/p/recoil-a-state-management-system-for-react/Recoil%20at%20React%20Europe%202020%2000-07-24%20_hu_abec30bc65487864.webp 1024w"
+loading="lazy"
+alt="组件树之外的 6 个 Atom 分别指向 List 和 Canvas 中对应的子节点"
+class="gallery-image"
+data-flex-grow="177"
+data-flex-basis="426px"
+&gt;&lt;/p&gt;
 &lt;p&gt;配合 &lt;code&gt;useRecoilState&lt;/code&gt; 可以使用这些 Atom，实践上对多个 item 的 Atom 可以用 memorize 进行优化，具体可以在官方文档查看，这里不赘述。&lt;/p&gt;
 &lt;h3 id="derived-data"&gt;Derived Data
 &lt;/h3&gt;&lt;p&gt;有这么一个场景需要根据多个 Item Box 计算 Bounding Box&lt;/p&gt;
@@ -52,12 +88,22 @@ width="581"
 height="297"
 srcset="https://edward40.com/p/recoil-a-state-management-system-for-react/derived_data_hu_59e2f64fa6e96204.webp 480w, https://edward40.com/p/recoil-a-state-management-system-for-react/derived_data_hu_73e2f9f299d6564d.webp 1024w"
 loading="lazy"
+alt="虚线 Bounding Box 包围三个灰色 Item Box"
 class="gallery-image"
 data-flex-grow="195"
 data-flex-basis="469px"
 &gt;&lt;/p&gt;
 &lt;p&gt;如果你是 Vue 的爱好者，你可能想到了计算属性。Derived Data 确实有 computed props 的味道，具体思路是选取多个 Atom 进行计算，然后返回一个新的 state。因此在 Recoil 中设计了 &lt;code&gt;select&lt;/code&gt; 这样的 API 来选取多个 Atom 进行计算。&lt;/p&gt;
-&lt;p&gt;![](Recoil at React Europe 2020 00-14-53 .png)&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://edward40.com/p/recoil-a-state-management-system-for-react/Recoil%20at%20React%20Europe%202020%2000-14-53%20.png"
+width="1920"
+height="1080"
+srcset="https://edward40.com/p/recoil-a-state-management-system-for-react/Recoil%20at%20React%20Europe%202020%2000-14-53%20_hu_c6f092bfec703ea7.webp 480w, https://edward40.com/p/recoil-a-state-management-system-for-react/Recoil%20at%20React%20Europe%202020%2000-14-53%20_hu_878f433e8853b688.webp 1024w"
+loading="lazy"
+alt="selection 与 Atom 3、4 共同计算出 boundingBox，再传给组件树中的节点"
+class="gallery-image"
+data-flex-grow="177"
+data-flex-basis="426px"
+&gt;&lt;/p&gt;
 &lt;p&gt;&lt;code&gt;select&lt;/code&gt; 的设计和 Proxy 挺像的，属性上有 &lt;code&gt;get&lt;/code&gt; 进行读取，有 &lt;code&gt;set&lt;/code&gt; 进行设置，函数内部又有 &lt;code&gt;get&lt;/code&gt;， &lt;code&gt;set&lt;/code&gt; 操作 state&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
 &lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;

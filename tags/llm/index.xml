@@ -435,7 +435,7 @@ data-flex-basis="313px"
 &lt;p&gt;Because all four modes share the same harness, automation does not require a separate reduced agent implementation.&lt;/p&gt;
 &lt;h2 id="compaction"&gt;Compaction
 &lt;/h2&gt;&lt;p&gt;Long-running sessions eventually approach the model&amp;rsquo;s context limit. Coding agents reach it especially quickly because file contents, command output, tool schemas, system instructions, images, and generated tokens all consume space.&lt;/p&gt;
-&lt;p&gt;By default, Pi reserves &lt;strong&gt;16,384 tokens&lt;/strong&gt; for the next model response. The &lt;a class="link" href="https://github.com/earendil-works/pi/blob/main/packages/agent/src/harness/compaction/compaction.ts#L251" target="_blank" rel="noopener"
+&lt;p&gt;By default, Pi reserves &lt;strong&gt;16,384 tokens&lt;/strong&gt; for the next model response. The &lt;a class="link" href="https://github.com/earendil-works/pi/blob/35690c6ded0c2f8bd5d53055694c794efd028dc0/packages/coding-agent/src/core/compaction/compaction.ts#L267" target="_blank" rel="noopener"
 &gt;&lt;code&gt;shouldCompact&lt;/code&gt;&lt;/a&gt; check triggers automatic compaction when the estimated context crosses the remaining budget:&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
 &lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
@@ -488,7 +488,7 @@ data-flex-basis="313px"
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;h3 id="how-pi-estimates-tokens"&gt;How Pi estimates tokens
-&lt;/h3&gt;&lt;p&gt;Pi does not run a provider-specific tokenizer over every message before each check. Its &lt;a class="link" href="https://github.com/earendil-works/pi/blob/main/packages/agent/src/harness/compaction/compaction.ts#L275" target="_blank" rel="noopener"
+&lt;/h3&gt;&lt;p&gt;Pi does not run a provider-specific tokenizer over every message before each check. Its &lt;a class="link" href="https://github.com/earendil-works/pi/blob/35690c6ded0c2f8bd5d53055694c794efd028dc0/packages/coding-agent/src/core/compaction/compaction.ts#L298" target="_blank" rel="noopener"
 &gt;&lt;code&gt;estimateTokens&lt;/code&gt;&lt;/a&gt; helper uses a conservative character heuristic:&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
 &lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
@@ -512,7 +512,7 @@ data-flex-basis="313px"
 &lt;li&gt;branch and compaction entries count their summary text;&lt;/li&gt;
 &lt;li&gt;each image is represented by a fixed 4,800-character estimate, or roughly 1,200 tokens.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;The full &lt;a class="link" href="https://github.com/earendil-works/pi/blob/main/packages/agent/src/harness/compaction/compaction.ts#L220" target="_blank" rel="noopener"
+&lt;p&gt;The full &lt;a class="link" href="https://github.com/earendil-works/pi/blob/35690c6ded0c2f8bd5d53055694c794efd028dc0/packages/coding-agent/src/core/compaction/compaction.ts#L196" target="_blank" rel="noopener"
 &gt;&lt;code&gt;estimateContextTokens&lt;/code&gt;&lt;/a&gt; calculation prefers the provider&amp;rsquo;s reported usage from the most recent assistant message when one exists. It then applies the &lt;code&gt;characters / 4&lt;/code&gt; heuristic only to messages added after that usage snapshot:&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
 &lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
@@ -534,7 +534,7 @@ data-flex-basis="313px"
 &lt;li&gt;unresolved errors and blockers;&lt;/li&gt;
 &lt;li&gt;the next intended steps.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;The summarization contract is defined in &lt;a class="link" href="https://github.com/earendil-works/pi/blob/main/packages/agent/src/harness/compaction/compaction.ts#L434" target="_blank" rel="noopener"
+&lt;p&gt;The summarization contract is defined in &lt;a class="link" href="https://github.com/earendil-works/pi/blob/35690c6ded0c2f8bd5d53055694c794efd028dc0/packages/coding-agent/src/core/compaction/compaction.ts#L509" target="_blank" rel="noopener"
 &gt;&lt;code&gt;compaction.ts&lt;/code&gt;&lt;/a&gt;. Pi uses two prompts with separate responsibilities. The following abridged version preserves the structure while making the division easier to see:&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
 &lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
@@ -582,7 +582,7 @@ data-flex-basis="313px"
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="sb"&gt;`&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;&lt;code&gt;SUMMARIZATION_SYSTEM_PROMPT&lt;/code&gt; constrains the summarizer&amp;rsquo;s role. This is important because the input contains a real conversation with questions and instructions that the summarization model must describe, not execute. &lt;code&gt;SUMMARIZATION_PROMPT&lt;/code&gt; defines the handoff schema: goals, constraints, completed and active work, blockers, decisions, next steps, and details needed to resume safely. The &lt;a class="link" href="https://github.com/earendil-works/pi/blob/main/packages/agent/src/harness/compaction/compaction.ts#L434" target="_blank" rel="noopener"
+&lt;/div&gt;&lt;p&gt;&lt;code&gt;SUMMARIZATION_SYSTEM_PROMPT&lt;/code&gt; constrains the summarizer&amp;rsquo;s role. This is important because the input contains a real conversation with questions and instructions that the summarization model must describe, not execute. &lt;code&gt;SUMMARIZATION_PROMPT&lt;/code&gt; defines the handoff schema: goals, constraints, completed and active work, blockers, decisions, next steps, and details needed to resume safely. The &lt;a class="link" href="https://github.com/earendil-works/pi/blob/35690c6ded0c2f8bd5d53055694c794efd028dc0/packages/coding-agent/src/core/compaction/compaction.ts#L509" target="_blank" rel="noopener"
 &gt;full source prompt&lt;/a&gt; also explicitly protects exact file paths, function names, and error messages from being blurred by summarization.&lt;/p&gt;
 &lt;p&gt;Inside &lt;code&gt;generateSummaryWithUsage&lt;/code&gt;, the conversation and prompt are assembled roughly like this:&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
@@ -642,7 +642,7 @@ data-flex-basis="313px"
 &lt;/h2&gt;&lt;p&gt;Skills are reusable operating instructions centered on a &lt;code&gt;SKILL.md&lt;/code&gt; file. They encode more than background knowledge: they can specify which files to inspect, which commands to run, how to validate the result, and where approval is required.&lt;/p&gt;
 &lt;p&gt;Instead of asking the model to rediscover a complicated procedure in every session, a skill turns that procedure into a repeatable capability. Examples include preparing a release, diagnosing CI, generating a document, or following a team&amp;rsquo;s review checklist.&lt;/p&gt;
 &lt;p&gt;Skills also help control prompt size. The agent can begin with a compact catalog and load the full instructions only when a skill is relevant. This keeps the default context small without hiding specialized workflows from the agent.&lt;/p&gt;
-&lt;p&gt;The implementation is visible in &lt;a class="link" href="https://github.com/earendil-works/pi/blob/main/packages/agent/src/harness/system-prompt.ts" target="_blank" rel="noopener"
+&lt;p&gt;The implementation is visible in &lt;a class="link" href="https://github.com/earendil-works/pi/blob/f29ea3deb298280b417892c6229ce478ad8c4d2f/packages/agent/src/harness/system-prompt.ts" target="_blank" rel="noopener"
 &gt;&lt;code&gt;system-prompt.ts&lt;/code&gt;&lt;/a&gt;. The following is a simplified version of &lt;code&gt;formatSkillsForSystemPrompt&lt;/code&gt; that highlights the insertion path:&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
 &lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;

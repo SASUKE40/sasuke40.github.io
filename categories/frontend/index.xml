@@ -24,7 +24,16 @@
 &lt;/h1&gt;&lt;h2 id="recoil-产生背景"&gt;Recoil 产生背景
 &lt;/h2&gt;&lt;p&gt;前端的应用越来越复杂，诸如常见的 Web 监控面板，包含各类的性能数据、节点信息、分类聚合用来进行应用分析。可以想象得到面板中包含各类的交互行为，编辑、删除、添加、将一个数据源绑定多个面板等等。除此之外，还需要对数据持久化，这样就能把 url 分享给其他人，并要确保被分享的人看到的是一致的。&lt;/p&gt;
 &lt;p&gt;因此开发过程中要尽量做到页面最小化更新达到高性能的目的，需要对数据流的操作更加精细。&lt;/p&gt;
-&lt;p&gt;![](Recoil at React Europe 2020 00-00-12 .jpg)&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://edward40.com/p/recoil-a-state-management-system-for-react/Recoil%20at%20React%20Europe%202020%2000-00-12%20.jpg"
+width="1920"
+height="1080"
+srcset="https://edward40.com/p/recoil-a-state-management-system-for-react/Recoil%20at%20React%20Europe%202020%2000-00-12%20_hu_3713da3f137bdc53.webp 480w, https://edward40.com/p/recoil-a-state-management-system-for-react/Recoil%20at%20React%20Europe%202020%2000-00-12%20_hu_f90e545514a816b6.webp 1024w"
+loading="lazy"
+alt="性能分析面板中包含大量节点的调用图，示意复杂的前端应用"
+class="gallery-image"
+data-flex-grow="177"
+data-flex-basis="426px"
+&gt;&lt;/p&gt;
 &lt;p&gt;面对这样的挑战，一般会想到用一些状态管理的函数或者库，如 React 内置的 state 管理，或者 Redux。&lt;/p&gt;
 &lt;p&gt;Recoil 想通过一个不一样的方式来解决这些问题，主要分为 3 个方面：&lt;/p&gt;
 &lt;ul&gt;
@@ -35,15 +44,42 @@
 &lt;p&gt;##Recoil 主要设计&lt;/p&gt;
 &lt;h3 id="shared-state"&gt;Shared state
 &lt;/h3&gt;&lt;p&gt;有一个应用基于这样一个场景，将 List 中更新一个节点，然后对应 Canvas 中的节点也更新&lt;/p&gt;
-&lt;p&gt;![](Recoil at React Europe 2020 00-04-55 .png)&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://edward40.com/p/recoil-a-state-management-system-for-react/Recoil%20at%20React%20Europe%202020%2000-04-55%20.png"
+width="1920"
+height="1080"
+srcset="https://edward40.com/p/recoil-a-state-management-system-for-react/Recoil%20at%20React%20Europe%202020%2000-04-55%20_hu_699969585483b91a.webp 480w, https://edward40.com/p/recoil-a-state-management-system-for-react/Recoil%20at%20React%20Europe%202020%2000-04-55%20_hu_9e4710ac44a10bae.webp 1024w"
+loading="lazy"
+alt="组件树中 List 和 Canvas 各有 6 个子节点，两边的第 2 个节点同时高亮"
+class="gallery-image"
+data-flex-grow="177"
+data-flex-basis="426px"
+&gt;&lt;/p&gt;
 &lt;h4 id="第-1-种方式"&gt;第 1 种方式
 &lt;/h4&gt;&lt;p&gt;把 state 传到公共的父节点转发给 canvas 子节点，这样显然会全量 re-render&lt;/p&gt;
 &lt;h4 id="第-2-种方式"&gt;第 2 种方式
 &lt;/h4&gt;&lt;p&gt;给父节点加 Provider 在子节点加 Consumer，不过每多加一个 item 就要多一层 Provider&lt;/p&gt;
-&lt;p&gt;![](Recoil at React Europe 2020 00-06-43 .png)&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://edward40.com/p/recoil-a-state-management-system-for-react/Recoil%20at%20React%20Europe%202020%2000-06-43%20.png"
+width="1920"
+height="1080"
+srcset="https://edward40.com/p/recoil-a-state-management-system-for-react/Recoil%20at%20React%20Europe%202020%2000-06-43%20_hu_c8e9da3bd53586cb.webp 480w, https://edward40.com/p/recoil-a-state-management-system-for-react/Recoil%20at%20React%20Europe%202020%2000-06-43%20_hu_97e30374332db62a.webp 1024w"
+loading="lazy"
+alt="组件树上方嵌套 Provider 1 到 Provider 6，箭头标注子节点与 Provider 之间的耦合（Coupling）"
+class="gallery-image"
+data-flex-grow="177"
+data-flex-basis="426px"
+&gt;&lt;/p&gt;
 &lt;h4 id="第-3-种方式"&gt;第 3 种方式
 &lt;/h4&gt;&lt;p&gt;在 react tree 上创建另一个正交的 tree，把每片 item 的 state 抽出来。每个 component 都有对应单独的一片 state，当数据更新的时候对应的组件也会更新。Recoil 把 这每一片的数据称为 Atom，Atom 是可订阅可变的 state 单元。&lt;/p&gt;
-&lt;p&gt;![](Recoil at React Europe 2020 00-07-24 .png)&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://edward40.com/p/recoil-a-state-management-system-for-react/Recoil%20at%20React%20Europe%202020%2000-07-24%20.png"
+width="1920"
+height="1080"
+srcset="https://edward40.com/p/recoil-a-state-management-system-for-react/Recoil%20at%20React%20Europe%202020%2000-07-24%20_hu_c91c927cbbd11c20.webp 480w, https://edward40.com/p/recoil-a-state-management-system-for-react/Recoil%20at%20React%20Europe%202020%2000-07-24%20_hu_abec30bc65487864.webp 1024w"
+loading="lazy"
+alt="组件树之外的 6 个 Atom 分别指向 List 和 Canvas 中对应的子节点"
+class="gallery-image"
+data-flex-grow="177"
+data-flex-basis="426px"
+&gt;&lt;/p&gt;
 &lt;p&gt;配合 &lt;code&gt;useRecoilState&lt;/code&gt; 可以使用这些 Atom，实践上对多个 item 的 Atom 可以用 memorize 进行优化，具体可以在官方文档查看，这里不赘述。&lt;/p&gt;
 &lt;h3 id="derived-data"&gt;Derived Data
 &lt;/h3&gt;&lt;p&gt;有这么一个场景需要根据多个 Item Box 计算 Bounding Box&lt;/p&gt;
@@ -52,12 +88,22 @@ width="581"
 height="297"
 srcset="https://edward40.com/p/recoil-a-state-management-system-for-react/derived_data_hu_59e2f64fa6e96204.webp 480w, https://edward40.com/p/recoil-a-state-management-system-for-react/derived_data_hu_73e2f9f299d6564d.webp 1024w"
 loading="lazy"
+alt="虚线 Bounding Box 包围三个灰色 Item Box"
 class="gallery-image"
 data-flex-grow="195"
 data-flex-basis="469px"
 &gt;&lt;/p&gt;
 &lt;p&gt;如果你是 Vue 的爱好者，你可能想到了计算属性。Derived Data 确实有 computed props 的味道，具体思路是选取多个 Atom 进行计算，然后返回一个新的 state。因此在 Recoil 中设计了 &lt;code&gt;select&lt;/code&gt; 这样的 API 来选取多个 Atom 进行计算。&lt;/p&gt;
-&lt;p&gt;![](Recoil at React Europe 2020 00-14-53 .png)&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://edward40.com/p/recoil-a-state-management-system-for-react/Recoil%20at%20React%20Europe%202020%2000-14-53%20.png"
+width="1920"
+height="1080"
+srcset="https://edward40.com/p/recoil-a-state-management-system-for-react/Recoil%20at%20React%20Europe%202020%2000-14-53%20_hu_c6f092bfec703ea7.webp 480w, https://edward40.com/p/recoil-a-state-management-system-for-react/Recoil%20at%20React%20Europe%202020%2000-14-53%20_hu_878f433e8853b688.webp 1024w"
+loading="lazy"
+alt="selection 与 Atom 3、4 共同计算出 boundingBox，再传给组件树中的节点"
+class="gallery-image"
+data-flex-grow="177"
+data-flex-basis="426px"
+&gt;&lt;/p&gt;
 &lt;p&gt;&lt;code&gt;select&lt;/code&gt; 的设计和 Proxy 挺像的，属性上有 &lt;code&gt;get&lt;/code&gt; 进行读取，有 &lt;code&gt;set&lt;/code&gt; 进行设置，函数内部又有 &lt;code&gt;get&lt;/code&gt;， &lt;code&gt;set&lt;/code&gt; 操作 state&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
 &lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
@@ -876,9 +922,11 @@ WASM 的框架 / 库的选择已经比较丰富了，如：C# + Blazor、Go + Vu
 &lt;/div&gt;
 &lt;/div&gt;&lt;p&gt;&lt;img src="https://user-images.githubusercontent.com/3114495/71768267-99f34400-2f4f-11ea-927f-9f919876c04f.png"
 loading="lazy"
+alt="终端中运行 cargo install cargo-web 的安装输出"
 &gt;&lt;/p&gt;
 &lt;p&gt;&lt;img src="https://user-images.githubusercontent.com/3114495/71768269-9a8bda80-2f4f-11ea-8e2f-4fba76bfd7fd.png"
 loading="lazy"
+alt="终端中运行 cargo install wasm-pack 的安装输出"
 &gt;&lt;/p&gt;
 &lt;h1 id="上手"&gt;上手
 &lt;/h1&gt;&lt;h2 id="一些说明"&gt;一些说明
@@ -984,7 +1032,7 @@ loading="lazy"
 &lt;/h2&gt;&lt;p&gt;使用 Parcel 是最方便的，开箱即用。既可以直接 import rs，也可以 import wasm。
 &lt;img src="https://user-images.githubusercontent.com/3114495/71775834-453ce100-2fc2-11ea-8c66-27f19c0b8c98.png"
 loading="lazy"
-alt="image"
+alt="Parcel 文档中关于直接导入 Rust（.rs）文件的说明"
 &gt;
 我这里用了 &lt;code&gt;parcel-plugin-wasm.rs&lt;/code&gt; 插件完成 Cargo loader 的工作，和上述 import rs 的方式不同：&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
@@ -1100,11 +1148,11 @@ alt="image"
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;h1 id="效果"&gt;效果
-&lt;/h1&gt;&lt;p&gt;Navigate to &lt;a class="link" href="https://yew-starter.netlify.com/" target="_blank" rel="noopener"
-&gt;https://yew-starter.netlify.com/&lt;/a&gt;
+&lt;/h1&gt;&lt;p&gt;Navigate to &lt;a class="link" href="https://yew-starter.netlify.app/" target="_blank" rel="noopener"
+&gt;https://yew-starter.netlify.app/&lt;/a&gt;
 &lt;img src="https://user-images.githubusercontent.com/3114495/71775897-ffcce380-2fc2-11ea-85f8-c3fbae3099e2.png"
 loading="lazy"
-alt="image"
+alt="yew-starter 页面显示 Hello world!，开发者工具网络面板中 wasm 文件约 50 KB"
 &gt;
 实际上 WASM 没有大家相信的那么“便携小巧”，WASM 吃掉的体积有 50kb。&lt;/p&gt;
 &lt;h1 id="总结"&gt;总结
@@ -1121,7 +1169,7 @@ alt="image"
 &gt;一个回答&lt;/a&gt;：WebAssembly 旨在作为 JavaScript 的补充而不是替代。
 &lt;img src="https://user-images.githubusercontent.com/3114495/71776039-49b6c900-2fc5-11ea-9bab-23f88030bfa8.png"
 loading="lazy"
-alt="image"
+alt="WebAssembly 官方 FAQ：Is WebAssembly trying to replace JavaScript? 的回答"
 &gt;&lt;/p&gt;
 &lt;p&gt;通宵写文，求 🌟🌟 求关注，不胜感激 ⬇️&lt;/p&gt;
 &lt;p&gt;&lt;a class="link" href="https://github.com/SASUKE40/yew-starter" target="_blank" rel="noopener"
@@ -1367,7 +1415,7 @@ alt="使用容器终端"
 &lt;li&gt;使用 &lt;a class="link" href="https://link.zhihu.com/?target=https%3A//chromium.googlesource.com/chromium/src/%2B/master/tools/gn/docs/quick_start.md" target="_blank" rel="noopener"
 &gt;GN&lt;/a&gt; 这个构建工具，这是 chromium 团队使用的构建工具&lt;/li&gt;
 &lt;li&gt;使用 V8 Snapshots 提升启动速度（已完成）&lt;/li&gt;
-&lt;li&gt;**移除 Golang，**因为不想同时存在两个 GC（Go 和 TS）&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;移除 Golang&lt;/strong&gt;，因为不想同时存在两个 GC（Go 和 TS）&lt;/li&gt;
 &lt;li&gt;弄了一个 C++ 库叫 libdeno，负责 TS 的运行时环境&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h1 id="试玩"&gt;试玩
@@ -1421,6 +1469,7 @@ alt="使用容器终端"
 &lt;/div&gt;&lt;p&gt;然后你就会在 &lt;code&gt;src&lt;/code&gt; 下看到一堆三方包和 &lt;code&gt;v8&lt;/code&gt; 被下载下来&lt;/p&gt;
 &lt;p&gt;&lt;img src="https://cdn.yuque.com/yuque/0/2018/png/99653/1529995554027-c933cf86-d4df-4399-a4e2-eb1a7a5a9e31.png"
 loading="lazy"
+alt="VS Code 资源管理器中 src 目录下的 third_party 三方包和 v8 目录"
 &gt;&lt;/p&gt;
 &lt;h2 id="安装-js-依赖"&gt;安装 js 依赖
 &lt;/h2&gt;&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
@@ -1439,6 +1488,7 @@ loading="lazy"
 &lt;/h2&gt;&lt;p&gt;mac 上得先安装 &lt;code&gt;ccache&lt;/code&gt; 不然会报 &lt;code&gt;subcommand failed&lt;/code&gt; 错误&lt;/p&gt;
 &lt;p&gt;&lt;img src="https://cdn.yuque.com/yuque/0/2018/png/99653/1529995488649-004e99f7-50ff-4456-b394-15c20a1ec5ff.png"
 loading="lazy"
+alt="ninja 编译报错 ccache: command not found 和 subcommand failed"
 &gt;&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
 &lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
@@ -1459,15 +1509,18 @@ loading="lazy"
 &lt;/div&gt;
 &lt;/div&gt;&lt;p&gt;&lt;img src="https://cdn.yuque.com/yuque/0/2018/png/99653/1529995461197-704e52ca-67a1-4682-a8fd-7060b393d590.png"
 loading="lazy"
+alt="ninja 编译完成，输出 Built in 110.95s 并链接生成 ./deno"
 &gt;&lt;/p&gt;
 &lt;h2 id="试着执行"&gt;试着执行
 &lt;/h2&gt;&lt;p&gt;这样 deno 的执行文件就产生了&lt;/p&gt;
 &lt;p&gt;&lt;img src="https://cdn.yuque.com/yuque/0/2018/png/99653/1529996003157-e93454bd-02ab-4daf-9cdb-f617221510c1.png"
 loading="lazy"
+alt="Finder 中 out/Debug 目录下生成的 deno 可执行文件"
 &gt;&lt;/p&gt;
 &lt;p&gt;接着运行看看&lt;/p&gt;
 &lt;p&gt;&lt;img src="https://cdn.yuque.com/yuque/0/2018/png/99653/1529996089799-7ddd86b3-9b2b-421d-abf1-e8044df6c462.png"
 loading="lazy"
+alt="运行 ./out/Debug/deno 输出 Hi 和 v8 版本 6.8.275.14-deno"
 &gt;&lt;/p&gt;
 &lt;p&gt;打印出了 v8 的版本 V8 6.8.275.14&lt;/p&gt;</description></item><item><title>你可能不需要 Derived State</title><link>https://edward40.com/p/you-may-dont-need-drevied-state/</link><pubDate>Fri, 15 Jun 2018 00:00:00 +0000</pubDate><guid>https://edward40.com/p/you-may-dont-need-drevied-state/</guid><description>&lt;img src="https://edward40.com/p/you-may-dont-need-drevied-state/react-derived-state.jpg" alt="Featured image of post 你可能不需要 Derived State" /&gt;&lt;p&gt;React 16.4 包含了一个  &lt;a class="link" href="https://link.zhihu.com/?target=https%3A//reactjs.org/blog/2018/05/23/react-v-16-4.html%23bugfix-for-getderivedstatefromprops" target="_blank" rel="noopener"
 &gt;getDerivedStateFromProps 的 bugfix&lt;/a&gt;，这个 bug 导致一些 React 组件潜在的 bug 稳定复现。这个版本暴露了个案例，当你的应用正在使用反模式构建，则将会在此次修复后可能无法工作，我们对这个改动感到抱歉。在本文中，我们将阐述一些通常的使用 Derived State 的反模式以及相应的解决替代方案。&lt;/p&gt;
@@ -1769,7 +1822,7 @@ Note
 &lt;hr&gt;
 &lt;h1 id="扼要重述"&gt;扼要重述
 &lt;/h1&gt;&lt;p&gt;重述一下，当设计一个组件的时候，决定数据是否受控或不受控是至关重要的。&lt;/p&gt;
-&lt;p&gt;让组件变得&lt;strong&gt;受控&lt;/strong&gt;，而不是试图在** state 中复制一个 prop **，在一些父组件的 state 中联合两个分散的值。举个例子，与其子组件接收一个“已提交的” &lt;code&gt;props.value&lt;/code&gt;  并跟踪一个“草稿” &lt;code&gt;state.value&lt;/code&gt; ，不如在父组件中管理  &lt;code&gt;state.draftValue&lt;/code&gt;  和  &lt;code&gt;state.committedValue&lt;/code&gt; ，并控制直接控制子组件的值。这让数据流更加明确和可预测。&lt;/p&gt;
+&lt;p&gt;让组件变得&lt;strong&gt;受控&lt;/strong&gt;，而不是试图在 &lt;strong&gt;state 中复制一个 prop&lt;/strong&gt; ，在一些父组件的 state 中联合两个分散的值。举个例子，与其子组件接收一个“已提交的” &lt;code&gt;props.value&lt;/code&gt;  并跟踪一个“草稿” &lt;code&gt;state.value&lt;/code&gt; ，不如在父组件中管理  &lt;code&gt;state.draftValue&lt;/code&gt;  和  &lt;code&gt;state.committedValue&lt;/code&gt; ，并控制直接控制子组件的值。这让数据流更加明确和可预测。&lt;/p&gt;
 &lt;p&gt;对&lt;strong&gt;不受控&lt;/strong&gt;组件，如果你在一个特殊的 prop (通常是 ID)改变时试图重置 state，你有一些选择：&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;
