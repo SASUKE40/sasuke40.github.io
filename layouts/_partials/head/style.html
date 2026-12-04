@@ -1,0 +1,4 @@
+{{- /* The theme's SCSS still uses @import and global built-ins; silence those Dart Sass deprecations until upstream migrates to @use. */ -}}
+{{ $sass := resources.Get "scss/style.scss" }}
+{{ $style := $sass | css.Sass (dict "transpiler" "dartsass" "silenceDeprecations" (slice "import" "global-builtin")) | minify | resources.Fingerprint "sha256" }}
+<link rel="stylesheet" href="{{ $style.RelPermalink }}">

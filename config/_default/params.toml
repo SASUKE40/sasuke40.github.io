@@ -2,7 +2,7 @@
 mainSections = ["post"]
 # Output page's full content in RSS.
 rssFullContent = true
-favicon = "/favicon.jpg"
+favicon = "img/favicon.jpg"
 
 [footer]
 since = 2020
@@ -15,15 +15,12 @@ lastUpdated = "Jan 02, 2006 15:04 MST"
 [sidebar]
 emoji = "🐱"
 subtitle = "Great men are not born great, they grow great."
-
-[sidebar.avatar]
-enabled = true
-local = true
-src = "img/kirito.jpg"
+avatar = "img/kirito.jpg"
 
 [article]
 headingAnchor = false
 math = false
+toc = true
 readingTime = true
 
 [article.license]
@@ -59,16 +56,11 @@ type = "toc"
 site = "edward40e"
 card = "summary_large_image"
 
-[defaultImage.opengraph]
-enabled = false
-local = false
-src = ""
-
 [colorScheme]
 toggle = true
 default = "auto"
 
-[imageProcessing.cover]
+[imageProcessing.thumbnail]
 enabled = true
 
 [imageProcessing.content]
@@ -79,72 +71,12 @@ enabled = true
 enabled = true
 provider = "waline"
 
-[comments.disqusjs]
-shortname = ""
-apiUrl = ""
-apiKey = ""
-admin = ""
-adminLabel = ""
-
-[comments.utterances]
-repo = ""
-issueTerm = "pathname"
-label = ""
-
-[comments.remark42]
-host = ""
-site = ""
-locale = ""
-
-[comments.vssue]
-platform = ""
-owner = ""
-repo = ""
-clientId = ""
-clientSecret = ""
-autoCreateIssue = false
-
 [comments.waline]
 serverURL = "https://waline-gamma.vercel.app/"
 lang = ""
-visitor = ""
-avatar = ""
 emoji = ["https://cdn.jsdelivr.net/gh/walinejs/emojis/weibo"]
 requiredMeta = ["name", "email", "url"]
-placeholder = ""
 
 [comments.waline.locale]
 admin = "Admin"
-
-[comments.twikoo]
-envId = ""
-region = ""
-path = ""
-lang = ""
-
-[comments.cactus]
-defaultHomeserverUrl = "https://matrix.cactus.chat:8448"
-serverName = "cactus.chat"
-siteName = ""
-
-[comments.giscus]
-repo = ""
-repoID = ""
-category = ""
-categoryID = ""
-mapping = ""
-lightTheme = ""
-darkTheme = ""
-reactionsEnabled = 1
-emitMetadata = 0
-
-[comments.gitalk]
-owner = ""
-admin = ""
-repo = ""
-clientID = ""
-clientSecret = ""
-
-[comments.cusdis]
-host = ""
-id = ""
+placeholder = ""
