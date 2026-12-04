@@ -1,6 +1,6 @@
 # Change baseurl before deploy
 baseurl = "https://edward40.com"
-languageCode = "en"
+locale = "en"
 title = "仕麟的博客"
 
 # Theme i18n support
