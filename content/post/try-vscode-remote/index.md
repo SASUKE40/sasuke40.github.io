@@ -15,7 +15,7 @@ categories:
 
 ![VSCode Insiders 官网](https://cdn.nlark.com/yuque/0/2020/png/99653/1578405743917-54d5a517-841b-43ea-a993-df3f3b38f763.png#align=left&display=inline&height=559&originHeight=559&originWidth=720&size=0&status=done&style=none&width=720)
 
-https://code.visualstudio.com/insiders/code.visualstudio.com
+https://code.visualstudio.com/insiders/
 
 目前只能在 VSCode Insiders 版本体验 Remote Development
 
@@ -23,7 +23,7 @@ https://code.visualstudio.com/insiders/code.visualstudio.com
 
 ![Remote Development 插件](https://cdn.nlark.com/yuque/0/2020/png/99653/1578405743932-53418a7d-b276-4d95-8633-661c4b392296.png#align=left&display=inline&height=558&originHeight=558&originWidth=720&size=0&status=done&style=none&width=720)
 
-https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.vscode-remote-extensionpackmarketplace.visualstudio.com
+https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.vscode-remote-extensionpack
 
 ## 第三步 配置 SSH Config
 
@@ -46,13 +46,13 @@ User ubuntu
 ![一个简单的 node 应用](https://cdn.nlark.com/yuque/0/2020/png/99653/1578405743913-8e957743-919c-4cde-8d25-1c936268274a.png#align=left&display=inline&height=558&originHeight=558&originWidth=720&size=0&status=done&style=none&width=720)
 
 基本就 4 个文件，已经放到 github 上：
-https://github.com/SASUKE40/docker_web_appgithub.com
+https://github.com/SASUKE40/docker_web_app
 
 ## 第五步 构建推送 docker 镜像
 
 ![Docker Hub](https://cdn.nlark.com/yuque/0/2020/png/99653/1578405743894-a5a67fa5-9c6f-4714-9bff-11cc6a3f1228.png#align=left&display=inline&height=395&originHeight=395&originWidth=720&size=0&status=done&style=none&width=720)
 
-https://hub.docker.com/hub.docker.com
+https://hub.docker.com/
 
 在应用项目目录下执行镜像构建
 
@@ -108,7 +108,7 @@ sudo docker run -p 80:8080 -d edward40/docker_web_app
 
 安装 Docker 插件
 
-https://marketplace.visualstudio.com/items?itemName=PeterJausovec.vscode-dockermarketplace.visualstudio.com
+https://marketplace.visualstudio.com/items?itemName=PeterJausovec.vscode-docker
 
 项目目录创建配置文件
 
