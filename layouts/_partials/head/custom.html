@@ -100,3 +100,14 @@
         width: 16px;
     }
 </style>
+
+{{- if and .IsPage (.HasShortcode "viz") -}}
+    {{- with .Resources.Get "viz.css" -}}
+        {{- $css := . | minify | fingerprint -}}
+        <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+    {{- end -}}
+    {{- with .Resources.Get "viz.js" -}}
+        {{- $js := . | minify | fingerprint -}}
+        <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+    {{- end -}}
+{{- end -}}

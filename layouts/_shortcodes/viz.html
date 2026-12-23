@@ -1,0 +1,12 @@
+{{- /* Interactive figure. The page bundle supplies viz.js and viz.css, which head/custom.html loads. The inner Markdown table is the data source and the no-JS fallback. */ -}}
+<div class="viz" data-viz="{{ .Get "name" }}" role="group" aria-label="{{ .Get "title" }}">
+    <p class="viz-title">{{ .Get "title" }}</p>
+    <div class="viz-body"></div>
+    {{- with .Get "note" }}<p class="viz-note">{{ . | $.Page.RenderString }}</p>{{ end }}
+    {{- if trim .Inner " \n" }}
+    <details class="viz-data" open>
+        <summary>{{ if eq .Page.Language.Lang "zh-cn" }}查看数据表{{ else }}View the data{{ end }}</summary>
+        {{ .Inner | $.Page.RenderString (dict "display" "block") }}
+    </details>
+    {{- end }}
+</div>
